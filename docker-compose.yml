@@ -1,4 +1,33 @@
 services:
+  admin-frontend:
+    build: ./admin-frontend
+    restart: unless-stopped
+    environment:
+      ADMIN_BE_PORT: ${ADMIN_BE_PORT}
+      NGINX_ENVSUBST_FILTER: "^ADMIN_BE_PORT$"
+    ports:
+      - "${ADMIN_FE_PORT}:80"
+    depends_on:
+      - backend
+      - admin-backend
+
+  admin-backend:
+    build: ./admin-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      ADMIN_BE_HOST: 0.0.0.0
+      DB_HOST: db
+      DB_PORT: 5432
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
+
   frontend:
     build: ./frontend
     restart: unless-stopped
@@ -24,8 +53,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    expose:
-      - "${BE_PORT}"
     volumes:
       - ./uploads:/app/uploads
 

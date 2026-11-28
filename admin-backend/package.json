@@ -6,7 +6,7 @@
   "type": "commonjs",
   "keywords": [],
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --env-file=../.env src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "test": "vitest",
@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "dotenv": "^18.0.8",
     "express": "^5.2.1",
     "multer": "^2.4.0",
     "pg": "^8.23.1",

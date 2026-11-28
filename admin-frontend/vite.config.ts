@@ -5,7 +5,12 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "");
+  const isDev = mode === "development";
+  const env = isDev
+    ? loadEnv(mode, path.resolve(import.meta.dirname, ".."), "")
+    : {};
+
+  const backendProxyUrl = `http://localhost:${env.ADMIN_BE_PORT}`;
 
   return {
     plugins: [
@@ -13,12 +18,11 @@ export default defineConfig(({ mode }) => {
       react(),
     ],
     server: {
-      host: env.VITE_APP_HOST,
-      port: Number(env.VITE_APP_PORT),
+      port: 5174,
       strictPort: true,
       proxy: {
-        "/api": { target: env.VITE_API_URL, changeOrigin: true },
-        "/uploads": { target: env.VITE_API_URL, changeOrigin: true },
+        "/api": { target: backendProxyUrl, changeOrigin: true },
+        "/uploads": { target: backendProxyUrl, changeOrigin: true },
       },
     },
     build: {

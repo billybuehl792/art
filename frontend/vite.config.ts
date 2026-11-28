@@ -1,11 +1,16 @@
 import path from "path";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
 // https://vite.dev/config/
-export default defineConfig(() => {
-  const backendProxyUrl = "http://localhost:3000";
+export default defineConfig(({ mode }) => {
+  const isDev = mode === "development";
+  const env = isDev
+    ? loadEnv(mode, path.resolve(import.meta.dirname, ".."), "")
+    : {};
+
+  const backendProxyUrl = `http://localhost:${env.BE_PORT}`;
 
   return {
     plugins: [
@@ -13,7 +18,6 @@ export default defineConfig(() => {
       react(),
     ],
     server: {
-      host: "localhost",
       port: 5173,
       strictPort: true,
       proxy: {
@@ -22,7 +26,7 @@ export default defineConfig(() => {
       },
     },
     build: {
-      sourcemap: true, // Source map generation must be turned on for Sentry
+      sourcemap: true,
       chunkSizeWarningLimit: 1000,
       rollupOptions: {
         output: {
