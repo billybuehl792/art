@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Container, Divider, Stack, Tooltip, Typography } from "@mui/material";
 import ProfileImage from "../components/images/ProfileImage";
 import IconButtonLink from "@/components/links/IconButtonLink";
-import { ICONS } from "@/constants";
+import { ICONS } from "@/constants/icons";
 
 export const Route = createFileRoute("/_app/")({
   component: RouteComponent,

@@ -1,24 +1,31 @@
 import React, { type ComponentType } from "react";
-import { IconButton, type IconButtonProps } from "@mui/material";
+import { Box, IconButton, Tooltip, type IconButtonProps } from "@mui/material";
 
 export interface SocialIconButtonProps extends IconButtonProps<"a"> {
+  label: string;
   Icon: ComponentType;
 }
 
 const SocialIconButton: React.FC<SocialIconButtonProps> = ({
+  label,
   Icon,
   ...props
 }) => {
   return (
-    <IconButton
-      component="a"
-      target="_blank"
-      rel="noopener noreferrer"
-      color="primary"
-      {...props}
-    >
-      <Icon />
-    </IconButton>
+    <Tooltip title={label}>
+      <Box component="span">
+        <IconButton
+          component="a"
+          target="_blank"
+          rel="noopener noreferrer"
+          color="primary"
+          aria-label={label}
+          {...props}
+        >
+          <Icon />
+        </IconButton>
+      </Box>
+    </Tooltip>
   );
 };
 

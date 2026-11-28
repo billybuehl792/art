@@ -5,3 +5,4 @@ dist-ssr
 
 # Editor directories and files
 .DS_Store
+.tanstack/

@@ -1,22 +1,33 @@
 services:
-  # backend:
-  #   build: ./backend
-  #   restart: unless-stopped
-  #   environment:
-  #     DATABASE_URL: postgresql://art:${POSTGRES_PASSWORD}@postgres:5432/art
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   ports:
-  #     - "3000:3000"
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      BE_PORT: ${BE_PORT}
+      NGINX_ENVSUBST_FILTER: "^BE_PORT$"
+    ports:
+      - "${FE_PORT}:80"
+    depends_on:
+      - backend
 
-  # frontend:
-  #   build: ./frontend
-  #   restart: unless-stopped
-  #   depends_on:
-  #     - backend
-  #   ports:
-  #     - "8080:80"
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      BE_HOST: 0.0.0.0
+      DB_HOST: db
+      DB_PORT: 5432
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "${BE_PORT}"
+    volumes:
+      - ./uploads:/app/uploads
 
   db:
     image: postgres:17-alpine
@@ -26,7 +37,7 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "${DB_PORT}:5432"
+      - "127.0.0.1:${DB_PORT}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./admin-backend/db/init:/docker-entrypoint-initdb.d:ro

@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, styled, type BoxProps } from "@mui/material";
+import profileImage from "../../assets/profile.png";
 
 interface ProfileImageProps extends BoxProps {
   size?: number;
@@ -32,7 +33,7 @@ const ProfileImage: React.FC<ProfileImageProps> = ({
 }) => {
   return (
     <StyledProfileImage {...props} size={size}>
-      <img src="./src/assets/profile.png" alt="Profile Picture" />
+      <img src={profileImage} alt="Profile" />
     </StyledProfileImage>
   );
 };

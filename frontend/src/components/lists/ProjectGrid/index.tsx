@@ -67,7 +67,7 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({
       status="empty"
       title="No projects."
       message="Nothing to show here."
-      sx={{ mt: 2 }}
+      sx={{ m: 2 }}
     />
   );
 
@@ -80,7 +80,7 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({
           Try again
         </Button>
       }
-      sx={{ mt: 2 }}
+      sx={{ m: 2 }}
     />
   );
 

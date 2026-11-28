@@ -1,6 +1,25 @@
 import path from "path";
 import { z } from "zod";
 
+/** Environment */
+
+export const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "production", "test"]),
+
+  BE_HOST: z.string().min(1),
+  BE_PORT: z.coerce.number().int().positive(),
+
+  UPLOAD_DIR: z.string().min(1),
+
+  DB_HOST: z.string().min(1),
+  DB_PORT: z.coerce.number().int().positive(),
+  DB_NAME: z.string().min(1),
+  DB_USER: z.string().min(1),
+  DB_PASSWORD: z.string().min(1),
+});
+
+/** Data */
+
 export const idSchema = z.coerce.number().int().positive();
 
 export const filenameSchema = z

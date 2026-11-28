@@ -36,7 +36,7 @@ const router = createRouter({
   routeTree,
   context: { queryClient },
   defaultPendingMs: 0,
-  defaultPendingMinMs: 300,
+  defaultPendingMinMs: 0,
   defaultPendingComponent: LoadingScreen,
   defaultErrorComponent: ErrorScreen,
   defaultNotFoundComponent: NotFoundScreen,

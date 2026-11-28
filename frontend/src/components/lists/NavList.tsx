@@ -9,7 +9,7 @@ import {
   type StackProps,
 } from "@mui/material";
 import ListItemButtonLink from "../links/ListItemButtonLink";
-import { ICONS } from "@/constants";
+import { ICONS } from "@/constants/icons";
 
 interface NavListProps extends StackProps {
   onNavigate?: VoidFunction;

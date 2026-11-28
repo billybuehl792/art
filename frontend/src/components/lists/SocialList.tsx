@@ -18,7 +18,7 @@ interface SocialListProps extends StackProps {
 const SocialList: React.FC<SocialListProps> = ({ slotProps, ...props }) => {
   /** Values */
 
-  const items = [
+  const items: SocialIconButtonProps[] = [
     { label: "GitHub", href: SOCIAL.GITHUB, Icon: GitHubIcon },
     { label: "Instagram", href: SOCIAL.INSTAGRAM, Icon: InstagramIcon },
     { label: "LinkedIn", href: SOCIAL.LINKEDIN, Icon: LinkedInIcon },
@@ -27,14 +27,8 @@ const SocialList: React.FC<SocialListProps> = ({ slotProps, ...props }) => {
 
   return (
     <Stack direction="row" spacing={0.5} {...props}>
-      {items.map((item) => (
-        <SocialIconButton
-          key={item.label}
-          href={item.href}
-          Icon={item.Icon}
-          aria-label={item.label}
-          {...slotProps?.iconButton}
-        />
+      {items.map((i) => (
+        <SocialIconButton key={i.label} {...i} {...slotProps?.iconButton} />
       ))}
     </Stack>
   );

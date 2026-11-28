@@ -6,32 +6,21 @@
   "type": "commonjs",
   "keywords": [],
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --env-file=../.env src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "vitest",
-    "seed:uploads": "tsx scripts/upload/seedUploads.ts",
-    "seed:projects": "tsx scripts/projects/seedProjects.ts",
-    "seed:clear": "tsx scripts/clearSeedData.ts",
-    "get:projects": "tsx scripts/projects/getProjects.ts",
-    "get:project": "tsx scripts/projects/getProject.ts",
-    "create:project": "tsx scripts/projects/createProject.ts",
-    "delete:project": "tsx scripts/projects/deleteProject.ts"
+    "test": "vitest"
   },
   "dependencies": {
     "axios": "^1.20.0",
     "cors": "^2.8.6",
-    "dotenv": "^18.0.8",
     "express": "^5.2.1",
-    "multer": "^2.4.0",
     "pg": "^8.23.1",
-    "sharp": "^0.35.5",
     "zod": "^4.6.5"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/multer": "^2.3.0",
     "@types/node": "^26.6.4",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
