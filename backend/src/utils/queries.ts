@@ -1,4 +1,9 @@
-import type { SelectQueryOptions } from "../types/queries";
+import type {
+  DeleteQueryOptions,
+  InsertQueryOptions,
+  SelectQueryOptions,
+  UpdateQueryOptions,
+} from "../types/queries";
 
 export const buildWhereQueryClause = (
   options: Pick<SelectQueryOptions, "where" | "search">,
@@ -60,6 +65,70 @@ export const buildSelectQuery = (body: SelectQueryOptions) => {
     ${limitClause}
     ${offsetClause}
   `;
+
+  return { query, values };
+};
+
+export const buildInsertQuery = (body: InsertQueryOptions) => {
+  const { table, data, returning = "*" } = body;
+
+  const columns: string[] = [];
+  const values: unknown[] = [];
+  Object.entries(data).forEach(([column, value], index) => {
+    if (value !== undefined) {
+      columns.push(column);
+      values.push(value);
+    }
+  });
+
+  const placeholders = values.map((_, i) => `$${i + 1}`);
+
+  const query = `
+    INSERT INTO ${table} (${columns.join(", ")})
+    VALUES (${placeholders.join(", ")})
+    RETURNING ${returning}
+  `;
+
+  return { query, values };
+};
+
+export const buildUpdateQuery = (body: UpdateQueryOptions) => {
+  const { table, data, where, returning = "*" } = body;
+
+  const columns: string[] = [];
+  const values: unknown[] = [];
+  Object.entries(data).forEach(([column, value], index) => {
+    if (value !== undefined) {
+      columns.push(`${column} = $${index + 1}`);
+      values.push(value);
+    }
+  });
+
+  if (!values.length) throw new Error("No fields provided for update");
+
+  const { whereClause, values: whereValues } = buildWhereQueryClause(
+    { where },
+    values.length,
+  );
+  if (!whereClause) throw new Error("WHERE conditions are required");
+
+  values.push(...whereValues);
+
+  const query = `
+    UPDATE ${table}
+    SET ${columns.join(", ")}, updated_at = NOW()
+    ${whereClause}
+    RETURNING ${returning ?? "*"}
+  `;
+
+  return { query, values };
+};
+
+export const buildDeleteQuery = ({ table, where }: DeleteQueryOptions) => {
+  const { whereClause, values } = buildWhereQueryClause({ where });
+  if (!whereClause) throw new Error("WHERE conditions are required");
+
+  const query = `DELETE FROM ${table} ${whereClause}`;
 
   return { query, values };
 };

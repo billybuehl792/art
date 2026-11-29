@@ -7,9 +7,13 @@ import {
   projectListResponseSchema,
 } from "../schemas/projects";
 
-const projectsRouter = Router();
+const publicRouter = Router();
 
-projectsRouter.get("/", async (req: Request, res: Response) => {
+publicRouter.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
+publicRouter.get("/projects", async (req: Request, res: Response) => {
   const params = projectListRequestParamsSchema.parse(req.query);
 
   const [results, total] = await Promise.all([
@@ -27,7 +31,7 @@ projectsRouter.get("/", async (req: Request, res: Response) => {
   );
 });
 
-projectsRouter.get("/:id", async (req: Request, res: Response) => {
+publicRouter.get("/projects/:id", async (req: Request, res: Response) => {
   const projectId = idSchema.parse(req.params.id);
 
   const project = await getProject(projectId);
@@ -36,4 +40,4 @@ projectsRouter.get("/:id", async (req: Request, res: Response) => {
   res.status(200).json(project);
 });
 
-export default projectsRouter;
+export default publicRouter;

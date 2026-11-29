@@ -7,20 +7,27 @@
   "keywords": [],
   "scripts": {
     "dev": "tsx watch --env-file=../.env src/server.ts",
+    "dev:public": "tsx watch --env-file=../.env src/server.ts --mode public",
+    "dev:admin": "tsx watch --env-file=../.env src/server.ts --mode admin",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "vitest"
+    "test": "vitest",
+    "projects:seed": "tsx --env-file=../.env scripts/projects/seed.ts",
+    "projects:clear": "tsx --env-file=../.env scripts/projects/clear.ts"
   },
   "dependencies": {
     "axios": "^1.20.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "multer": "^2.5.0",
     "pg": "^8.23.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.5"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
     "@types/node": "^26.6.4",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",

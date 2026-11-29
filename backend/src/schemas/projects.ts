@@ -19,6 +19,36 @@ export const projectSchema = z.object({
   updatedAt: z.coerce.date(),
 });
 
+export const projectCreateSchema = z.object({
+  title: z.string().trim().min(1),
+  subtitle: z.string().optional(),
+  description: z.string().optional(),
+  category: projectCategoryEnum.default("art"),
+  link: z.url().nullable().optional(),
+  mediaType: z.string().nullable().optional(),
+  mediaUrl: z.string().nullable().optional(),
+  thumbnailUrl: z.string().nullable().optional(),
+  priority: z.coerce.number().int().min(0).optional(),
+  sortOrder: z.coerce.number().int().min(0).optional(),
+});
+
+export const projectUpdateSchema = z
+  .object({
+    title: z.string().trim().min(1).optional(),
+    subtitle: z.string().optional(),
+    description: z.string().optional(),
+    category: projectCategoryEnum.optional().default("art"),
+    link: z.url().nullable().optional(),
+    mediaType: z.string().nullable().optional(),
+    mediaUrl: z.string().nullable().optional(),
+    thumbnailUrl: z.string().nullable().optional(),
+    priority: z.coerce.number().int().min(0).optional(),
+    sortOrder: z.coerce.number().int().min(0).optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  });
+
 /** Lists */
 
 export const projectListRequestParamsSchema = listRequestParamsSchema.extend({
@@ -27,3 +57,43 @@ export const projectListRequestParamsSchema = listRequestParamsSchema.extend({
 });
 
 export const projectListResponseSchema = listResponseSchema(projectSchema);
+
+export const projectListReorderSchema = z.object({
+  targetId: idSchema,
+  afterId: idSchema.nullable(),
+  category: projectCategoryEnum,
+});
+
+/** Database */
+
+export const projectColumnCreateSchema = projectCreateSchema.transform(
+  (data) => ({
+    title: data.title,
+    subtitle: data.subtitle,
+    description: data.description,
+    category: data.category,
+    link: data.link,
+    media_type: data.mediaType,
+    media_url: data.mediaUrl,
+    thumbnail_url: data.thumbnailUrl,
+    priority: data.priority,
+    sort_order: data.sortOrder,
+  }),
+);
+
+export const projectColumnUpdateSchema = projectUpdateSchema.transform(
+  (data) => ({
+    ...(data.title !== undefined && { title: data.title }),
+    ...(data.subtitle !== undefined && { subtitle: data.subtitle }),
+    ...(data.description !== undefined && { description: data.description }),
+    ...(data.category !== undefined && { category: data.category }),
+    ...(data.link !== undefined && { link: data.link }),
+    ...(data.mediaType !== undefined && { media_type: data.mediaType }),
+    ...(data.mediaUrl !== undefined && { media_url: data.mediaUrl }),
+    ...(data.thumbnailUrl !== undefined && {
+      thumbnail_url: data.thumbnailUrl,
+    }),
+    ...(data.priority !== undefined && { priority: data.priority }),
+    ...(data.sortOrder !== undefined && { sort_order: data.sortOrder }),
+  }),
+);

@@ -1,10 +1,17 @@
 import { z } from "zod";
 import {
+  serverOptionsSchema,
   idSchema,
   listRequestParamsSchema,
   listResponseSchema,
   filenameSchema,
 } from "../schemas/basic";
+
+/** Server */
+
+export type ServerOptions = z.infer<typeof serverOptionsSchema>;
+
+/** Data */
 
 export type Id = z.infer<typeof idSchema>;
 
