@@ -9,7 +9,13 @@ import "@fontsource/raleway/900.css";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
+import {
+  MutationCache,
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import { ThemeProvider } from "@mui/material";
 import CssBaseline from "@mui/material/CssBaseline";
 import { SnackbarProvider } from "notistack";
@@ -19,9 +25,19 @@ import LoadingScreen from "./components/layout/LoadingScreen";
 import ErrorScreen from "./components/layout/ErrorScreen";
 import ConfirmProvider from "./providers/ConfirmProvider";
 import Snackbar from "./components/layout/Snackbar";
+import { authQueries } from "./queries/auth";
+
+const handleUnauthorized = (error: unknown) => {
+  if (isAxiosError(error) && error.response?.status === 401)
+    queryClient.setQueryData(authQueries.me.get().queryKey, (old) =>
+      old ? { ...old, data: { authenticated: false } } : old,
+    );
+};
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  queryCache: new QueryCache({ onError: handleUnauthorized }),
+  mutationCache: new MutationCache({ onError: handleUnauthorized }),
 });
 
 const router = createRouter({

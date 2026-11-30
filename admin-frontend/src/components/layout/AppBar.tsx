@@ -2,17 +2,14 @@ import React, { useState } from "react";
 import { styled } from "@mui/material/styles";
 import {
   Container,
-  IconButton,
   Stack,
   useMediaQuery,
   type StackProps,
 } from "@mui/material";
-import {
-  Menu as MenuIcon,
-  MenuOpen as MenuOpenIcon,
-} from "@mui/icons-material";
 import NavDrawer from "../modals/NavDrawer";
 import Link from "../links/Link";
+import AuthChip from "../buttons/AuthChip";
+import MenuIconButton from "../buttons/MenuIconButton";
 import { truncateText } from "@/utils/sx";
 import { APP_TITLE } from "@/constants/basic";
 
@@ -27,13 +24,19 @@ const StyledStack = styled(Stack)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
   zIndex: theme.zIndex.appBar,
+
+  "& .MuiContainer-root": {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
 }));
 
 const AppBar: React.FC<StackProps> = (props) => {
   /** Values */
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const isSm = useMediaQuery((theme) => theme.breakpoints.up("sm"));
+  const isXs = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 
   /** Callbacks */
 
@@ -42,25 +45,20 @@ const AppBar: React.FC<StackProps> = (props) => {
   return (
     <>
       <StyledStack component="header" direction="row" {...props}>
-        <Container
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
+        <Container>
           <Link variant="h1" to="/" sx={truncateText}>
             {APP_TITLE}
           </Link>
-          <IconButton color="primary" onClick={handleToggleMenuOpen}>
-            {menuOpen ? <MenuOpenIcon /> : <MenuIcon />}
-          </IconButton>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <AuthChip />
+            <MenuIconButton open={menuOpen} onClick={handleToggleMenuOpen} />
+          </Stack>
         </Container>
       </StyledStack>
       <NavDrawer
         open={menuOpen}
+        anchor={isXs ? "bottom" : "right"}
         onClose={handleToggleMenuOpen}
-        {...(isSm && { anchor: "right" })}
       />
     </>
   );

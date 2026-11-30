@@ -28,8 +28,8 @@ const NavList: React.FC<NavListProps> = ({
   const items = [
     { label: "Home", Icon: HomeIcon, to: "/" },
     { label: "Projects", Icon: ProjectIcon, to: "/projects" },
-    { label: "Login", Icon: AuthIcon, to: "/login" },
-  ];
+    { label: "Authentication", Icon: AuthIcon, to: "/auth" },
+  ] as const;
 
   return (
     <Stack divider={<Divider />} {...props}>

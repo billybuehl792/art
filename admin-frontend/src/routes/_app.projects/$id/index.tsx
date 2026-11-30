@@ -96,7 +96,7 @@ function RouteComponent() {
     <Container>
       <PageHeader
         title={
-          <Breadcrumbs sx={{ flexGrow: 1 }}>
+          <Breadcrumbs>
             <Link to="/">Home</Link>
             <Link to="/projects">Projects</Link>
             <Typography>{project.title}</Typography>

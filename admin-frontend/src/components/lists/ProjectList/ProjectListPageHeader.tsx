@@ -18,7 +18,7 @@ const TABS = [
   { value: null, label: "All" },
   { value: "art", label: "Art" },
   { value: "dev", label: "Dev" },
-];
+] as const;
 
 const ProjectListPageHeader: React.FC<ProjectListPageHeaderProps> = ({
   params,

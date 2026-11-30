@@ -20,7 +20,6 @@ import PageHeader from "@/components/layout/PageHeader";
 import Link from "@/components/links/Link";
 import { projectQueries } from "@/queries/projects";
 import { uploadQueries } from "@/queries/uploads";
-import { uploadCreateSchema } from "@/schemas/uploads";
 import { projectCreateSchema } from "@/schemas/projects";
 import type { Project } from "@/types/projects";
 
@@ -59,12 +58,12 @@ function RouteComponent() {
     if (!file) return undefined;
 
     const uploadResponse = await uploadCreateMutation.mutateAsync(
-      uploadCreateSchema.parse({ file }),
+      { file },
       {
-        onSettled: (_, error) =>
+        onError: () =>
           snackbar.enqueueSnackbar({
-            message: "File uploaded",
-            variant: error ? "error" : "success",
+            message: "Failed to upload file",
+            variant: "error",
           }),
       },
     );

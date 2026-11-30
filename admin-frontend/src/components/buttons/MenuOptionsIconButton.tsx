@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import {
+  Box,
   IconButton,
   ListItemIcon,
   ListItemText,
   Menu,
   MenuItem,
+  Tooltip,
+  useTheme,
   type IconButtonProps,
 } from "@mui/material";
 import { MoreVert as MoreVertIcon } from "@mui/icons-material";
@@ -20,32 +23,41 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
 }) => {
   /** Values */
 
+  const theme = useTheme();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = !!anchorEl;
 
   /** Callbacks */
 
   const handleOnClick: IconButtonProps["onClick"] = (event) =>
     setAnchorEl(event.currentTarget);
 
-  const handleOnClose = () => setAnchorEl(null);
+  const handleOnClose = (callback?: VoidFunction) => {
+    setAnchorEl(null);
+    if (callback)
+      setTimeout(() => callback?.(), theme.transitions.duration.leavingScreen);
+  };
 
   return (
     <>
-      <IconButton {...props} onClick={handleOnClick}>
-        <MoreVertIcon />
-      </IconButton>
-      <Menu anchorEl={anchorEl} open={!!anchorEl} onClose={handleOnClose}>
+      <Tooltip title="Options">
+        <Box component="span">
+          <IconButton {...props} onClick={handleOnClick}>
+            <MoreVertIcon />
+          </IconButton>
+        </Box>
+      </Tooltip>
+      <Menu
+        anchorEl={anchorEl}
+        open={open}
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClose={() => handleOnClose()}
+      >
         {options
           .filter(({ render }) => render != false)
           .map(({ id, title, subtitle, color, Icon, onClick }) => (
-            <MenuItem
-              key={id}
-              onClick={() => {
-                onClick();
-                handleOnClose();
-              }}
-              sx={{ "& .MuiSvgIcon-root": { mr: 1 } }}
-            >
+            <MenuItem key={id} onClick={() => handleOnClose(onClick)}>
               {!!Icon && (
                 <ListItemIcon>
                   <Icon color={color} />

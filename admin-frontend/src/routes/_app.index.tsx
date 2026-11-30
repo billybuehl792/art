@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  Breadcrumbs,
   Card,
   CardContent,
   Container,
@@ -10,8 +11,8 @@ import {
 import PageHeader from "@/components/layout/PageHeader";
 import CardActionAreaLink from "@/components/links/CardActionAreaLink";
 import { ProjectIcon } from "@/constants/projects";
-import { truncateText } from "@/utils/sx";
 import { AuthIcon } from "@/constants/auth";
+import { truncateText } from "@/utils/sx";
 
 export const Route = createFileRoute("/_app/")({
   component: RouteComponent,
@@ -21,13 +22,19 @@ function RouteComponent() {
   /** Values */
 
   const items = [
-    { label: "Login", to: "/login", Icon: AuthIcon },
+    { label: "Authentication", to: "/auth", Icon: AuthIcon },
     { label: "Projects", to: "/projects", Icon: ProjectIcon },
-  ];
+  ] as const;
 
   return (
     <Container>
-      <PageHeader title={<Typography>Home</Typography>} />
+      <PageHeader
+        title={
+          <Breadcrumbs>
+            <Typography>Home</Typography>
+          </Breadcrumbs>
+        }
+      />
       <Grid container spacing={2} sx={{ my: 2 }}>
         {items.map((item) => (
           <Grid key={item.label} size={{ xs: 12, sm: 6, md: 4 }}>

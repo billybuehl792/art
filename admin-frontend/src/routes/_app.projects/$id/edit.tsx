@@ -23,7 +23,6 @@ import ProjectForm, {
   type ProjectFormProps,
 } from "@/components/forms/ProjectForm";
 import { idSchema } from "@/schemas/basic";
-import { uploadCreateSchema } from "@/schemas/uploads";
 import { projectUpdateSchema } from "@/schemas/projects";
 import { isSameFile, urlToFile } from "@/utils/files";
 import { projectQueries } from "@/queries/projects";
@@ -48,7 +47,7 @@ export const Route = createFileRoute("/_app/projects/$id/edit")({
       console.error("Failed to fetch media or thumbnail:", error);
     }
 
-    return { project: { ...project, media } };
+    return { project, media };
   },
 });
 
@@ -62,7 +61,7 @@ function RouteComponent() {
   const confirm = useConfirm();
   const snackbar = useSnackbar();
 
-  const project = loaderData.project;
+  const { project, media } = loaderData;
 
   /** Mutations */
 
@@ -90,15 +89,15 @@ function RouteComponent() {
 
   const handleFileUpload = async (file: File | null) => {
     if (!file) return { mediaType: null, mediaUrl: null, thumbnailUrl: null };
-    if (project.media && isSameFile(file, project.media)) return undefined;
+    if (media && isSameFile(media, file)) return undefined;
 
     const uploadResponse = await uploadCreateMutation.mutateAsync(
-      uploadCreateSchema.parse({ file }),
+      { file },
       {
-        onSettled: (_, error) =>
+        onError: () =>
           snackbar.enqueueSnackbar({
-            message: "File uploaded",
-            variant: error ? "error" : "success",
+            message: "Failed to upload file",
+            variant: "error",
           }),
       },
     );
@@ -115,15 +114,15 @@ function RouteComponent() {
     await projectUpdateMutation.mutateAsync(
       projectUpdateSchema.parse({ ...body, ...mediaBody }),
       {
+        onSuccess: ({ data }) => {
+          snackbar.enqueueSnackbar(`Updated ${data.title} successfully`);
+          handleProjectNavigate(data);
+        },
         onError: () =>
           snackbar.enqueueSnackbar({
             message: `Failed to updated ${project.title}`,
             variant: "error",
           }),
-        onSuccess: ({ data }) => {
-          snackbar.enqueueSnackbar(`Updated ${data.title} successfully`);
-          handleProjectNavigate(data);
-        },
       },
     );
   };
@@ -166,7 +165,7 @@ function RouteComponent() {
     <Container>
       <PageHeader
         title={
-          <Breadcrumbs sx={{ flexGrow: 1 }}>
+          <Breadcrumbs>
             <Link to="/">Home</Link>
             <Link to="/projects">Projects</Link>
             <Link to="/projects/$id" params={{ id: String(project.id) }}>
@@ -181,7 +180,7 @@ function RouteComponent() {
         <Card>
           <CardContent>
             <ProjectForm
-              defaultValues={project}
+              defaultValues={{ ...project, media }}
               onSubmit={handleProjectUpdate}
               onCancel={handleBack}
             />

@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
-import { Route as AppLoginRouteImport } from './routes/_app.login'
+import { Route as AppAuthRouteImport } from './routes/_app.auth'
 import { Route as AppProjectsIndexRouteImport } from './routes/_app.projects/index'
 import { Route as AppProjectsCreateRouteImport } from './routes/_app.projects/create'
 import { Route as AppProjectsIdIndexRouteImport } from './routes/_app.projects/$id/index'
@@ -26,9 +26,9 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppLoginRoute = AppLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const AppAuthRoute = AppAuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProjectsIndexRoute = AppProjectsIndexRouteImport.update({
@@ -54,14 +54,14 @@ const AppProjectsIdEditRoute = AppProjectsIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
-  '/login': typeof AppLoginRoute
+  '/auth': typeof AppAuthRoute
   '/projects/create': typeof AppProjectsCreateRoute
   '/projects/': typeof AppProjectsIndexRoute
   '/projects/$id/edit': typeof AppProjectsIdEditRoute
   '/projects/$id/': typeof AppProjectsIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/login': typeof AppLoginRoute
+  '/auth': typeof AppAuthRoute
   '/': typeof AppIndexRoute
   '/projects/create': typeof AppProjectsCreateRoute
   '/projects': typeof AppProjectsIndexRoute
@@ -71,7 +71,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
-  '/_app/login': typeof AppLoginRoute
+  '/_app/auth': typeof AppAuthRoute
   '/_app/': typeof AppIndexRoute
   '/_app/projects/create': typeof AppProjectsCreateRoute
   '/_app/projects/': typeof AppProjectsIndexRoute
@@ -82,14 +82,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/login'
+    | '/auth'
     | '/projects/create'
     | '/projects/'
     | '/projects/$id/edit'
     | '/projects/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/login'
+    | '/auth'
     | '/'
     | '/projects/create'
     | '/projects'
@@ -98,7 +98,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_app'
-    | '/_app/login'
+    | '/_app/auth'
     | '/_app/'
     | '/_app/projects/create'
     | '/_app/projects/'
@@ -126,11 +126,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/login': {
-      id: '/_app/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof AppLoginRouteImport
+    '/_app/auth': {
+      id: '/_app/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AppAuthRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/projects/': {
@@ -165,7 +165,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
-  AppLoginRoute: typeof AppLoginRoute
+  AppAuthRoute: typeof AppAuthRoute
   AppIndexRoute: typeof AppIndexRoute
   AppProjectsCreateRoute: typeof AppProjectsCreateRoute
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
@@ -174,7 +174,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppLoginRoute: AppLoginRoute,
+  AppAuthRoute: AppAuthRoute,
   AppIndexRoute: AppIndexRoute,
   AppProjectsCreateRoute: AppProjectsCreateRoute,
   AppProjectsIndexRoute: AppProjectsIndexRoute,

@@ -80,7 +80,12 @@ export const createAppTheme = () =>
         },
       },
       MuiCardHeader: {
-        styleOverrides: { title: ({ theme }) => ({ ...theme.typography.h3 }) },
+        styleOverrides: { title: ({ theme }) => ({ ...theme.typography.h2 }) },
+      },
+      MuiCardActions: {
+        styleOverrides: {
+          root: ({ theme }) => ({ padding: theme.spacing(2) }),
+        },
       },
       MuiDialogContent: {
         styleOverrides: {
@@ -98,6 +103,14 @@ export const createAppTheme = () =>
           },
         },
       },
+      MuiImageList: { styleOverrides: { root: () => ({ margin: 0 }) } },
+      MuiImageListItemBar: {
+        styleOverrides: {
+          titleWrap: ({ theme }) => ({ color: theme.palette.text.primary }),
+          title: ({ theme }) => ({ color: theme.palette.text.primary }),
+          subtitle: ({ theme }) => ({ color: theme.palette.text.secondary }),
+        },
+      },
       MuiLink: { defaultProps: { underline: "none" } },
       MuiListItemButton: {
         styleOverrides: {
@@ -113,13 +126,8 @@ export const createAppTheme = () =>
           }),
         },
       },
-      MuiImageList: { styleOverrides: { root: () => ({ margin: 0 }) } },
-      MuiImageListItemBar: {
-        styleOverrides: {
-          titleWrap: ({ theme }) => ({ color: theme.palette.text.primary }),
-          title: ({ theme }) => ({ color: theme.palette.text.primary }),
-          subtitle: ({ theme }) => ({ color: theme.palette.text.secondary }),
-        },
+      MuiMenuItem: {
+        styleOverrides: { root: { "& .MuiSvgIcon-root": { mr: 1 } } },
       },
       MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
       MuiTab: {

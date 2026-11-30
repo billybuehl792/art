@@ -9,6 +9,7 @@ import {
   TextField,
   type BoxProps,
 } from "@mui/material";
+import { isAxiosError } from "axios";
 
 type LoginFormValues = z.infer<typeof loginFormSchema>;
 
@@ -43,10 +44,15 @@ const LoginForm: React.FC<LoginFormProps> = ({
     onSubmit: async ({ value, formApi }) => {
       try {
         await onSubmit(value);
-      } catch (_error) {
-        formApi.setErrorMap({
-          onSubmit: { form: "Incorrect username or password", fields: {} },
-        });
+      } catch (error) {
+        const message = isAxiosError(error) ? error.message : "Could not login";
+        formApi.setFieldMeta("password", (prev) => ({
+          ...prev,
+          errorMap: {
+            ...prev?.errorMap,
+            onSubmit: { message },
+          },
+        }));
       }
     },
   });
@@ -88,7 +94,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
                     value={state.value}
                     disabled={disabled}
                     error={!state.meta.isValid}
-                    helperText={state.meta.errors[0]?.message}
+                    helperText={state.meta.errors
+                      .map((e) => e?.message)
+                      .join(", ")}
                     onChange={(e) => handleChange(e.target.value)}
                     onBlur={handleBlur}
                   />
@@ -103,7 +111,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
                     value={state.value}
                     disabled={disabled}
                     error={!state.meta.isValid}
-                    helperText={state.meta.errors[0]?.message}
+                    helperText={state.meta.errors
+                      .map((e) => e?.message)
+                      .join(", ")}
                     onChange={(e) => handleChange(e.target.value)}
                     onBlur={handleBlur}
                   />
@@ -115,8 +125,10 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
         <form.Subscribe selector={(state) => state.errorMap}>
           {(errorMap) =>
-            !!errorMap.onSubmit && (
-              <FormHelperText error>{String(errorMap.onSubmit)}</FormHelperText>
+            !!errorMap.onSubmit?.form && (
+              <FormHelperText error>
+                {String(errorMap.onSubmit.form)}
+              </FormHelperText>
             )
           }
         </form.Subscribe>
