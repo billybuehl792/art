@@ -10,7 +10,8 @@ export default defineConfig(({ mode }) => {
     ? loadEnv(mode, path.resolve(import.meta.dirname, ".."), "")
     : {};
 
-  const backendProxyUrl = `http://localhost:${env.ADMIN_BE_PORT}`;
+  const backendProxyUrl = `http://localhost:${env.BE_PORT}`;
+  const adminBackendProxyUrl = `http://localhost:${env.ADMIN_BE_PORT}`;
 
   return {
     plugins: [
@@ -23,6 +24,7 @@ export default defineConfig(({ mode }) => {
       proxy: {
         "/api": { target: backendProxyUrl, changeOrigin: true },
         "/uploads": { target: backendProxyUrl, changeOrigin: true },
+        "/admin/api": { target: adminBackendProxyUrl, changeOrigin: true },
       },
     },
     build: {

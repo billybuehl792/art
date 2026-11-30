@@ -1,4 +1,5 @@
-import apiClient from "@/api";
+import publicApi from "@/api/publicApi";
+import adminApi from "@/api/adminApi";
 import type {
   Project,
   ProjectCreate,
@@ -11,17 +12,17 @@ import type {
 export const projectEndpoints = {
   projects: {
     get: (body?: ProjectListRequest) =>
-      apiClient.get<ProjectListResponse>("/projects", body),
-    post: (body: ProjectCreate) => apiClient.post<Project>("/projects", body),
+      publicApi.get<ProjectListResponse>("/projects", body),
+    post: (body: ProjectCreate) => adminApi.post<Project>("/projects", body),
     project: (id: Project["id"]) => ({
-      get: () => apiClient.get<Project>(`/projects/${id}`),
+      get: () => publicApi.get<Project>(`/projects/${id}`),
       patch: (body: ProjectUpdate) =>
-        apiClient.patch<Project>(`/projects/${id}`, body),
-      delete: () => apiClient.delete<void>(`/projects/${id}`),
+        adminApi.patch<Project>(`/projects/${id}`, body),
+      delete: () => adminApi.delete<void>(`/projects/${id}`),
     }),
     reorder: {
       patch: (body: ProjectListReorder) =>
-        apiClient.patch<void>("/projects/reorder", body),
+        adminApi.patch<void>("/projects/reorder", body),
     },
   },
 };

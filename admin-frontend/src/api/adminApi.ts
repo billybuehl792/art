@@ -3,16 +3,17 @@ import qs from "qs";
 
 const MOCK_DELAY = Number(import.meta.env.VITE_API_MOCK_DELAY ?? 0);
 
-const apiClient = axios.create({
-  baseURL: "/api",
+const adminApi = axios.create({
+  baseURL: "/admin/api",
+  withCredentials: true,
   timeout: 10_000,
   paramsSerializer: (params) => qs.stringify(params, { arrayFormat: "repeat" }),
 });
 
-apiClient.interceptors.response.use(async (response) => {
+adminApi.interceptors.response.use(async (response) => {
   if (MOCK_DELAY > 0)
     await new Promise((resolve) => setTimeout(resolve, MOCK_DELAY));
   return response;
 });
 
-export default apiClient;
+export default adminApi;

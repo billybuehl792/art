@@ -69,11 +69,18 @@ function RouteComponent() {
   /** Callbacks */
 
   const handleOnSearch: ProjectListPageHeaderProps["onSearch"] = (search) =>
-    navigate({ search: (params) => ({ ...params, search, page: 1 }) });
+    navigate({
+      search: (params) => ({ ...params, search, page: 1 }),
+      replace: true,
+    });
 
   const handleOnTabChange: ProjectListPageHeaderProps["onTabChange"] = (
     category,
-  ) => navigate({ search: (params) => ({ ...params, category, page: 1 }) });
+  ) =>
+    navigate({
+      search: (params) => ({ ...params, category, page: 1 }),
+      replace: true,
+    });
 
   const handleProjectOnClick = (project: Project) =>
     navigate({ to: "$id", params: { id: String(project.id) } });

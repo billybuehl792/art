@@ -1,19 +1,19 @@
 import { Router, type Response, type Request } from "express";
-import { getProjects, getProjectsCount, getProject } from "../queries/projects";
-import { HttpError } from "../utils/errors";
-import { idSchema } from "../schemas/basic";
+import {
+  getProjects,
+  getProjectsCount,
+  getProject,
+} from "../../queries/projects";
+import { HttpError } from "../../utils/errors";
+import { idSchema } from "../../schemas/basic";
 import {
   projectListRequestParamsSchema,
   projectListResponseSchema,
-} from "../schemas/projects";
+} from "../../schemas/projects";
 
-const publicRouter = Router();
+const publicProjectsRouter = Router();
 
-publicRouter.get("/health", (_req, res) => {
-  res.json({ status: "ok" });
-});
-
-publicRouter.get("/projects", async (req: Request, res: Response) => {
+publicProjectsRouter.get("/", async (req: Request, res: Response) => {
   const params = projectListRequestParamsSchema.parse(req.query);
 
   const [results, total] = await Promise.all([
@@ -31,7 +31,7 @@ publicRouter.get("/projects", async (req: Request, res: Response) => {
   );
 });
 
-publicRouter.get("/projects/:id", async (req: Request, res: Response) => {
+publicProjectsRouter.get("/:id", async (req: Request, res: Response) => {
   const projectId = idSchema.parse(req.params.id);
 
   const project = await getProject(projectId);
@@ -40,4 +40,4 @@ publicRouter.get("/projects/:id", async (req: Request, res: Response) => {
   res.status(200).json(project);
 });
 
-export default publicRouter;
+export default publicProjectsRouter;

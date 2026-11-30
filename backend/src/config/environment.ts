@@ -6,6 +6,7 @@ const result = z
 
     BE_USERNAME: z.string().min(1),
     BE_PASSWORD: z.string().min(1),
+    BE_SESSION_SECRET: z.string().min(1),
 
     BE_HOST: z.string().min(1),
     BE_PORT: z.coerce.number().int().positive(),

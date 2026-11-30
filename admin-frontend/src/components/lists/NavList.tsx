@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import {
   Divider,
   List,
@@ -11,6 +11,7 @@ import {
 import ListItemButtonLink from "../links/ListItemButtonLink";
 import { HomeIcon } from "@/constants/basic";
 import { ProjectIcon } from "@/constants/projects";
+import { AuthIcon } from "@/constants/auth";
 
 interface NavListProps extends StackProps {
   onNavigate?: VoidFunction;
@@ -24,26 +25,26 @@ const NavList: React.FC<NavListProps> = ({
 }) => {
   /** Values */
 
-  const buttonProps = useMemo(
-    () => ({
-      activeProps: { "data-active": true },
-      onClick: onNavigate,
-    }),
-    [onNavigate],
-  );
+  const items = [
+    { label: "Home", Icon: HomeIcon, to: "/" },
+    { label: "Projects", Icon: ProjectIcon, to: "/projects" },
+    { label: "Login", Icon: AuthIcon, to: "/login" },
+  ];
 
   return (
     <Stack divider={<Divider />} {...props}>
       <List {...slotProps?.list}>
-        <ListItemButtonLink to="/" {...buttonProps}>
-          <ListItemIcon children={<HomeIcon />} />
-          <ListItemText primary="Home" />
-        </ListItemButtonLink>
-
-        <ListItemButtonLink to="/projects" {...buttonProps}>
-          <ListItemIcon children={<ProjectIcon />} />
-          <ListItemText primary="Projects" />
-        </ListItemButtonLink>
+        {items.map((item) => (
+          <ListItemButtonLink
+            key={item.label}
+            to={item.to}
+            activeProps={{ "data-active": true }}
+            onClick={onNavigate}
+          >
+            <ListItemIcon children={<item.Icon />} />
+            <ListItemText primary={item.label} />
+          </ListItemButtonLink>
+        ))}
       </List>
     </Stack>
   );

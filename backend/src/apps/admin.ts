@@ -1,16 +1,24 @@
 import express from "express";
 import cors from "cors";
-import adminRouter from "../routes/admin";
+import sessionMiddleware from "../middleware/sessions";
 import { errorHandler } from "../utils/errors";
-import { basicAuth } from "../middleware/auth";
+import authRouter from "../routes/admin/auth";
+import requireAuth from "../middleware/requireAuth";
+import adminProjectsRouter from "../routes/admin/projects";
+import adminUploadsRouter from "../routes/admin/uploads";
 
 const adminApp = express();
 
 adminApp.use(cors());
 adminApp.use(express.json());
-adminApp.use(basicAuth);
-
-adminApp.use("/admin/api", adminRouter);
 adminApp.use(errorHandler);
+adminApp.use(sessionMiddleware);
+
+adminApp.use("/admin/api/auth", authRouter);
+
+adminApp.use(requireAuth);
+
+adminApp.use("/admin/api/projects", adminProjectsRouter);
+adminApp.use("/admin/api/uploads", adminUploadsRouter);
 
 export default adminApp;
