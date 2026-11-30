@@ -1,26 +1,28 @@
 import { Router } from "express";
-import { safeCompare } from "../../utils/auth";
 import { env } from "../../config/environment";
+import { safeCompare } from "../../utils/auth";
+import { HttpError } from "../../utils/errors";
+import { loginSchema } from "../../schemas/auth";
+import { ADMIN_SESSION_COOKIE_NAME } from "../../constants/auth";
 
 const authRouter = Router();
 
+authRouter.get("/me", (req, res) => {
+  return res.json({ authenticated: !!req.session.authenticated });
+});
+
 authRouter.post("/login", (req, res, next) => {
-  const { username, password } = req.body;
+  const { username, password } = loginSchema.parse(req.body);
 
   const isValid =
-    typeof username === "string" &&
-    typeof password === "string" &&
     safeCompare(username, env.BE_USERNAME) &&
     safeCompare(password, env.BE_PASSWORD);
 
-  if (!isValid)
-    return res.status(401).json({ message: "Invalid username or password" });
+  if (!isValid) throw new HttpError(401, "Invalid username or password");
 
   req.session.regenerate((error) => {
     if (error) return next(error);
-
     req.session.authenticated = true;
-
     req.session.save((error) => {
       if (error) return next(error);
       res.json({ authenticated: true });
@@ -28,15 +30,11 @@ authRouter.post("/login", (req, res, next) => {
   });
 });
 
-authRouter.get("/me", (req, res) => {
-  return res.json({ authenticated: !!req.session.authenticated });
-});
-
 authRouter.post("/logout", (req, res, next) => {
   req.session.destroy((error) => {
     if (error) return next(error);
 
-    res.clearCookie("admin.sid", {
+    res.clearCookie(ADMIN_SESSION_COOKIE_NAME, {
       httpOnly: true,
       secure: env.NODE_ENV === "production",
       sameSite: "lax",

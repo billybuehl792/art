@@ -13,33 +13,29 @@ import { UPLOAD_DIRS, UPLOAD_URLS } from "../../constants/uploads";
 
 const adminUploadsRouter = Router();
 
-adminUploadsRouter.post(
-  "/",
-  uploadFile.single("file"),
-  async (req: Request, res: Response) => {
-    if (!req.file) throw new HttpError(400, "No file uploaded");
+adminUploadsRouter.post("/", uploadFile.single("file"), async (req, res) => {
+  if (!req.file) throw new HttpError(400, "No file uploaded");
 
-    const thumbnail = await generateThumbnail(req.file, UPLOAD_DIRS.thumbnails);
+  const thumbnail = await generateThumbnail(req.file, UPLOAD_DIRS.thumbnails);
 
-    const mediaType = req.file?.mimetype;
-    const mediaUrl = req.file
-      ? path.join(UPLOAD_URLS.uploads, req.file.filename)
-      : undefined;
-    const thumbnailUrl = thumbnail
-      ? path.join(UPLOAD_URLS.thumbnails, thumbnail.filename)
-      : undefined;
+  const mediaType = req.file?.mimetype;
+  const mediaUrl = req.file
+    ? path.join(UPLOAD_URLS.uploads, req.file.filename)
+    : undefined;
+  const thumbnailUrl = thumbnail
+    ? path.join(UPLOAD_URLS.thumbnails, thumbnail.filename)
+    : undefined;
 
-    const response = uploadResponseSchema.parse({
-      mediaType,
-      mediaUrl,
-      thumbnailUrl,
-    });
+  const response = uploadResponseSchema.parse({
+    mediaType,
+    mediaUrl,
+    thumbnailUrl,
+  });
 
-    return res.status(200).json(response);
-  },
-);
+  res.json(response);
+});
 
-adminUploadsRouter.delete("/:filename", async (req: Request, res: Response) => {
+adminUploadsRouter.delete("/:filename", async (req, res) => {
   const filename = filenameSchema.parse(req.params.filename);
 
   const filePath = path.join(UPLOAD_DIRS.uploads, filename);
@@ -50,7 +46,7 @@ adminUploadsRouter.delete("/:filename", async (req: Request, res: Response) => {
 
   await cleanupFiles(filePath, thumbnailFilePath);
 
-  return res.status(204).send();
+  res.status(204).send();
 });
 
 export default adminUploadsRouter;

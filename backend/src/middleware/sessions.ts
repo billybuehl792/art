@@ -2,6 +2,7 @@ import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 import pool from "../db";
 import { env } from "../config/environment";
+import { ADMIN_SESSION_COOKIE_NAME } from "../constants/auth";
 
 const PgSession = connectPgSimple(session);
 
@@ -11,7 +12,7 @@ const sessionMiddleware = session({
     tableName: "admin_sessions",
     createTableIfMissing: true,
   }),
-  name: "admin.sid",
+  name: ADMIN_SESSION_COOKIE_NAME,
   secret: env.BE_SESSION_SECRET,
   resave: false,
   saveUninitialized: false,

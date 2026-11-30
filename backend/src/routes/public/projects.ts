@@ -1,4 +1,4 @@
-import { Router, type Response, type Request } from "express";
+import { Router } from "express";
 import {
   getProjects,
   getProjectsCount,
@@ -13,31 +13,25 @@ import {
 
 const publicProjectsRouter = Router();
 
-publicProjectsRouter.get("/", async (req: Request, res: Response) => {
+publicProjectsRouter.get("/", async (req, res) => {
   const params = projectListRequestParamsSchema.parse(req.query);
+  const { page, limit } = params;
 
   const [results, total] = await Promise.all([
     getProjects(params),
     getProjectsCount(params),
   ]);
 
-  res.json(
-    projectListResponseSchema.parse({
-      page: params.page,
-      limit: params.limit,
-      total,
-      results,
-    }),
-  );
+  res.json(projectListResponseSchema.parse({ page, limit, total, results }));
 });
 
-publicProjectsRouter.get("/:id", async (req: Request, res: Response) => {
+publicProjectsRouter.get("/:id", async (req, res) => {
   const projectId = idSchema.parse(req.params.id);
 
   const project = await getProject(projectId);
   if (!project) throw new HttpError(404, "Project not found");
 
-  res.status(200).json(project);
+  res.json(project);
 });
 
 export default publicProjectsRouter;

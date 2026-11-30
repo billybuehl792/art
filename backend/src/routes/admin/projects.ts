@@ -1,4 +1,4 @@
-import { Router, type Response, type Request } from "express";
+import { Router } from "express";
 import { idSchema } from "../../schemas/basic";
 import {
   projectCreateSchema,
@@ -14,29 +14,29 @@ import {
 
 const adminProjectsRouter = Router();
 
-adminProjectsRouter.post("/", async (req: Request, res: Response) => {
+adminProjectsRouter.post("/", async (req, res) => {
   const body = projectCreateSchema.parse(req.body);
   const project = await createProject(body);
-  return res.status(201).json(project);
+  res.status(201).json(project);
 });
 
-adminProjectsRouter.patch("/reorder", async (req: Request, res: Response) => {
+adminProjectsRouter.patch("/reorder", async (req, res) => {
   const body = projectListReorderSchema.parse(req.body);
   await reorderProject(body);
-  return res.sendStatus(204);
+  res.sendStatus(204);
 });
 
-adminProjectsRouter.patch("/:id", async (req: Request, res: Response) => {
+adminProjectsRouter.patch("/:id", async (req, res) => {
   const projectId = idSchema.parse(req.params.id);
   const body = projectUpdateSchema.parse(req.body);
   const project = await updateProject(projectId, body);
-  return res.status(200).json(project);
+  res.status(200).json(project);
 });
 
-adminProjectsRouter.delete("/:id", async (req: Request, res: Response) => {
+adminProjectsRouter.delete("/:id", async (req, res) => {
   const id = idSchema.parse(req.params.id);
   await deleteProject(id);
-  return res.sendStatus(204);
+  res.sendStatus(204);
 });
 
 export default adminProjectsRouter;
