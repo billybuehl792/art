@@ -15,11 +15,11 @@ export const projectQueries = {
         queryKey: [...PROJECTS_KEY, body] as const,
         initialPageParam: 1,
         staleTime: 5 * 60 * 1000, // 5 minutes
-        queryFn: ({ pageParam: page, queryKey }) =>
+        queryFn: ({ pageParam: page }) =>
           projectEndpoints.projects.get(
             projectListRequestSchema.parse({
               ...body,
-              params: { ...queryKey[1]?.params, page },
+              params: { ...body?.params, page },
             }),
           ),
         getNextPageParam: (lastPage) => {
@@ -32,14 +32,14 @@ export const projectQueries = {
       }),
     post: () =>
       mutationOptions({
-        mutationKey: [...PROJECTS_KEY, "post"],
+        mutationKey: [...PROJECTS_KEY, "post"] as const,
         mutationFn: projectEndpoints.projects.post,
         onSuccess: (_, __, ___, { client }) =>
           client.invalidateQueries({ queryKey: PROJECTS_KEY }),
       }),
     delete: () =>
       mutationOptions({
-        mutationKey: [...PROJECTS_KEY, "delete"],
+        mutationKey: [...PROJECTS_KEY, "project", "delete"] as const,
         mutationFn: (id: Project["id"]) =>
           projectEndpoints.projects.project(id).delete(),
         onSuccess: (_, __, ___, { client }) =>
@@ -48,19 +48,19 @@ export const projectQueries = {
     project: (id: Project["id"]) => ({
       get: () =>
         queryOptions({
-          queryKey: [...PROJECTS_KEY, id],
+          queryKey: [...PROJECTS_KEY, "project", id] as const,
           queryFn: () => projectEndpoints.projects.project(id).get(),
         }),
       patch: () =>
         mutationOptions({
-          mutationKey: [...PROJECTS_KEY, "patch", id],
+          mutationKey: [...PROJECTS_KEY, "project", "patch", id] as const,
           mutationFn: projectEndpoints.projects.project(id).patch,
           onSuccess: (_, __, ___, { client }) =>
             client.invalidateQueries({ queryKey: PROJECTS_KEY }),
         }),
       delete: () =>
         mutationOptions({
-          mutationKey: [...PROJECTS_KEY, "delete", id],
+          mutationKey: [...PROJECTS_KEY, "project", "delete", id] as const,
           mutationFn: projectEndpoints.projects.project(id).delete,
           onSuccess: (_, __, ___, { client }) =>
             client.invalidateQueries({ queryKey: PROJECTS_KEY }),

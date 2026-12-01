@@ -5,11 +5,9 @@ import CardActionArea, {
 } from "@mui/material/CardActionArea";
 
 const CardActionAreaLink = createLink(
-  forwardRef<HTMLAnchorElement, CardActionAreaProps<"a">>(
-    function CardActionAreaLink(props, ref) {
-      return <CardActionArea ref={ref} component="a" {...props} />;
-    },
-  ),
+  forwardRef<HTMLAnchorElement, CardActionAreaProps>((props, ref) => (
+    <CardActionArea ref={ref} component="a" {...props} />
+  )),
 );
 
 export default CardActionAreaLink;

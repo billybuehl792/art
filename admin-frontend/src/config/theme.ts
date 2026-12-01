@@ -126,11 +126,28 @@ export const createAppTheme = () =>
         },
       },
       MuiMenuItem: {
-        styleOverrides: { root: { "& .MuiSvgIcon-root": { mr: 1 } } },
+        styleOverrides: {
+          root: ({ theme }) => ({
+            "& .MuiSvgIcon-root": { marginRight: theme.spacing(1) },
+          }),
+        },
       },
       MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
+      MuiTabs: {
+        styleOverrides: {
+          root: ({ theme }) => ({ minHeight: theme.spacing(4) }),
+        },
+      },
       MuiTab: {
-        styleOverrides: { root: { textTransform: "none" } },
+        styleOverrides: {
+          root: ({ theme }) => ({
+            textTransform: "none",
+            minHeight: theme.spacing(4),
+            minWidth: theme.spacing(4),
+            padding: theme.spacing(1, 3),
+            ...theme.typography.body2,
+          }),
+        },
       },
       MuiTextField: { defaultProps: { size: "small" } },
       MuiToolbar: {

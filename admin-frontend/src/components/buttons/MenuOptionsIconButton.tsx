@@ -14,11 +14,14 @@ import { MoreVert as MoreVertIcon } from "@mui/icons-material";
 import type { MenuOption } from "@/types/basic";
 
 interface MenuOptionsIconButtonProps extends IconButtonProps {
+  title?: string;
   options: MenuOption[];
 }
 
 const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
   options,
+  title = "Options",
+  onClick,
   ...props
 }) => {
   /** Values */
@@ -29,8 +32,10 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
 
   /** Callbacks */
 
-  const handleOnClick: IconButtonProps["onClick"] = (event) =>
+  const handleOnClick: IconButtonProps["onClick"] = (event) => {
+    onClick?.(event);
     setAnchorEl(event.currentTarget);
+  };
 
   const handleOnClose = (callback?: VoidFunction) => {
     setAnchorEl(null);
@@ -40,9 +45,9 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
 
   return (
     <>
-      <Tooltip title="Options">
+      <Tooltip title={title}>
         <Box component="span">
-          <IconButton {...props} onClick={handleOnClick}>
+          <IconButton aria-label={title} {...props} onClick={handleOnClick}>
             <MoreVertIcon />
           </IconButton>
         </Box>
@@ -50,8 +55,8 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
       <Menu
         anchorEl={anchorEl}
         open={open}
-        aria-haspopup="true"
         aria-expanded={open}
+        aria-haspopup="true"
         onClose={() => handleOnClose()}
       >
         {options

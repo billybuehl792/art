@@ -6,7 +6,7 @@ export const authQueries = {
   me: {
     get: () =>
       queryOptions({
-        queryKey: [...AUTH_KEY, "me"],
+        queryKey: [...AUTH_KEY, "me"] as const,
         staleTime: Infinity,
         queryFn: authEndpoints.auth.me.get,
       }),
@@ -14,7 +14,7 @@ export const authQueries = {
   login: {
     post: () =>
       mutationOptions({
-        mutationKey: [...AUTH_KEY, "login"],
+        mutationKey: [...AUTH_KEY, "login"] as const,
         mutationFn: authEndpoints.auth.login.post,
         onSuccess: (_, __, ___, { client }) =>
           client.invalidateQueries({ queryKey: AUTH_KEY }),
@@ -23,7 +23,7 @@ export const authQueries = {
   logout: {
     post: () =>
       mutationOptions({
-        mutationKey: [...AUTH_KEY, "logout"],
+        mutationKey: [...AUTH_KEY, "logout"] as const,
         mutationFn: authEndpoints.auth.logout.post,
         onSuccess: (_, __, ___, { client }) =>
           client.invalidateQueries({ queryKey: AUTH_KEY }),

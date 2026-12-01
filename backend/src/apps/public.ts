@@ -8,9 +8,10 @@ const publicApp = express();
 
 publicApp.use(cors());
 publicApp.use(express.json());
-publicApp.use(errorHandler);
 
 publicApp.use("/api/projects", publicProjectsRouter);
 publicApp.use("/uploads", express.static(UPLOAD_DIRS.uploads));
+
+publicApp.use(errorHandler);
 
 export default publicApp;

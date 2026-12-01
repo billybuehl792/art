@@ -1,12 +1,7 @@
-import {
-  createFileRoute,
-  stripSearchParams,
-  useNavigate,
-} from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import {
   useInfiniteQuery,
   useMutation,
-  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
@@ -19,6 +14,7 @@ import {
   Typography,
 } from "@mui/material";
 import {
+  Add as AddIcon,
   Delete as DeleteIcon,
   Edit as EditIcon,
   Info as InfoIcon,
@@ -33,15 +29,16 @@ import ProjectList, {
 import { projectQueries } from "@/queries/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
 import { reorderInfiniteData } from "@/utils/queries";
+import { ProjectIcons } from "@/constants/projects";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
-import { authQueries } from "@/queries/auth";
+import ButtonLink from "@/components/links/ButtonLink";
 
 const validateSearch = projectListRequestSchema.shape.params;
 const tabs = [
-  { value: null, label: "All" },
-  { value: "art", label: "Art" },
-  { value: "dev", label: "Dev" },
+  { value: null, label: "All", Icon: ProjectIcons.Project },
+  { value: "art", label: "Art", Icon: ProjectIcons.ArtProject },
+  { value: "dev", label: "Dev", Icon: ProjectIcons.DevProject },
 ] as const;
 
 export const Route = createFileRoute("/_app/projects/")({
@@ -53,7 +50,8 @@ export const Route = createFileRoute("/_app/projects/")({
 function RouteComponent() {
   /** Values */
 
-  const navigate = useNavigate({ from: Route.fullPath });
+  const context = Route.useRouteContext();
+  const navigate = Route.useNavigate();
   const params = Route.useSearch();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
@@ -61,13 +59,12 @@ function RouteComponent() {
 
   /** Queries */
 
-  const meQuery = useQuery(authQueries.me.get());
   const projectListQueryOptions = projectQueries.projects.get({ params });
   const projectListQuery = useInfiniteQuery(projectListQueryOptions);
 
   /** Data */
 
-  const isAuthenticated = meQuery.isSuccess && meQuery.data.data.authenticated;
+  const isAuthenticated = context.authenticated;
   const isSortable = isAuthenticated && !!params.category && !params.search;
   const projects =
     projectListQuery.data?.pages.flatMap((page) => page.data.results) ?? [];
@@ -177,9 +174,13 @@ function RouteComponent() {
           </Breadcrumbs>
         }
         endContent={
-          <Link to="/projects/create" disabled={!isAuthenticated}>
-            Create
-          </Link>
+          <ButtonLink
+            to="/projects/create"
+            children="Create"
+            size="small"
+            disabled={!isAuthenticated}
+            startIcon={<AddIcon />}
+          />
         }
         bottomContent={
           <Stack spacing={1}>
@@ -192,7 +193,13 @@ function RouteComponent() {
               onChange={(_, value) => handleOnTabChange(value)}
             >
               {tabs.map((tab) => (
-                <Tab key={tab.label} value={tab.value} label={tab.label} />
+                <Tab
+                  key={tab.label}
+                  value={tab.value}
+                  label={tab.label}
+                  icon={<tab.Icon fontSize="small" />}
+                  iconPosition="start"
+                />
               ))}
             </Tabs>
           </Stack>

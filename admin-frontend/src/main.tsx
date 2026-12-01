@@ -42,7 +42,7 @@ const queryClient = new QueryClient({
 
 const router = createRouter({
   routeTree,
-  context: { queryClient },
+  context: { queryClient, authenticated: false },
   defaultPendingMs: 0,
   defaultPendingMinMs: 300,
   defaultPendingComponent: LoadingScreen,

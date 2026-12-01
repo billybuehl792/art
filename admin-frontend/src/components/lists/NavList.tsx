@@ -9,9 +9,9 @@ import {
   type StackProps,
 } from "@mui/material";
 import ListItemButtonLink from "../links/ListItemButtonLink";
-import { HomeIcon } from "@/constants/basic";
-import { ProjectIcon } from "@/constants/projects";
-import { AuthIcon } from "@/constants/auth";
+import { BasicIcons } from "@/constants/basic";
+import { ProjectIcons } from "@/constants/projects";
+import { AuthIcons } from "@/constants/auth";
 
 interface NavListProps extends StackProps {
   onNavigate?: VoidFunction;
@@ -19,9 +19,9 @@ interface NavListProps extends StackProps {
 }
 
 const items = [
-  { label: "Home", Icon: HomeIcon, to: "/" },
-  { label: "Projects", Icon: ProjectIcon, to: "/projects" },
-  { label: "Authentication", Icon: AuthIcon, to: "/auth" },
+  { label: "Home", Icon: BasicIcons.Home, to: "/" },
+  { label: "Projects", Icon: ProjectIcons.Project, to: "/projects" },
+  { label: "Authentication", Icon: AuthIcons.Auth, to: "/auth" },
 ] as const;
 
 const NavList: React.FC<NavListProps> = ({

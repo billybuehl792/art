@@ -6,12 +6,12 @@ export const uploadQueries = {
   uploads: {
     post: () =>
       mutationOptions({
-        mutationKey: [...UPLOADS_KEY, "post"],
+        mutationKey: [...UPLOADS_KEY, "post"] as const,
         mutationFn: uploadEndpoints.uploads.post,
       }),
     delete: () =>
       mutationOptions({
-        mutationKey: [...UPLOADS_KEY, "delete"],
+        mutationKey: [...UPLOADS_KEY, "delete"] as const,
         mutationFn: uploadEndpoints.uploads.delete,
       }),
   },

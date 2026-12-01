@@ -32,7 +32,11 @@ const StyledStack = styled(Stack)(({ theme }) => ({
   },
 }));
 
-const AppBar: React.FC<StackProps> = (props) => {
+interface AppBarProps extends StackProps {
+  authenticated: boolean;
+}
+
+const AppBar: React.FC<AppBarProps> = ({ authenticated, ...props }) => {
   /** Values */
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,7 +54,7 @@ const AppBar: React.FC<StackProps> = (props) => {
             {APP_TITLE}
           </Link>
           <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <AuthChip />
+            <AuthChip authenticated={authenticated} />
             <MenuIconButton open={menuOpen} onClick={handleToggleMenuOpen} />
           </Stack>
         </Container>

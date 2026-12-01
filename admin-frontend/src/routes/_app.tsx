@@ -7,9 +7,15 @@ export const Route = createFileRoute("/_app")({
 });
 
 function RouteComponent() {
+  /** Values */
+
+  const context = Route.useRouteContext();
+
+  const authenticated = context.authenticated;
+
   return (
     <>
-      <AppBar />
+      <AppBar authenticated={authenticated} />
       <Main>
         <Outlet />
       </Main>

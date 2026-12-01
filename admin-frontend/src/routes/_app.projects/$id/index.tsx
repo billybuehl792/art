@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
 import {
   Breadcrumbs,
@@ -15,7 +15,6 @@ import Link from "@/components/links/Link";
 import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import PageHeader from "@/components/layout/PageHeader";
 import useConfirm from "@/hooks/useConfirm";
-import { authQueries } from "@/queries/auth";
 import { projectQueries } from "@/queries/projects";
 import { idSchema } from "@/schemas/basic";
 import type { MenuOption } from "@/types/basic";
@@ -37,14 +36,13 @@ export const Route = createFileRoute("/_app/projects/$id/")({
 function RouteComponent() {
   /** Values */
 
+  const context = Route.useRouteContext();
   const navigate = Route.useNavigate();
   const project = Route.useLoaderData();
   const confirm = useConfirm();
   const snackbar = useSnackbar();
 
-  /** Queries */
-
-  const meQuery = useQuery(authQueries.me.get());
+  const isAuthenticated = context.authenticated;
 
   /** Mutations */
 
@@ -52,36 +50,33 @@ function RouteComponent() {
     projectQueries.projects.project(project.id).delete(),
   );
 
-  /** Data */
-
-  const isAuthenticated = meQuery.isSuccess && meQuery.data.data.authenticated;
-
   /** Callbacks */
 
   const handleProjectEdit = () =>
     navigate({ to: "/projects/$id/edit", params: { id: String(project.id) } });
 
-  const handleProjectDelete = () =>
-    confirm({
+  const handleProjectDelete = async () => {
+    const confirmed = await confirm({
       title: `Delete "${project.title}"?`,
       description:
         "This project and its associated data will be permanently deleted.",
       confirmButton: { children: "Delete", color: "error" },
       cancelButton: { color: "primary" },
-    }).then((confirmed) => {
-      if (confirmed)
-        projectDeleteMutation.mutate(undefined, {
-          onSuccess: () => {
-            snackbar.enqueueSnackbar(`Deleted Project: "${project.title}"`);
-            navigate({ to: "/projects" });
-          },
-          onError: () =>
-            snackbar.enqueueSnackbar({
-              message: `Error while deleting project: "${project.title}"`,
-              variant: "error",
-            }),
-        });
     });
+
+    if (confirmed)
+      projectDeleteMutation.mutate(undefined, {
+        onSuccess: () => {
+          snackbar.enqueueSnackbar(`Deleted Project: "${project.title}"`);
+          navigate({ to: "/projects" });
+        },
+        onError: () =>
+          snackbar.enqueueSnackbar({
+            message: `Error while deleting project: "${project.title}"`,
+            variant: "error",
+          }),
+      });
+  };
 
   /** Options */
 

@@ -22,21 +22,17 @@ import { authQueries } from "@/queries/auth";
 
 export const Route = createFileRoute("/_app/auth")({
   component: RouteComponent,
-  loader: async ({ context }) => {
-    const res = await context.queryClient.query(authQueries.me.get());
-    return res.data;
-  },
 });
 
 function RouteComponent() {
   /** Values */
 
   const router = useRouter();
-  const loaderData = Route.useLoaderData();
+  const context = Route.useRouteContext();
   const snackbar = useSnackbar();
   const confirm = useConfirm();
 
-  const isAuthenticated = loaderData.authenticated;
+  const isAuthenticated = context.authenticated;
 
   /** Mutations */
 

@@ -10,13 +10,13 @@ import {
 } from "@mui/material";
 import PageHeader from "@/components/layout/PageHeader";
 import CardActionAreaLink from "@/components/links/CardActionAreaLink";
-import { ProjectIcon } from "@/constants/projects";
-import { AuthIcon } from "@/constants/auth";
+import { ProjectIcons } from "@/constants/projects";
+import { AuthIcons } from "@/constants/auth";
 import { truncateText } from "@/utils/sx";
 
 const items = [
-  { label: "Authentication", to: "/auth", Icon: AuthIcon },
-  { label: "Projects", to: "/projects", Icon: ProjectIcon },
+  { label: "Authentication", to: "/auth", Icon: AuthIcons.Auth },
+  { label: "Projects", to: "/projects", Icon: ProjectIcons.Project },
 ] as const;
 
 export const Route = createFileRoute("/_app/")({
