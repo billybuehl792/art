@@ -14,18 +14,16 @@ import { ProjectIcon } from "@/constants/projects";
 import { AuthIcon } from "@/constants/auth";
 import { truncateText } from "@/utils/sx";
 
+const items = [
+  { label: "Authentication", to: "/auth", Icon: AuthIcon },
+  { label: "Projects", to: "/projects", Icon: ProjectIcon },
+] as const;
+
 export const Route = createFileRoute("/_app/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  /** Values */
-
-  const items = [
-    { label: "Authentication", to: "/auth", Icon: AuthIcon },
-    { label: "Projects", to: "/projects", Icon: ProjectIcon },
-  ] as const;
-
   return (
     <Container>
       <PageHeader

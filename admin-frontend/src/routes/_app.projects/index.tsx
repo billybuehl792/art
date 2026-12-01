@@ -6,10 +6,18 @@ import {
 import {
   useInfiniteQuery,
   useMutation,
+  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
-import { Container, Typography } from "@mui/material";
+import {
+  Breadcrumbs,
+  Container,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
 import {
   Delete as DeleteIcon,
   Edit as EditIcon,
@@ -17,19 +25,24 @@ import {
 } from "@mui/icons-material";
 import useConfirm from "@/hooks/useConfirm";
 import Link from "@/components/links/Link";
+import PageHeader from "@/components/layout/PageHeader";
+import SearchField from "@/components/fields/SearchField";
 import ProjectList, {
   type ProjectListProps,
 } from "@/components/lists/ProjectList";
-import ProjectListPageHeader, {
-  type ProjectListPageHeaderProps,
-} from "@/components/lists/ProjectList/ProjectListPageHeader";
 import { projectQueries } from "@/queries/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
 import { reorderInfiniteData } from "@/utils/queries";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
+import { authQueries } from "@/queries/auth";
 
 const validateSearch = projectListRequestSchema.shape.params;
+const tabs = [
+  { value: null, label: "All" },
+  { value: "art", label: "Art" },
+  { value: "dev", label: "Dev" },
+] as const;
 
 export const Route = createFileRoute("/_app/projects/")({
   validateSearch,
@@ -46,16 +59,16 @@ function RouteComponent() {
   const confirm = useConfirm();
   const snackbar = useSnackbar();
 
-  const { category, search } = params;
-  const isSortable = !!category && !search;
-
   /** Queries */
 
+  const meQuery = useQuery(authQueries.me.get());
   const projectListQueryOptions = projectQueries.projects.get({ params });
   const projectListQuery = useInfiniteQuery(projectListQueryOptions);
 
   /** Data */
 
+  const isAuthenticated = meQuery.isSuccess && meQuery.data.data.authenticated;
+  const isSortable = isAuthenticated && !!params.category && !params.search;
   const projects =
     projectListQuery.data?.pages.flatMap((page) => page.data.results) ?? [];
 
@@ -68,17 +81,15 @@ function RouteComponent() {
 
   /** Callbacks */
 
-  const handleOnSearch: ProjectListPageHeaderProps["onSearch"] = (search) =>
+  const handleOnSearch = (search: string) =>
     navigate({
       search: (params) => ({ ...params, search, page: 1 }),
       replace: true,
     });
 
-  const handleOnTabChange: ProjectListPageHeaderProps["onTabChange"] = (
-    category,
-  ) =>
+  const handleOnTabChange = (tab: (typeof tabs)[number]["value"]) =>
     navigate({
-      search: (params) => ({ ...params, category, page: 1 }),
+      search: (params) => ({ ...params, category: tab, page: 1 }),
       replace: true,
     });
 
@@ -113,14 +124,14 @@ function RouteComponent() {
     afterId,
     sorted,
   }) => {
-    if (!isSortable || !projectListQuery.data) return;
+    if (!isSortable || !projectListQuery.data || !params.category) return;
 
     await queryClient.cancelQueries(projectListQueryOptions);
 
     const sortedProjects = reorderInfiniteData(projectListQuery.data, sorted);
     queryClient.setQueryData(projectListQueryOptions.queryKey, sortedProjects);
 
-    const body = { targetId, afterId, category };
+    const body = { targetId, afterId, category: params.category };
     await projectListReorderMutation.mutateAsync(body, {
       onSettled: (_, error) =>
         snackbar.enqueueSnackbar({
@@ -143,6 +154,7 @@ function RouteComponent() {
       id: "edit",
       title: "Edit",
       Icon: EditIcon,
+      disabled: !isAuthenticated,
       onClick: () => handleProjectEdit(project),
     },
     {
@@ -150,20 +162,41 @@ function RouteComponent() {
       title: "Delete",
       color: "error",
       Icon: DeleteIcon,
+      disabled: !isAuthenticated,
       onClick: () => handleProjectDelete(project),
     },
   ];
 
   return (
     <Container>
-      <ProjectListPageHeader
-        breadcrumbs={[
-          <Link to="/">Home</Link>,
-          <Typography>Projects</Typography>,
-        ]}
-        params={params}
-        onSearch={handleOnSearch}
-        onTabChange={handleOnTabChange}
+      <PageHeader
+        title={
+          <Breadcrumbs>
+            <Link to="/">Home</Link>
+            <Typography>Projects</Typography>
+          </Breadcrumbs>
+        }
+        endContent={
+          <Link to="/projects/create" disabled={!isAuthenticated}>
+            Create
+          </Link>
+        }
+        bottomContent={
+          <Stack spacing={1}>
+            <SearchField
+              value={params?.search || ""}
+              onChange={handleOnSearch}
+            />
+            <Tabs
+              value={params?.category ?? null}
+              onChange={(_, value) => handleOnTabChange(value)}
+            >
+              {tabs.map((tab) => (
+                <Tab key={tab.label} value={tab.value} label={tab.label} />
+              ))}
+            </Tabs>
+          </Stack>
+        }
       />
       <ProjectList
         projects={projects}
@@ -173,7 +206,7 @@ function RouteComponent() {
         onLoadMore={projectListQuery.fetchNextPage}
         onRefetch={projectListQuery.refetch}
         {...(isSortable && { onSort: handleOnSort })}
-        sx={{ my: 2 }}
+        sx={{ py: 2 }}
         slotProps={{
           card: (project) => ({
             options: getProjectOptions(project),

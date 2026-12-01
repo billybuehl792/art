@@ -104,7 +104,7 @@ function RouteComponent() {
           </Breadcrumbs>
         }
       />
-      <Stack sx={{ my: 2 }}>
+      <Stack sx={{ py: 2 }}>
         <Card>
           <CardContent>
             <ProjectForm onSubmit={handleCreateProject} onCancel={handleBack} />

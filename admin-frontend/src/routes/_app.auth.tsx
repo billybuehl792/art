@@ -13,7 +13,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { Logout as LogoutIcon } from "@mui/icons-material";
+import { Check as CheckIcon, Logout as LogoutIcon } from "@mui/icons-material";
 import useConfirm from "@/hooks/useConfirm";
 import PageHeader from "@/components/layout/PageHeader";
 import Link from "@/components/links/Link";
@@ -97,12 +97,12 @@ function RouteComponent() {
         {isAuthenticated ? (
           <Card>
             <CardHeader
+              avatar={<CheckIcon color="success" />}
               title="Authenticated"
               subheader="You can create, update, and delete data now."
             />
             <CardActions>
               <Button
-                // size="small"
                 variant="outlined"
                 startIcon={<LogoutIcon />}
                 loading={logoutMutation.isPending}

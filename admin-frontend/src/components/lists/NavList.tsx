@@ -18,19 +18,17 @@ interface NavListProps extends StackProps {
   slotProps?: { list?: ListProps };
 }
 
+const items = [
+  { label: "Home", Icon: HomeIcon, to: "/" },
+  { label: "Projects", Icon: ProjectIcon, to: "/projects" },
+  { label: "Authentication", Icon: AuthIcon, to: "/auth" },
+] as const;
+
 const NavList: React.FC<NavListProps> = ({
   onNavigate,
   slotProps,
   ...props
 }) => {
-  /** Values */
-
-  const items = [
-    { label: "Home", Icon: HomeIcon, to: "/" },
-    { label: "Projects", Icon: ProjectIcon, to: "/projects" },
-    { label: "Authentication", Icon: AuthIcon, to: "/auth" },
-  ] as const;
-
   return (
     <Stack divider={<Divider />} {...props}>
       <List {...slotProps?.list}>

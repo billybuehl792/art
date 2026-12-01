@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
 import {
   Breadcrumbs,
@@ -15,6 +15,7 @@ import Link from "@/components/links/Link";
 import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import PageHeader from "@/components/layout/PageHeader";
 import useConfirm from "@/hooks/useConfirm";
+import { authQueries } from "@/queries/auth";
 import { projectQueries } from "@/queries/projects";
 import { idSchema } from "@/schemas/basic";
 import type { MenuOption } from "@/types/basic";
@@ -41,11 +42,19 @@ function RouteComponent() {
   const confirm = useConfirm();
   const snackbar = useSnackbar();
 
+  /** Queries */
+
+  const meQuery = useQuery(authQueries.me.get());
+
   /** Mutations */
 
   const projectDeleteMutation = useMutation(
     projectQueries.projects.project(project.id).delete(),
   );
+
+  /** Data */
+
+  const isAuthenticated = meQuery.isSuccess && meQuery.data.data.authenticated;
 
   /** Callbacks */
 
@@ -80,6 +89,7 @@ function RouteComponent() {
     {
       id: "edit",
       title: "Edit",
+      disabled: !isAuthenticated,
       Icon: EditIcon,
       onClick: handleProjectEdit,
     },
@@ -87,6 +97,7 @@ function RouteComponent() {
       id: "delete",
       title: "Delete",
       color: "error",
+      disabled: !isAuthenticated,
       Icon: DeleteIcon,
       onClick: handleProjectDelete,
     },

@@ -7,18 +7,10 @@ const DEFAULT_BLACK = "#141414";
 
 declare module "@mui/material/styles" {
   interface Theme {
-    layout: {
-      appBarHeight: number;
-      navPanelWidth: number;
-      footerHeight: number;
-    };
+    layout: { appBarHeight: number };
   }
   interface ThemeOptions {
-    layout?: {
-      appBarHeight: number;
-      navPanelWidth?: number;
-      footerHeight?: number;
-    };
+    layout?: { appBarHeight: number };
   }
 }
 
@@ -48,11 +40,7 @@ export const createAppTheme = () =>
         },
       },
     },
-    layout: {
-      appBarHeight: 60,
-      navPanelWidth: 200,
-      footerHeight: 32,
-    },
+    layout: { appBarHeight: 60 },
     typography: {
       fontFamily: "Raleway, sans-serif",
       subtitle1: { fontWeight: 600, fontSize: "1.5rem", lineHeight: 1.4 },
@@ -87,6 +75,7 @@ export const createAppTheme = () =>
           root: ({ theme }) => ({ padding: theme.spacing(2) }),
         },
       },
+      MuiContainer: { defaultProps: { maxWidth: "md" } },
       MuiDialogContent: {
         styleOverrides: {
           root: ({ theme }) => ({
@@ -111,7 +100,17 @@ export const createAppTheme = () =>
           subtitle: ({ theme }) => ({ color: theme.palette.text.secondary }),
         },
       },
-      MuiLink: { defaultProps: { underline: "none" } },
+      MuiLink: {
+        defaultProps: { underline: "none" },
+        styleOverrides: {
+          root: ({ theme }) => ({
+            '&[aria-disabled="true"]': {
+              color: theme.palette.text.disabled,
+              pointerEvents: "none",
+            },
+          }),
+        },
+      },
       MuiListItemButton: {
         styleOverrides: {
           root: ({ theme }) => ({

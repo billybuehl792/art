@@ -56,8 +56,12 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
       >
         {options
           .filter(({ render }) => render != false)
-          .map(({ id, title, subtitle, color, Icon, onClick }) => (
-            <MenuItem key={id} onClick={() => handleOnClose(onClick)}>
+          .map(({ id, title, subtitle, color, disabled, Icon, onClick }) => (
+            <MenuItem
+              key={id}
+              disabled={disabled}
+              onClick={() => handleOnClose(onClick)}
+            >
               {!!Icon && (
                 <ListItemIcon>
                   <Icon color={color} />

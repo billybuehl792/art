@@ -23,6 +23,7 @@ export interface MenuOption {
   title: string;
   subtitle?: string;
   color?: MenuItemColor;
+  disabled?: boolean;
   Icon: SvgIconComponent;
   onClick: VoidFunction;
 }
