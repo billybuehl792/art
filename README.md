@@ -28,6 +28,9 @@ Install dependencies for both applications:
 cd frontend
 npm install
 
+cd ../admin-frontend
+npm install
+
 cd ../backend
 npm install
 ```
@@ -48,13 +51,22 @@ cd frontend
 npm run dev
 ```
 
+In a separate terminal, start the admin-frontend:
+
+```bash
+cd admin-frontend
+npm run dev
+```
+
 The application will be available at:
 
-| Service     | Address                   |
-| ----------- | ------------------------- |
-| Frontend    | http://localhost:5173     |
-| Backend API | http://localhost:3000/api |
-| PostgreSQL  | localhost:5432            |
+| Service        | Address                         |
+| -------------- | ------------------------------- |
+| Frontend       | http://localhost:5173           |
+| Admin Frontend | http://localhost:5173           |
+| Backend API(s) | http://localhost:3000/api       |
+|                | http://localhost:3001/admin/api |
+| PostgreSQL     | localhost:5432                  |
 
 The Vite development server proxies API and upload requests to the backend.
 
@@ -87,11 +99,12 @@ docker compose up -d --build
 
 The application will be available at:
 
-| Service     | Address                   |
-| ----------- | ------------------------- |
-| Frontend    | http://localhost:8080     |
-| Backend API | http://localhost:8080/api |
-| PostgreSQL  | localhost:5432            |
+| Service        | Address                   |
+| -------------- | ------------------------- |
+| Frontend       | http://localhost:8080     |
+| Admin Frontend | http://localhost:8081     |
+| Backend API(s) | http://localhost:8080/api |
+| PostgreSQL     | localhost:5432            |
 
 The frontend uses Nginx to proxy API and upload requests to the backend.
 

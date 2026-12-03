@@ -13,12 +13,12 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { Check as CheckIcon, Logout as LogoutIcon } from "@mui/icons-material";
 import useConfirm from "@/hooks/useConfirm";
 import PageHeader from "@/components/layout/PageHeader";
 import Link from "@/components/links/Link";
 import LoginForm, { type LoginFormProps } from "@/components/forms/LoginForm";
 import { authQueries } from "@/queries/auth";
+import { AuthIcons } from "@/constants/auth";
 
 export const Route = createFileRoute("/_app/auth")({
   component: RouteComponent,
@@ -43,7 +43,8 @@ function RouteComponent() {
 
   const handleLogin: LoginFormProps["onSubmit"] = async (data) => {
     await loginMutation.mutateAsync(data, {
-      onSuccess: async () => {
+      onSuccess: async ({ data }) => {
+        if (!data.authenticated) throw new Error("Login failed");
         snackbar.enqueueSnackbar("Logged in!");
         await router.invalidate();
       },
@@ -93,14 +94,14 @@ function RouteComponent() {
         {isAuthenticated ? (
           <Card>
             <CardHeader
-              avatar={<CheckIcon color="success" />}
+              avatar={<AuthIcons.LoggedIn color="success" />}
               title="Authenticated"
               subheader="You can create, update, and delete data now."
             />
             <CardActions>
               <Button
                 variant="outlined"
-                startIcon={<LogoutIcon />}
+                startIcon={<AuthIcons.Logout />}
                 loading={logoutMutation.isPending}
                 onClick={handleLogout}
               >

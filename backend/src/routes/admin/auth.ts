@@ -3,7 +3,6 @@ import { env } from "../../config/environment";
 import { safeCompare } from "../../utils/auth";
 import { HttpError } from "../../utils/errors";
 import { loginSchema } from "../../schemas/auth";
-import { ADMIN_SESSION_COOKIE_NAME } from "../../constants/auth";
 
 const authRouter = Router();
 
@@ -15,8 +14,8 @@ authRouter.post("/login", (req, res, next) => {
   const { username, password } = loginSchema.parse(req.body);
 
   const isValid =
-    safeCompare(username, env.BE_USERNAME) &&
-    safeCompare(password, env.BE_PASSWORD);
+    safeCompare(username, env.ADMIN_BE_USERNAME) &&
+    safeCompare(password, env.ADMIN_BE_PASSWORD);
 
   if (!isValid) throw new HttpError(401, "Invalid username or password");
 
@@ -34,9 +33,9 @@ authRouter.post("/logout", (req, res, next) => {
   req.session.destroy((error) => {
     if (error) return next(error);
 
-    res.clearCookie(ADMIN_SESSION_COOKIE_NAME, {
+    res.clearCookie(env.ADMIN_BE_COOKIE_NAME, {
       httpOnly: true,
-      secure: env.NODE_ENV === "production",
+      secure: env.ADMIN_BE_COOKIE_SECURE,
       sameSite: "lax",
     });
 

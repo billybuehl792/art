@@ -6,10 +6,13 @@ import authRouter from "../routes/admin/auth";
 import requireAuth from "../middleware/requireAuth";
 import adminProjectsRouter from "../routes/admin/projects";
 import adminUploadsRouter from "../routes/admin/uploads";
+import { env } from "../config/environment";
 
 const adminApp = express();
 
-adminApp.use(cors());
+adminApp.use(
+  cors({ origin: `http://localhost:${env.ADMIN_FE_PORT}`, credentials: true }),
+);
 adminApp.use(express.json());
 adminApp.use(sessionMiddleware);
 

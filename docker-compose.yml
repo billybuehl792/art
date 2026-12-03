@@ -3,30 +3,13 @@ services:
     build: ./admin-frontend
     restart: unless-stopped
     environment:
+      BE_PORT: ${BE_PORT}
       ADMIN_BE_PORT: ${ADMIN_BE_PORT}
-      NGINX_ENVSUBST_FILTER: "^ADMIN_BE_PORT$"
+      NGINX_ENVSUBST_FILTER: "^(BE_PORT|ADMIN_BE_PORT)$"
     ports:
-      - "${ADMIN_FE_PORT}:80"
+      - "127.0.0.1:${ADMIN_FE_PORT}:80"
     depends_on:
       - backend
-      - admin-backend
-
-  admin-backend:
-    build: ./admin-backend
-    restart: unless-stopped
-    env_file:
-      - .env
-    environment:
-      NODE_ENV: production
-      ADMIN_BE_HOST: 0.0.0.0
-      DB_HOST: db
-      DB_PORT: 5432
-      UPLOAD_DIR: /app/uploads
-    depends_on:
-      db:
-        condition: service_healthy
-    volumes:
-      - ./uploads:/app/uploads
 
   frontend:
     build: ./frontend
@@ -46,10 +29,12 @@ services:
       - .env
     environment:
       NODE_ENV: production
-      BE_HOST: 0.0.0.0
       DB_HOST: db
       DB_PORT: 5432
       UPLOAD_DIR: /app/uploads
+    ports:
+      - "${BE_PORT}:${BE_PORT}"
+      - "127.0.0.1:${ADMIN_BE_PORT}:${ADMIN_BE_PORT}"
     depends_on:
       db:
         condition: service_healthy
@@ -67,7 +52,7 @@ services:
       - "127.0.0.1:${DB_PORT}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./admin-backend/db/init:/docker-entrypoint-initdb.d:ro
+      - ./backend/db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
