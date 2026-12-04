@@ -9,171 +9,147 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app.index'
-import { Route as AppArtRouteImport } from './routes/_app.art'
-import { Route as AppContactRouteImport } from './routes/_app.contact'
-import { Route as AppDevRouteImport } from './routes/_app.dev'
-import { Route as AppSettingsRouteImport } from './routes/_app.settings'
-import { Route as AppProjectsIdRouteImport } from './routes/_app.projects.$id'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArtRouteImport } from './routes/art'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DevRouteImport } from './routes/dev'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppIndexRoute = AppIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppArtRoute = AppArtRouteImport.update({
+const ArtRoute = ArtRouteImport.update({
   id: '/art',
   path: '/art',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppContactRoute = AppContactRouteImport.update({
+const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppDevRoute = AppDevRouteImport.update({
+const DevRoute = DevRouteImport.update({
   id: '/dev',
   path: '/dev',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppSettingsRoute = AppSettingsRouteImport.update({
+const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppProjectsIdRoute = AppProjectsIdRouteImport.update({
+const ProjectsIdRoute = ProjectsIdRouteImport.update({
   id: '/projects/$id',
   path: '/projects/$id',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
-  '/art': typeof AppArtRoute
-  '/contact': typeof AppContactRoute
-  '/dev': typeof AppDevRoute
-  '/settings': typeof AppSettingsRoute
-  '/projects/$id': typeof AppProjectsIdRoute
+  '/': typeof IndexRoute
+  '/art': typeof ArtRoute
+  '/contact': typeof ContactRoute
+  '/dev': typeof DevRoute
+  '/settings': typeof SettingsRoute
+  '/projects/$id': typeof ProjectsIdRoute
 }
 export interface FileRoutesByTo {
-  '/art': typeof AppArtRoute
-  '/contact': typeof AppContactRoute
-  '/dev': typeof AppDevRoute
-  '/settings': typeof AppSettingsRoute
-  '/': typeof AppIndexRoute
-  '/projects/$id': typeof AppProjectsIdRoute
+  '/': typeof IndexRoute
+  '/art': typeof ArtRoute
+  '/contact': typeof ContactRoute
+  '/dev': typeof DevRoute
+  '/settings': typeof SettingsRoute
+  '/projects/$id': typeof ProjectsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
-  '/_app/art': typeof AppArtRoute
-  '/_app/contact': typeof AppContactRoute
-  '/_app/dev': typeof AppDevRoute
-  '/_app/settings': typeof AppSettingsRoute
-  '/_app/': typeof AppIndexRoute
-  '/_app/projects/$id': typeof AppProjectsIdRoute
+  '/': typeof IndexRoute
+  '/art': typeof ArtRoute
+  '/contact': typeof ContactRoute
+  '/dev': typeof DevRoute
+  '/settings': typeof SettingsRoute
+  '/projects/$id': typeof ProjectsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/' | '/art' | '/contact' | '/dev' | '/settings' | '/projects/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/art' | '/contact' | '/dev' | '/settings' | '/' | '/projects/$id'
+  to: '/' | '/art' | '/contact' | '/dev' | '/settings' | '/projects/$id'
   id:
     | '__root__'
-    | '/_app'
-    | '/_app/art'
-    | '/_app/contact'
-    | '/_app/dev'
-    | '/_app/settings'
-    | '/_app/'
-    | '/_app/projects/$id'
+    | '/'
+    | '/art'
+    | '/contact'
+    | '/dev'
+    | '/settings'
+    | '/projects/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  ArtRoute: typeof ArtRoute
+  ContactRoute: typeof ContactRoute
+  DevRoute: typeof DevRoute
+  SettingsRoute: typeof SettingsRoute
+  ProjectsIdRoute: typeof ProjectsIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/': {
-      id: '/_app/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/art': {
-      id: '/_app/art'
+    '/art': {
+      id: '/art'
       path: '/art'
       fullPath: '/art'
-      preLoaderRoute: typeof AppArtRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ArtRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/contact': {
-      id: '/_app/contact'
+    '/contact': {
+      id: '/contact'
       path: '/contact'
       fullPath: '/contact'
-      preLoaderRoute: typeof AppContactRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/dev': {
-      id: '/_app/dev'
+    '/dev': {
+      id: '/dev'
       path: '/dev'
       fullPath: '/dev'
-      preLoaderRoute: typeof AppDevRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof DevRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/settings': {
-      id: '/_app/settings'
+    '/settings': {
+      id: '/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof AppSettingsRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/projects/$id': {
-      id: '/_app/projects/$id'
+    '/projects/$id': {
+      id: '/projects/$id'
       path: '/projects/$id'
       fullPath: '/projects/$id'
-      preLoaderRoute: typeof AppProjectsIdRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ProjectsIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AppRouteChildren {
-  AppArtRoute: typeof AppArtRoute
-  AppContactRoute: typeof AppContactRoute
-  AppDevRoute: typeof AppDevRoute
-  AppSettingsRoute: typeof AppSettingsRoute
-  AppIndexRoute: typeof AppIndexRoute
-  AppProjectsIdRoute: typeof AppProjectsIdRoute
-}
-
-const AppRouteChildren: AppRouteChildren = {
-  AppArtRoute: AppArtRoute,
-  AppContactRoute: AppContactRoute,
-  AppDevRoute: AppDevRoute,
-  AppSettingsRoute: AppSettingsRoute,
-  AppIndexRoute: AppIndexRoute,
-  AppProjectsIdRoute: AppProjectsIdRoute,
-}
-
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
-  AppRoute: AppRouteWithChildren,
+  IndexRoute: IndexRoute,
+  ArtRoute: ArtRoute,
+  ContactRoute: ContactRoute,
+  DevRoute: DevRoute,
+  SettingsRoute: SettingsRoute,
+  ProjectsIdRoute: ProjectsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

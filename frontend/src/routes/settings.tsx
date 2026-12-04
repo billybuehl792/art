@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Card, CardContent, Container } from "@mui/material";
 import SettingsForm from "@/components/forms/SettingsForm";
 
-export const Route = createFileRoute("/_app/settings")({
+export const Route = createFileRoute("/settings")({
   component: RouteComponent,
   staticData: { breadcrumb: { label: "settings" } },
 });

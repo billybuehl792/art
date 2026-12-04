@@ -1,5 +1,5 @@
 import React, { type ComponentType } from "react";
-import { Box, IconButton, Tooltip, type IconButtonProps } from "@mui/material";
+import { IconButton, Tooltip, type IconButtonProps } from "@mui/material";
 
 export interface SocialIconButtonProps extends IconButtonProps<"a"> {
   label: string;
@@ -13,18 +13,16 @@ const SocialIconButton: React.FC<SocialIconButtonProps> = ({
 }) => {
   return (
     <Tooltip title={label}>
-      <Box component="span">
-        <IconButton
-          component="a"
-          target="_blank"
-          rel="noopener noreferrer"
-          color="primary"
-          aria-label={label}
-          {...props}
-        >
-          <Icon />
-        </IconButton>
-      </Box>
+      <IconButton
+        component="a"
+        target="_blank"
+        rel="noopener noreferrer"
+        color="primary"
+        aria-label={label}
+        {...props}
+      >
+        <Icon />
+      </IconButton>
     </Tooltip>
   );
 };

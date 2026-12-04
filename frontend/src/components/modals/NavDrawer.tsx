@@ -4,7 +4,7 @@ import { Drawer, type DrawerProps, Stack, Typography } from "@mui/material";
 import NavList from "../lists/NavList";
 import SocialList from "../lists/SocialList";
 import CloseIconButton from "../buttons/CloseIconButton";
-import { APP_TITLE } from "../../constants";
+import { APP_TITLE } from "../../constants/app";
 import { truncateText } from "../../utils/sx";
 
 const classes = { header: "drawer-header", footer: "drawer-footer" };

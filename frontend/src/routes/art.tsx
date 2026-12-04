@@ -16,14 +16,9 @@ import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
 
 const category: Project["category"] = "art";
-const validateSearch = z.object({
-  project: z.preprocess((value) => {
-    const res = idSchema.safeParse(value);
-    return res.success ? res.data : undefined;
-  }, idSchema.optional()),
-});
+const validateSearch = z.object({ project: idSchema.optional() });
 
-export const Route = createFileRoute("/_app/art")({
+export const Route = createFileRoute("/art")({
   component: RouteComponent,
   validateSearch,
   search: { middlewares: [stripSearchParams(validateSearch.parse({}))] },
@@ -47,11 +42,9 @@ function RouteComponent() {
 
   /** Data */
 
-  const projects =
-    projectListQuery.data?.pages.flatMap((page) => page.data.results) ?? [];
-
+  const projects = projectListQuery.data?.pages.flatMap((p) => p.results) ?? [];
   const selectedProject = selectedProjectId
-    ? (projects.find(({ id }) => id === selectedProjectId) ?? selectedProjectId)
+    ? (projects.find((p) => p.id === selectedProjectId) ?? selectedProjectId)
     : null;
 
   /** Callbacks */

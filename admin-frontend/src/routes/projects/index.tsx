@@ -5,23 +5,10 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
-import {
-  Breadcrumbs,
-  Container,
-  Stack,
-  Tab,
-  Tabs,
-  Typography,
-} from "@mui/material";
-import {
-  Add as AddIcon,
-  Delete as DeleteIcon,
-  Edit as EditIcon,
-  Info as InfoIcon,
-} from "@mui/icons-material";
+import { Container, Tab, Tabs } from "@mui/material";
 import useConfirm from "@/hooks/useConfirm";
-import Link from "@/components/links/Link";
 import PageHeader from "@/components/layout/PageHeader";
+import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import SearchField from "@/components/fields/SearchField";
 import ProjectList, {
   type ProjectListProps,
@@ -32,7 +19,6 @@ import { reorderInfiniteData } from "@/utils/queries";
 import { ProjectIcons } from "@/constants/projects";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
-import ButtonLink from "@/components/links/ButtonLink";
 
 const validateSearch = projectListRequestSchema.shape.params;
 const tabs = [
@@ -41,7 +27,7 @@ const tabs = [
   { value: "dev", label: "Dev", Icon: ProjectIcons.DevProject },
 ] as const;
 
-export const Route = createFileRoute("/_app/projects/")({
+export const Route = createFileRoute("/projects/")({
   validateSearch,
   search: { middlewares: [stripSearchParams(validateSearch.parse({}))] },
   component: RouteComponent,
@@ -67,7 +53,7 @@ function RouteComponent() {
   const isAuthenticated = context.authenticated;
   const isSortable = isAuthenticated && !!params.category && !params.search;
   const projects =
-    projectListQuery.data?.pages.flatMap((page) => page.data.results) ?? [];
+    projectListQuery.data?.pages.flatMap((page) => page.results) ?? [];
 
   /** Mutations */
 
@@ -140,17 +126,27 @@ function RouteComponent() {
 
   /** Options */
 
+  const options: MenuOption[] = [
+    {
+      id: "create",
+      title: "Create",
+      disabled: !isAuthenticated,
+      Icon: ProjectIcons.Create,
+      onClick: () => navigate({ to: "/projects/create" }),
+    },
+  ];
+
   const getProjectOptions = (project: Project): MenuOption[] => [
     {
       id: "view",
       title: "View",
-      Icon: InfoIcon,
+      Icon: ProjectIcons.View,
       onClick: () => handleProjectOnClick(project),
     },
     {
       id: "edit",
       title: "Edit",
-      Icon: EditIcon,
+      Icon: ProjectIcons.Edit,
       disabled: !isAuthenticated,
       onClick: () => handleProjectEdit(project),
     },
@@ -158,7 +154,7 @@ function RouteComponent() {
       id: "delete",
       title: "Delete",
       color: "error",
-      Icon: DeleteIcon,
+      Icon: ProjectIcons.Delete,
       disabled: !isAuthenticated,
       onClick: () => handleProjectDelete(project),
     },
@@ -168,41 +164,23 @@ function RouteComponent() {
     <Container>
       <PageHeader
         title={
-          <Breadcrumbs>
-            <Link to="/">Home</Link>
-            <Typography>Projects</Typography>
-          </Breadcrumbs>
+          <SearchField value={params?.search || ""} onChange={handleOnSearch} />
         }
-        endContent={
-          <ButtonLink
-            to="/projects/create"
-            children="Create"
-            size="small"
-            disabled={!isAuthenticated}
-            startIcon={<AddIcon />}
-          />
-        }
+        endContent={<MenuOptionsIconButton options={options} />}
         bottomContent={
-          <Stack spacing={1}>
-            <SearchField
-              value={params?.search || ""}
-              onChange={handleOnSearch}
-            />
-            <Tabs
-              value={params?.category ?? null}
-              onChange={(_, value) => handleOnTabChange(value)}
-            >
-              {tabs.map((tab) => (
-                <Tab
-                  key={tab.label}
-                  value={tab.value}
-                  label={tab.label}
-                  icon={<tab.Icon fontSize="small" />}
-                  iconPosition="start"
-                />
-              ))}
-            </Tabs>
-          </Stack>
+          <Tabs
+            value={params?.category ?? null}
+            onChange={(_, value) => handleOnTabChange(value)}
+            children={tabs.map((tab) => (
+              <Tab
+                key={tab.label}
+                value={tab.value}
+                label={tab.label}
+                icon={<tab.Icon fontSize="small" />}
+                iconPosition="start"
+              />
+            ))}
+          />
         }
       />
       <ProjectList

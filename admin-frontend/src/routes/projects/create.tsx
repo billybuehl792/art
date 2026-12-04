@@ -1,5 +1,6 @@
 import {
   createFileRoute,
+  redirect,
   useCanGoBack,
   useRouter,
 } from "@tanstack/react-router";
@@ -22,9 +23,18 @@ import { projectQueries } from "@/queries/projects";
 import { uploadQueries } from "@/queries/uploads";
 import { projectCreateSchema } from "@/schemas/projects";
 import type { Project } from "@/types/projects";
+import { ProjectIcons } from "@/constants/projects";
 
-export const Route = createFileRoute("/_app/projects/create")({
+export const Route = createFileRoute("/projects/create")({
   component: RouteComponent,
+  beforeLoad: ({ context, location }) => {
+    if (!context.authenticated)
+      throw redirect({
+        to: "/auth",
+        search: { redirect: location.href },
+      });
+  },
+  loader: () => ({ crumb: { label: "Create", Icon: ProjectIcons.Create } }),
 });
 
 function RouteComponent() {
@@ -42,9 +52,9 @@ function RouteComponent() {
 
   /** Callbacks */
 
-  const handleBack = () => {
+  const handleBack = async () => {
     if (canGoBack) router.history.back();
-    else router.navigate({ to: "/projects" });
+    else await navigate({ to: "/projects" });
   };
 
   const handleNavigateProject = (project: Project) =>
@@ -56,8 +66,7 @@ function RouteComponent() {
 
   const handleFileUpload = async (file: File | null) => {
     if (!file) return undefined;
-
-    const uploadResponse = await uploadCreateMutation.mutateAsync(
+    return await uploadCreateMutation.mutateAsync(
       { file },
       {
         onError: () =>
@@ -67,26 +76,23 @@ function RouteComponent() {
           }),
       },
     );
-
-    return uploadResponse.data;
   };
 
   const handleCreateProject: ProjectFormProps["onSubmit"] = async ({
     media,
-    ...data
+    ...body
   }) => {
     const mediaBody = await handleFileUpload(media);
-
     await projectCreateMutation.mutateAsync(
-      projectCreateSchema.parse({ ...data, ...mediaBody }),
+      projectCreateSchema.parse({ ...body, ...mediaBody }),
       {
-        onSuccess: ({ data }) => {
-          snackbar.enqueueSnackbar(`Created Project: "${data.title}"`);
-          handleNavigateProject(data);
+        onSuccess: (project) => {
+          snackbar.enqueueSnackbar(`Created Project: "${project.title}"`);
+          handleNavigateProject(project);
         },
         onError: () =>
           snackbar.enqueueSnackbar({
-            message: "Error while creating project",
+            message: "Error creating project",
             variant: "error",
           }),
       },

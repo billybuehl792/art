@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  Box,
   IconButton,
   ListItemIcon,
   ListItemText,
@@ -10,17 +9,22 @@ import {
   useTheme,
   type IconButtonProps,
 } from "@mui/material";
-import { MoreVert as MoreVertIcon } from "@mui/icons-material";
+import {
+  MoreVert as MoreVertIcon,
+  type SvgIconComponent,
+} from "@mui/icons-material";
 import type { MenuOption } from "@/types/basic";
 
-interface MenuOptionsIconButtonProps extends IconButtonProps {
+export interface MenuOptionsIconButtonProps extends IconButtonProps {
   title?: string;
   options: MenuOption[];
+  Icon?: SvgIconComponent;
 }
 
 const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
   options,
   title = "Options",
+  Icon = MoreVertIcon,
   onClick,
   ...props
 }) => {
@@ -46,11 +50,9 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
   return (
     <>
       <Tooltip title={title}>
-        <Box component="span">
-          <IconButton aria-label={title} {...props} onClick={handleOnClick}>
-            <MoreVertIcon />
-          </IconButton>
-        </Box>
+        <IconButton aria-label={title} {...props} onClick={handleOnClick}>
+          <Icon />
+        </IconButton>
       </Tooltip>
       <Menu
         anchorEl={anchorEl}

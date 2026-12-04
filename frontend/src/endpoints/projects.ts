@@ -1,4 +1,4 @@
-import apiClient from "@/api";
+import api from "@/api/publicApi";
 import type {
   Project,
   ProjectListRequest,
@@ -8,9 +8,9 @@ import type {
 export const projectEndpoints = {
   projects: {
     get: (body?: ProjectListRequest) =>
-      apiClient.get<ProjectListResponse>("/projects", body),
+      api.get<ProjectListResponse>("/projects", body).then((res) => res.data),
     project: (id: Project["id"]) => ({
-      get: () => apiClient.get<Project>(`/projects/${id}`),
+      get: () => api.get<Project>(`/projects/${id}`).then((res) => res.data),
     }),
   },
 };

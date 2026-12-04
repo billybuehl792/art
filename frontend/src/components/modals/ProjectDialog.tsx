@@ -53,7 +53,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
 
   /** Data */
 
-  const project = (isId ? projectQuery.data?.data : projectProp) ?? null;
+  const project = (isId ? projectQuery.data : projectProp) ?? null;
   const options =
     (!!project &&
       !!optionsProp &&

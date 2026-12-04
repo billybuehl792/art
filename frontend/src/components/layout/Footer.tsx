@@ -1,7 +1,7 @@
 import React from "react";
 import { styled } from "@mui/material/styles";
 import { Box, Typography, type BoxProps } from "@mui/material";
-import { APP_TITLE } from "../../constants";
+import { APP_TITLE } from "../../constants/app";
 import { truncateText } from "../../utils/sx";
 
 const StyledBox = styled(Box)(({ theme }) => ({

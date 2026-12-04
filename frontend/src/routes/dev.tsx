@@ -10,7 +10,7 @@ import type { MenuOption } from "@/types/basic";
 
 const category: Project["category"] = "dev";
 
-export const Route = createFileRoute("/_app/dev")({
+export const Route = createFileRoute("/dev")({
   component: RouteComponent,
   staticData: { breadcrumb: { label: category } },
 });
@@ -30,8 +30,7 @@ function RouteComponent() {
 
   /** Data */
 
-  const projects =
-    projectListQuery.data?.pages.flatMap((page) => page.data.results) ?? [];
+  const projects = projectListQuery.data?.pages.flatMap((p) => p.results) ?? [];
 
   /** Callbacks */
 

@@ -40,7 +40,7 @@ export const createAppTheme = () =>
         },
       },
     },
-    layout: { appBarHeight: 60 },
+    layout: { appBarHeight: 86 },
     typography: {
       fontFamily: "Raleway, sans-serif",
       subtitle1: { fontWeight: 600, fontSize: "1.5rem", lineHeight: 1.4 },
@@ -57,6 +57,12 @@ export const createAppTheme = () =>
     zIndex: { appBar: 1100, drawer: 1200 },
     components: {
       MuiAppBar: { defaultProps: { elevation: 0 } },
+      MuiBreadcrumbs: {
+        styleOverrides: {
+          ol: { flexWrap: "nowrap", overflowX: "auto" },
+          li: { whiteSpace: "nowrap" },
+        },
+      },
       MuiButton: {
         styleOverrides: { root: { textTransform: "none" } },
         defaultProps: { disableElevation: true },
@@ -68,7 +74,10 @@ export const createAppTheme = () =>
         },
       },
       MuiCardHeader: {
-        styleOverrides: { title: ({ theme }) => ({ ...theme.typography.h2 }) },
+        styleOverrides: {
+          title: ({ theme }) => ({ ...theme.typography.h2 }),
+          action: { alignSelf: "center" },
+        },
       },
       MuiCardActions: {
         styleOverrides: {

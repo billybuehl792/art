@@ -39,7 +39,7 @@ const ConfirmDialog: React.FC<IConfirmDialogProps> = ({
   ...props
 }) => {
   return (
-    <Dialog maxWidth="xs" onClose={onClose} {...props}>
+    <Dialog maxWidth="sm" onClose={onClose} {...props}>
       <Stack
         direction="row"
         sx={(theme) => ({

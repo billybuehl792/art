@@ -17,7 +17,6 @@ const AuthChip: React.FC<AuthChipProps> = ({ authenticated, ...props }) => {
       <Box component="span">
         <ChipLink
           label={label}
-          to="/auth"
           size="small"
           variant="outlined"
           icon={authenticated ? <AuthIcons.LoggedIn /> : <AuthIcons.Login />}

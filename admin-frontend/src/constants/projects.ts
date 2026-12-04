@@ -1,4 +1,12 @@
-import { Article, Brush, Code } from "@mui/icons-material";
+import {
+  Add,
+  Article,
+  Brush,
+  Code,
+  Delete,
+  Edit,
+  Info,
+} from "@mui/icons-material";
 
 /** Queries */
 
@@ -10,4 +18,8 @@ export const ProjectIcons = {
   Project: Article,
   ArtProject: Brush,
   DevProject: Code,
+  View: Info,
+  Create: Add,
+  Edit,
+  Delete,
 };

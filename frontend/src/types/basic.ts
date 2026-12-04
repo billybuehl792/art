@@ -5,7 +5,6 @@ import type {
   listRequestParamsSchema,
   listResponseSchema,
 } from "@/schemas/basic";
-import type { LinkProps } from "@mui/material";
 
 /** Basic */
 
@@ -28,7 +27,7 @@ export interface MenuOption {
   onClick: VoidFunction;
 }
 
-export interface Breadcrumb extends LinkProps {
+export interface Breadcrumb {
   label: string;
   Icon?: SvgIconComponent;
 }

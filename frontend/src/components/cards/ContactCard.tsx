@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardContent,
+  Collapse,
   Divider,
   Link,
   Stack,
@@ -9,31 +10,41 @@ import {
   type CardProps,
   type LinkProps,
 } from "@mui/material";
-import {
-  Article,
-  Mail as MailIcon,
-  OpenInNew as OpenInNewIcon,
-} from "@mui/icons-material";
+import { OpenInNew as OpenInNewIcon } from "@mui/icons-material";
 import SocialList from "../lists/SocialList";
+import { AUTHOR_DETAILS } from "@/constants/app";
 import { sxArray, truncateText } from "@/utils/sx";
-import { RESUME, EMAIL } from "@/constants";
+import ExpandIconButton from "../buttons/ExpandIconButton";
 
 const ContactCard: React.FC<CardProps> = (props) => {
   /** Values */
 
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   const items = [
     {
-      label: "Email",
-      Icon: MailIcon,
-      value: <ContactCardLink children={EMAIL} href={`mailto:${EMAIL}`} />,
+      label: AUTHOR_DETAILS.email.label,
+      open: emailOpen,
+      Icon: AUTHOR_DETAILS.email.Icon,
+      onOpenToggle: setEmailOpen,
+      value: (
+        <ContactCardLink
+          children={AUTHOR_DETAILS.email.value}
+          href={`mailto:${AUTHOR_DETAILS.email}`}
+        />
+      ),
     },
     {
-      label: "Resume",
-      Icon: Article,
+      label: AUTHOR_DETAILS.resume.label,
+      open: resumeOpen,
+      Icon: AUTHOR_DETAILS.resume.Icon,
+      onOpenToggle: setResumeOpen,
       value: (
         <Stack sx={{ alignItems: "flex-start" }}>
-          <ContactCardLink children="Dev Resume" href={RESUME.DEV} />
-          <ContactCardLink children="Design Resume" href={RESUME.DESIGN} />
+          {Object.values(AUTHOR_DETAILS.resume.items).map(({ label, href }) => (
+            <ContactCardLink key={label} href={href} children={label} />
+          ))}
         </Stack>
       ),
     },
@@ -43,8 +54,10 @@ const ContactCard: React.FC<CardProps> = (props) => {
     <Card {...props}>
       <CardContent>
         <Stack spacing={2} divider={<Divider />} sx={{ px: 3, py: 1 }}>
-          <Stack spacing={0.5}>
-            <Typography variant="h2">Here is my contact info</Typography>
+          <Stack spacing={0.5} sx={{ overflow: "hidden" }}>
+            <Typography variant="h2" sx={truncateText}>
+              Here is my contact info
+            </Typography>
             <Typography variant="caption">
               reach out if you like my art and stuff
             </Typography>
@@ -61,14 +74,19 @@ const ContactCard: React.FC<CardProps> = (props) => {
               />
             }
           >
-            <Stack spacing={1} sx={{ overflow: "hidden" }}>
-              {items.map((item) => (
-                <Stack key={item.label} direction="row" spacing={2}>
-                  <item.Icon fontSize="small" />
-                  <Stack spacing={0.5}>
-                    <Typography variant="h3">{item.label}</Typography>
-                    {item.value}
+            <Stack spacing={1} sx={{ flex: 1, minWidth: 200 }}>
+              {items.map(({ label, open, Icon, value, onOpenToggle }) => (
+                <Stack key={label}>
+                  <Stack direction="row" sx={{ alignItems: "center" }}>
+                    <Icon fontSize="small" sx={{ mr: 1.5 }} />
+                    <Typography variant="h3" sx={{ mr: 1 }}>
+                      {label}
+                    </Typography>
+                    <ExpandIconButton open={open} onToggle={onOpenToggle} />
                   </Stack>
+                  <Collapse in={open} mountOnEnter unmountOnExit>
+                    <Stack sx={{ pl: 4, pt: 0.5 }}>{value}</Stack>
+                  </Collapse>
                 </Stack>
               ))}
             </Stack>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, type ContainerProps } from "@mui/material";
+import { Container, Stack, type ContainerProps } from "@mui/material";
 import StatusCard, { type StatusCardProps } from "../cards/StatusCard";
 
 interface LoadingScreenProps extends ContainerProps {
@@ -12,7 +12,9 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({
 }) => {
   return (
     <Container variant="centered" {...props}>
-      <StatusCard status="loading" {...slotProps?.card} />
+      <Stack sx={{ py: 2 }}>
+        <StatusCard status="loading" {...slotProps?.card} />
+      </Stack>
     </Container>
   );
 };

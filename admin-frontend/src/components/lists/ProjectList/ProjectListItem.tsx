@@ -1,7 +1,6 @@
 import React, { type ReactNode } from "react";
 import { useSortable } from "@dnd-kit/react/sortable";
 import {
-  Avatar,
   IconButton,
   ListItem,
   ListItemAvatar,
@@ -11,6 +10,7 @@ import {
   type ListItemProps,
 } from "@mui/material";
 import { DragIndicator as DragIndicatorIcon } from "@mui/icons-material";
+import ProjectAvatar from "@/components/icons/ProjectAvatar";
 import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import { sxArray, truncateText } from "@/utils/sx";
 import type { Project } from "@/types/projects";
@@ -45,15 +45,12 @@ const ProjectListItemBase: React.FC<ProjectListItemBaseProps> = ({
   const renderBody = () => (
     <>
       {startContent}
-      {!!project.thumbnailUrl && (
-        <ListItemAvatar>
-          <Avatar
-            variant="rounded"
-            alt={project.title}
-            src={project.thumbnailUrl}
-          />
-        </ListItemAvatar>
-      )}
+      <ListItemAvatar>
+        <ProjectAvatar
+          project={project}
+          sx={{ bgcolor: "inherit", color: "inherit" }}
+        />
+      </ListItemAvatar>
       <ListItemText
         primary={project.title}
         secondary={project.subtitle}

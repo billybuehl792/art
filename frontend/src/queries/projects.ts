@@ -18,19 +18,16 @@ export const projectQueries = {
               params: { ...queryKey[1]?.params, page },
             }),
           ),
-        getNextPageParam: (lastPage) => {
-          const nextPage = lastPage.data.page + 1;
-          return nextPage <=
-            Math.ceil(lastPage.data.total / lastPage.data.limit)
-            ? nextPage
-            : undefined;
+        getNextPageParam: ({ page, total, limit }) => {
+          const nextPage = page + 1;
+          return nextPage <= Math.ceil(total / limit) ? nextPage : undefined;
         },
       }),
     project: (id: Project["id"]) => ({
       get: () =>
         queryOptions({
-          queryKey: [...PROJECTS_KEY, id],
-          queryFn: () => projectEndpoints.projects.project(id).get(),
+          queryKey: [...PROJECTS_KEY, id] as const,
+          queryFn: projectEndpoints.projects.project(id).get,
         }),
     }),
   },

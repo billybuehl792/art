@@ -79,6 +79,25 @@ export const createAppTheme = createTheme({
   shape: { borderRadius: 8 },
   zIndex: { appBar: 1100, drawer: 1200 },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: (theme) => ({
+        "*": {
+          scrollbarWidth: "thin",
+          scrollbarColor: `${theme.palette.primary.main} transparent`,
+        },
+        "*::-webkit-scrollbar": { width: "8px", height: "8px" },
+        "*::-webkit-scrollbar-track": { background: "transparent" },
+        "*::-webkit-scrollbar-thumb": {
+          backgroundColor: theme.palette.divider,
+          borderRadius: "8px",
+          border: "2px solid transparent",
+          backgroundClip: "content-box",
+        },
+        "*::-webkit-scrollbar-thumb:hover": {
+          backgroundColor: theme.palette.text.secondary,
+        },
+      }),
+    },
     MuiButton: {
       styleOverrides: { root: { textTransform: "none" } },
       defaultProps: { disableElevation: true },

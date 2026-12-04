@@ -1,24 +1,22 @@
 import {
   createFileRoute,
   notFound,
+  redirect,
   useCanGoBack,
   useRouter,
 } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
 import {
-  Breadcrumbs,
   Card,
   CardContent,
+  CardHeader,
   Container,
+  Divider,
   Stack,
-  Typography,
 } from "@mui/material";
 import { Delete as DeleteIcon } from "@mui/icons-material";
 import useConfirm from "@/hooks/useConfirm";
-import Link from "@/components/links/Link";
-import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
-import PageHeader from "@/components/layout/PageHeader";
 import ProjectForm, {
   type ProjectFormProps,
 } from "@/components/forms/ProjectForm";
@@ -27,16 +25,26 @@ import { projectUpdateSchema } from "@/schemas/projects";
 import { isSameFile, urlToFile } from "@/utils/files";
 import { projectQueries } from "@/queries/projects";
 import { uploadQueries } from "@/queries/uploads";
+import { ProjectIcons } from "@/constants/projects";
 import type { MenuOption } from "@/types/basic";
 import type { Project } from "@/types/projects";
+import ProjectAvatar from "@/components/icons/ProjectAvatar";
+import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 
-export const Route = createFileRoute("/_app/projects/$id/edit")({
+export const Route = createFileRoute("/projects/$id/edit")({
   component: RouteComponent,
-  loader: async ({ params, context }) => {
+  beforeLoad: ({ context, location }) => {
+    if (!context.authenticated)
+      throw redirect({
+        to: "/auth",
+        search: { redirect: location.href },
+      });
+  },
+  loader: async ({ params, context: { queryClient } }) => {
     const idParse = idSchema.safeParse(params.id);
     if (!idParse.success) throw notFound();
 
-    const { data: project } = await context.queryClient.query(
+    const project = await queryClient.query(
       projectQueries.projects.project(idParse.data).get(),
     );
 
@@ -47,7 +55,10 @@ export const Route = createFileRoute("/_app/projects/$id/edit")({
       console.error("Failed to fetch media or thumbnail:", error);
     }
 
-    return { project, media };
+    return {
+      project: { ...project, media },
+      crumb: { label: "Edit", Icon: ProjectIcons.Edit },
+    };
   },
 });
 
@@ -61,7 +72,7 @@ function RouteComponent() {
   const confirm = useConfirm();
   const snackbar = useSnackbar();
 
-  const { project, media } = loaderData;
+  const { media, ...project } = loaderData.project;
 
   /** Mutations */
 
@@ -91,7 +102,7 @@ function RouteComponent() {
     if (!file) return { mediaType: null, mediaUrl: null, thumbnailUrl: null };
     if (media && isSameFile(media, file)) return undefined;
 
-    const uploadResponse = await uploadCreateMutation.mutateAsync(
+    return await uploadCreateMutation.mutateAsync(
       { file },
       {
         onError: () =>
@@ -101,8 +112,6 @@ function RouteComponent() {
           }),
       },
     );
-
-    return uploadResponse.data;
   };
 
   const handleProjectUpdate: ProjectFormProps["onSubmit"] = async ({
@@ -114,9 +123,9 @@ function RouteComponent() {
     await projectUpdateMutation.mutateAsync(
       projectUpdateSchema.parse({ ...body, ...mediaBody }),
       {
-        onSuccess: ({ data }) => {
-          snackbar.enqueueSnackbar(`Updated ${data.title} successfully`);
-          handleProjectNavigate(data);
+        onSuccess: (project) => {
+          snackbar.enqueueSnackbar(`Updated ${project.title} successfully`);
+          handleProjectNavigate(project);
         },
         onError: () =>
           snackbar.enqueueSnackbar({
@@ -163,21 +172,14 @@ function RouteComponent() {
 
   return (
     <Container>
-      <PageHeader
-        title={
-          <Breadcrumbs>
-            <Link to="/">Home</Link>
-            <Link to="/projects">Projects</Link>
-            <Link to="/projects/$id" params={{ id: String(project.id) }}>
-              {project.title}
-            </Link>
-            <Typography>Edit</Typography>
-          </Breadcrumbs>
-        }
-        endContent={<MenuOptionsIconButton options={options} />}
-      />
-      <Stack sx={{ my: 2 }}>
+      <Stack sx={{ py: 2 }}>
         <Card>
+          <CardHeader
+            title={project.title}
+            avatar={<ProjectAvatar project={project} asIcon />}
+            action={<MenuOptionsIconButton options={options} />}
+          />
+          <Divider />
           <CardContent>
             <ProjectForm
               defaultValues={{ ...project, media }}

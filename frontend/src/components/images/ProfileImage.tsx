@@ -2,38 +2,31 @@ import React from "react";
 import { Box, styled, type BoxProps } from "@mui/material";
 import profileImage from "../../assets/profile.png";
 
-interface ProfileImageProps extends BoxProps {
-  size?: number;
-}
-
-const StyledProfileImage = styled(Box, {
-  shouldForwardProp: (prop) => prop !== "size",
-})<ProfileImageProps>(({ theme, size = 200 }) => ({
+const StyledProfileImage = styled(Box)(({ theme }) => ({
   position: "relative",
+  display: "flex",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: 200,
   aspectRatio: 1,
-  height: size,
-  width: size,
+  flexShrink: 1,
   boxSizing: "border-box",
   borderRadius: "50%",
   border: `1px solid ${theme.palette.divider}`,
   overflow: "hidden",
 
   "& img": {
-    aspectRatio: 1,
-    height: "100%",
     width: "100%",
+    height: "100%",
     objectFit: "cover",
     transform: "scale(1.05)",
   },
 }));
 
-const ProfileImage: React.FC<ProfileImageProps> = ({
-  size = 200,
-  ...props
-}) => {
+const ProfileImage: React.FC<BoxProps> = (props) => {
   return (
-    <StyledProfileImage {...props} size={size}>
-      <img src={profileImage} alt="Profile" />
+    <StyledProfileImage {...props}>
+      <img src={profileImage} alt="Profile Picture" />
     </StyledProfileImage>
   );
 };

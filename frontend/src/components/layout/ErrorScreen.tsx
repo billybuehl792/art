@@ -1,6 +1,6 @@
 import type React from "react";
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { Button, Container } from "@mui/material";
+import { Button, Container, Stack } from "@mui/material";
 import StatusCard from "../cards/StatusCard";
 
 const ErrorScreen: React.FC<ErrorComponentProps> = ({ error, reset }) => {
@@ -10,16 +10,21 @@ const ErrorScreen: React.FC<ErrorComponentProps> = ({ error, reset }) => {
 
   return (
     <Container variant="centered">
-      <StatusCard
-        status="error"
-        title="Something went wrong."
-        message={errorMessage}
-        action={
-          <Button variant="contained" aria-label="retry" onClick={reset}>
-            Retry
-          </Button>
-        }
-      />
+      <Stack sx={{ py: 2 }}>
+        <StatusCard
+          status="error"
+          title="Something went wrong."
+          message={errorMessage}
+          action={
+            <Button
+              variant="contained"
+              aria-label="retry"
+              children="Retry"
+              onClick={reset}
+            />
+          }
+        />
+      </Stack>
     </Container>
   );
 };

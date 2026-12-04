@@ -23,9 +23,8 @@ export const projectQueries = {
             }),
           ),
         getNextPageParam: (lastPage) => {
-          const nextPage = lastPage.data.page + 1;
-          return nextPage <=
-            Math.ceil(lastPage.data.total / lastPage.data.limit)
+          const nextPage = lastPage.page + 1;
+          return nextPage <= Math.ceil(lastPage.total / lastPage.limit)
             ? nextPage
             : undefined;
         },
@@ -49,7 +48,7 @@ export const projectQueries = {
       get: () =>
         queryOptions({
           queryKey: [...PROJECTS_KEY, "project", id] as const,
-          queryFn: () => projectEndpoints.projects.project(id).get(),
+          queryFn: projectEndpoints.projects.project(id).get,
         }),
       patch: () =>
         mutationOptions({

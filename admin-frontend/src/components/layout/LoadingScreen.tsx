@@ -1,21 +1,13 @@
 import React from "react";
-import { Container, type ContainerProps } from "@mui/material";
-import StatusCard, { type StatusCardProps } from "../cards/StatusCard";
-import { sxArray } from "@/utils/sx";
+import { Container, Stack, type ContainerProps } from "@mui/material";
+import StatusCard from "../cards/StatusCard";
 
-interface LoadingScreenProps extends ContainerProps {
-  fullScreen?: boolean;
-  slotProps?: { card?: Partial<StatusCardProps> };
-}
-
-const LoadingScreen: React.FC<LoadingScreenProps> = ({
-  fullScreen,
-  slotProps,
-  ...props
-}) => {
+const LoadingScreen: React.FC<ContainerProps> = ({ ...props }) => {
   return (
-    <Container {...props} sx={sxArray({ my: 2 }, props?.sx)}>
-      <StatusCard status="loading" {...slotProps?.card} />
+    <Container {...props}>
+      <Stack sx={{ py: 2 }}>
+        <StatusCard status="loading" />
+      </Stack>
     </Container>
   );
 };

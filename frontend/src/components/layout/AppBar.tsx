@@ -1,9 +1,17 @@
 import React, { useState } from "react";
+import { useMatches } from "@tanstack/react-router";
 import { styled } from "@mui/material/styles";
-import { Container, Stack, type StackProps } from "@mui/material";
+import {
+  Breadcrumbs,
+  Container,
+  Stack,
+  Typography,
+  type StackProps,
+} from "@mui/material";
 import NavDrawer from "../modals/NavDrawer";
-import Breadcrumbs from "./Breadcrumbs";
 import MenuIconButton from "../buttons/MenuIconButton";
+import Link from "../links/Link";
+import { APP_TITLE } from "@/constants/app";
 
 const StyledStack = styled(Stack)(({ theme }) => ({
   position: "fixed",
@@ -16,12 +24,6 @@ const StyledStack = styled(Stack)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
   zIndex: theme.zIndex.appBar,
-
-  "& .MuiContainer-root": {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
 }));
 
 const AppBar: React.FC<StackProps> = (props) => {
@@ -29,18 +31,42 @@ const AppBar: React.FC<StackProps> = (props) => {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const matches = useMatches();
+  const breadcrumbs = matches.filter((match) => !!match.staticData.breadcrumb);
+
   /** Callbacks */
 
   const handleToggleMenuOpen = () => setMenuOpen((open) => !open);
+
+  const renderBreadcrumbs = () =>
+    breadcrumbs.map((match) => {
+      const crumb = match.staticData.breadcrumb;
+      if (!crumb) return;
+
+      return (
+        <Typography key={match.id} children={crumb.label} color="inherit" />
+      );
+    });
 
   return (
     <>
       <StyledStack direction="row" {...props}>
         <Container>
-          <Breadcrumbs />
-          <MenuIconButton open={menuOpen} onClick={handleToggleMenuOpen} />
+          <Stack
+            direction="row"
+            sx={{ alignItems: "center", justifyContent: "space-between" }}
+          >
+            <Breadcrumbs>
+              <Link to="/" sx={({ typography }) => typography.h2}>
+                {APP_TITLE}
+              </Link>
+              {renderBreadcrumbs()}
+            </Breadcrumbs>
+            <MenuIconButton open={menuOpen} onClick={handleToggleMenuOpen} />
+          </Stack>
         </Container>
       </StyledStack>
+
       <NavDrawer open={menuOpen} onClose={handleToggleMenuOpen} />
     </>
   );

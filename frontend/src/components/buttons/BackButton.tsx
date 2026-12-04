@@ -23,7 +23,8 @@ const BackButton: React.FC<BackButtonProps> = ({
   const navigate = useNavigate();
   const canGoBack = useCanGoBack();
 
-  const icon = <ChevronLeftIcon />;
+  const title = label === false ? "Back" : label;
+  const isIconButton = label === false;
 
   /** Callbacks */
 
@@ -33,26 +34,19 @@ const BackButton: React.FC<BackButtonProps> = ({
   };
 
   return (
-    <Tooltip title="Back">
-      <Box component="span">
-        {label === false ? (
-          <IconButton
-            aria-label="back"
-            children={icon}
-            onClick={handleBack}
-            {...props}
-          />
-        ) : (
-          <Button
-            aria-label="back"
-            onClick={handleBack}
-            startIcon={icon}
-            {...props}
-          >
-            {label}
-          </Button>
-        )}
-      </Box>
+    <Tooltip title={title}>
+      <Box
+        {...(isIconButton
+          ? { component: IconButton, children: <ChevronLeftIcon /> }
+          : {
+              component: Button,
+              startIcon: <ChevronLeftIcon />,
+              children: title,
+            })}
+        aria-label={title}
+        onClick={handleBack}
+        {...props}
+      />
     </Tooltip>
   );
 };

@@ -83,7 +83,10 @@ const ProjectList: React.FC<ProjectListProps> = ({
       ) : isEmpty ? (
         renderEmpty()
       ) : (
-        <MenuList sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <MenuList
+          disablePadding
+          sx={{ display: "flex", flexDirection: "column", gap: 1 }}
+        >
           {renderProjects()}
           {loading &&
             (hasMore || !projects.length) &&

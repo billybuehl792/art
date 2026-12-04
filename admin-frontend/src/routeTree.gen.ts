@@ -9,183 +9,217 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app.index'
-import { Route as AppAuthRouteImport } from './routes/_app.auth'
-import { Route as AppProjectsIndexRouteImport } from './routes/_app.projects/index'
-import { Route as AppProjectsCreateRouteImport } from './routes/_app.projects/create'
-import { Route as AppProjectsIdIndexRouteImport } from './routes/_app.projects/$id/index'
-import { Route as AppProjectsIdEditRouteImport } from './routes/_app.projects/$id/edit'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as ProjectsIdRouteImport } from './routes/projects/$id'
+import { Route as ProjectsCreateRouteImport } from './routes/projects/create'
+import { Route as ProjectsIdIndexRouteImport } from './routes/projects/$id.index'
+import { Route as ProjectsIdEditRouteImport } from './routes/projects/$id.edit'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppIndexRoute = AppIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppAuthRoute = AppAuthRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppProjectsIndexRoute = AppProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => AppRoute,
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppProjectsCreateRoute = AppProjectsCreateRouteImport.update({
-  id: '/projects/create',
-  path: '/projects/create',
-  getParentRoute: () => AppRoute,
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsRoute,
 } as any)
-const AppProjectsIdIndexRoute = AppProjectsIdIndexRouteImport.update({
-  id: '/projects/$id/',
-  path: '/projects/$id/',
-  getParentRoute: () => AppRoute,
+const ProjectsIdRoute = ProjectsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ProjectsRoute,
 } as any)
-const AppProjectsIdEditRoute = AppProjectsIdEditRouteImport.update({
-  id: '/projects/$id/edit',
-  path: '/projects/$id/edit',
-  getParentRoute: () => AppRoute,
+const ProjectsCreateRoute = ProjectsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => ProjectsRoute,
+} as any)
+const ProjectsIdIndexRoute = ProjectsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdEditRoute = ProjectsIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => ProjectsIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
-  '/auth': typeof AppAuthRoute
-  '/projects/create': typeof AppProjectsCreateRoute
-  '/projects/': typeof AppProjectsIndexRoute
-  '/projects/$id/edit': typeof AppProjectsIdEditRoute
-  '/projects/$id/': typeof AppProjectsIdIndexRoute
+  '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/projects/$id': typeof ProjectsIdRouteWithChildren
+  '/projects/create': typeof ProjectsCreateRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/projects/$id/edit': typeof ProjectsIdEditRoute
+  '/projects/$id/': typeof ProjectsIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/auth': typeof AppAuthRoute
-  '/': typeof AppIndexRoute
-  '/projects/create': typeof AppProjectsCreateRoute
-  '/projects': typeof AppProjectsIndexRoute
-  '/projects/$id/edit': typeof AppProjectsIdEditRoute
-  '/projects/$id': typeof AppProjectsIdIndexRoute
+  '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/projects/create': typeof ProjectsCreateRoute
+  '/projects': typeof ProjectsIndexRoute
+  '/projects/$id/edit': typeof ProjectsIdEditRoute
+  '/projects/$id': typeof ProjectsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
-  '/_app/auth': typeof AppAuthRoute
-  '/_app/': typeof AppIndexRoute
-  '/_app/projects/create': typeof AppProjectsCreateRoute
-  '/_app/projects/': typeof AppProjectsIndexRoute
-  '/_app/projects/$id/edit': typeof AppProjectsIdEditRoute
-  '/_app/projects/$id/': typeof AppProjectsIdIndexRoute
+  '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/projects/$id': typeof ProjectsIdRouteWithChildren
+  '/projects/create': typeof ProjectsCreateRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/projects/$id/edit': typeof ProjectsIdEditRoute
+  '/projects/$id/': typeof ProjectsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/projects'
+    | '/projects/$id'
     | '/projects/create'
     | '/projects/'
     | '/projects/$id/edit'
     | '/projects/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/auth'
     | '/'
+    | '/auth'
     | '/projects/create'
     | '/projects'
     | '/projects/$id/edit'
     | '/projects/$id'
   id:
     | '__root__'
-    | '/_app'
-    | '/_app/auth'
-    | '/_app/'
-    | '/_app/projects/create'
-    | '/_app/projects/'
-    | '/_app/projects/$id/edit'
-    | '/_app/projects/$id/'
+    | '/'
+    | '/auth'
+    | '/projects'
+    | '/projects/$id'
+    | '/projects/create'
+    | '/projects/'
+    | '/projects/$id/edit'
+    | '/projects/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  ProjectsRoute: typeof ProjectsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/': {
-      id: '/_app/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/auth': {
-      id: '/_app/auth'
+    '/auth': {
+      id: '/auth'
       path: '/auth'
       fullPath: '/auth'
-      preLoaderRoute: typeof AppAuthRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/projects/': {
-      id: '/_app/projects/'
+    '/projects': {
+      id: '/projects'
       path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/'
       fullPath: '/projects/'
-      preLoaderRoute: typeof AppProjectsIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof ProjectsRoute
     }
-    '/_app/projects/create': {
-      id: '/_app/projects/create'
-      path: '/projects/create'
+    '/projects/$id': {
+      id: '/projects/$id'
+      path: '/$id'
+      fullPath: '/projects/$id'
+      preLoaderRoute: typeof ProjectsIdRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
+    '/projects/create': {
+      id: '/projects/create'
+      path: '/create'
       fullPath: '/projects/create'
-      preLoaderRoute: typeof AppProjectsCreateRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ProjectsCreateRouteImport
+      parentRoute: typeof ProjectsRoute
     }
-    '/_app/projects/$id/': {
-      id: '/_app/projects/$id/'
-      path: '/projects/$id'
+    '/projects/$id/': {
+      id: '/projects/$id/'
+      path: '/'
       fullPath: '/projects/$id/'
-      preLoaderRoute: typeof AppProjectsIdIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ProjectsIdIndexRouteImport
+      parentRoute: typeof ProjectsIdRoute
     }
-    '/_app/projects/$id/edit': {
-      id: '/_app/projects/$id/edit'
-      path: '/projects/$id/edit'
+    '/projects/$id/edit': {
+      id: '/projects/$id/edit'
+      path: '/edit'
       fullPath: '/projects/$id/edit'
-      preLoaderRoute: typeof AppProjectsIdEditRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof ProjectsIdEditRouteImport
+      parentRoute: typeof ProjectsIdRoute
     }
   }
 }
 
-interface AppRouteChildren {
-  AppAuthRoute: typeof AppAuthRoute
-  AppIndexRoute: typeof AppIndexRoute
-  AppProjectsCreateRoute: typeof AppProjectsCreateRoute
-  AppProjectsIndexRoute: typeof AppProjectsIndexRoute
-  AppProjectsIdEditRoute: typeof AppProjectsIdEditRoute
-  AppProjectsIdIndexRoute: typeof AppProjectsIdIndexRoute
+interface ProjectsIdRouteChildren {
+  ProjectsIdEditRoute: typeof ProjectsIdEditRoute
+  ProjectsIdIndexRoute: typeof ProjectsIdIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppAuthRoute: AppAuthRoute,
-  AppIndexRoute: AppIndexRoute,
-  AppProjectsCreateRoute: AppProjectsCreateRoute,
-  AppProjectsIndexRoute: AppProjectsIndexRoute,
-  AppProjectsIdEditRoute: AppProjectsIdEditRoute,
-  AppProjectsIdIndexRoute: AppProjectsIdIndexRoute,
+const ProjectsIdRouteChildren: ProjectsIdRouteChildren = {
+  ProjectsIdEditRoute: ProjectsIdEditRoute,
+  ProjectsIdIndexRoute: ProjectsIdIndexRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const ProjectsIdRouteWithChildren = ProjectsIdRoute._addFileChildren(
+  ProjectsIdRouteChildren,
+)
+
+interface ProjectsRouteChildren {
+  ProjectsIdRoute: typeof ProjectsIdRouteWithChildren
+  ProjectsCreateRoute: typeof ProjectsCreateRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
+}
+
+const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsIdRoute: ProjectsIdRouteWithChildren,
+  ProjectsCreateRoute: ProjectsCreateRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
+}
+
+const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
+  ProjectsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-  AppRoute: AppRouteWithChildren,
+  IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  ProjectsRoute: ProjectsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

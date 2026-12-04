@@ -1,17 +1,15 @@
-import React, { useState } from "react";
+import React, { type ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import {
   Container,
   Stack,
-  useMediaQuery,
+  type ContainerProps,
   type StackProps,
 } from "@mui/material";
-import NavDrawer from "../modals/NavDrawer";
-import Link from "../links/Link";
-import AuthChip from "../buttons/AuthChip";
-import MenuIconButton from "../buttons/MenuIconButton";
-import { truncateText } from "@/utils/sx";
-import { APP_TITLE } from "@/constants/basic";
+import MenuOptionsIconButton, {
+  type MenuOptionsIconButtonProps,
+} from "../buttons/MenuOptionsIconButton";
+import type { MenuOption } from "@/types/basic";
 
 const StyledStack = styled(Stack)(({ theme }) => ({
   position: "fixed",
@@ -20,51 +18,63 @@ const StyledStack = styled(Stack)(({ theme }) => ({
   left: 0,
   right: 0,
   height: theme.layout.appBarHeight,
-  alignItems: "center",
+  justifyContent: "center",
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
   zIndex: theme.zIndex.appBar,
-
-  "& .MuiContainer-root": {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
 }));
 
-interface AppBarProps extends StackProps {
-  authenticated: boolean;
+interface AppBarProps extends Omit<StackProps, "title"> {
+  title: ReactNode;
+  options?: MenuOption[];
+  startContent?: ReactNode;
+  endContent?: ReactNode;
+  bottomContent?: ReactNode;
+  slotProps?: {
+    container?: ContainerProps;
+    options?: Partial<MenuOptionsIconButtonProps>;
+  };
 }
 
-const AppBar: React.FC<AppBarProps> = ({ authenticated, ...props }) => {
-  /** Values */
-
-  const [menuOpen, setMenuOpen] = useState(false);
-  const isXs = useMediaQuery((theme) => theme.breakpoints.down("sm"));
-
-  /** Callbacks */
-
-  const handleToggleMenuOpen = () => setMenuOpen((open) => !open);
-
+const AppBar: React.FC<AppBarProps> = ({
+  title,
+  options,
+  startContent,
+  endContent,
+  bottomContent,
+  slotProps,
+  ...props
+}) => {
   return (
-    <>
-      <StyledStack component="header" direction="row" {...props}>
-        <Container>
-          <Link variant="h1" to="/" sx={truncateText}>
-            {APP_TITLE}
-          </Link>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <AuthChip authenticated={authenticated} />
-            <MenuIconButton open={menuOpen} onClick={handleToggleMenuOpen} />
+    <StyledStack component="header" {...props}>
+      <Container {...slotProps?.container}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{ justifyContent: "space-between" }}
+        >
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: "center", overflow: "hidden" }}
+          >
+            {title}
+            {startContent}
           </Stack>
-        </Container>
-      </StyledStack>
-      <NavDrawer
-        open={menuOpen}
-        anchor={isXs ? "bottom" : "right"}
-        onClose={handleToggleMenuOpen}
-      />
-    </>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            {endContent}
+            {!!options && (
+              <MenuOptionsIconButton
+                title="Menu"
+                options={options}
+                {...slotProps?.options}
+              />
+            )}
+          </Stack>
+        </Stack>
+      </Container>
+      {!!bottomContent && <Container disableGutters>{bottomContent}</Container>}
+    </StyledStack>
   );
 };
 

@@ -35,29 +35,29 @@ const NavList: React.FC<NavListProps> = ({
     <Stack divider={<Divider />} {...props}>
       <List disablePadding {...slotProps?.list}>
         <ListItemButtonLink to="/" {...buttonProps}>
-          <ListItemIcon children={<ICONS.HOME />} />
+          <ListItemIcon children={<ICONS.Home />} />
           <ListItemText primary="home" />
         </ListItemButtonLink>
 
         <ListItemButtonLink to="/art" {...buttonProps}>
-          <ListItemIcon children={<ICONS.ART />} />
+          <ListItemIcon children={<ICONS.Art />} />
           <ListItemText primary="art" />
         </ListItemButtonLink>
 
         <ListItemButtonLink to="/dev" {...buttonProps}>
-          <ListItemIcon children={<ICONS.DEV />} />
+          <ListItemIcon children={<ICONS.Dev />} />
           <ListItemText primary="dev" />
         </ListItemButtonLink>
 
         <ListItemButtonLink to="/contact" {...buttonProps}>
-          <ListItemIcon children={<ICONS.CONTACT />} />
+          <ListItemIcon children={<ICONS.Contact />} />
           <ListItemText primary="contact" />
         </ListItemButtonLink>
 
         <Divider />
 
         <ListItemButtonLink to="/settings" {...buttonProps}>
-          <ListItemIcon children={<ICONS.SETTINGS />} />
+          <ListItemIcon children={<ICONS.Settings />} />
           <ListItemText primary="settings" />
         </ListItemButtonLink>
       </List>

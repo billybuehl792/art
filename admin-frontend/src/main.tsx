@@ -23,15 +23,16 @@ import { routeTree } from "./routeTree.gen";
 import { createAppTheme } from "./config/theme";
 import LoadingScreen from "./components/layout/LoadingScreen";
 import ErrorScreen from "./components/layout/ErrorScreen";
+import NotFoundScreen from "./components/layout/NotFoundScreen";
 import ConfirmProvider from "./providers/ConfirmProvider";
 import Snackbar from "./components/layout/Snackbar";
 import { authQueries } from "./queries/auth";
 
 const handleUnauthorized = (error: unknown) => {
   if (isAxiosError(error) && error.response?.status === 401)
-    queryClient.setQueryData(authQueries.me.get().queryKey, (old) =>
-      old ? { ...old, data: { authenticated: false } } : old,
-    );
+    queryClient.setQueryData(authQueries.me.get().queryKey, {
+      authenticated: false,
+    });
 };
 
 const queryClient = new QueryClient({
@@ -47,6 +48,7 @@ const router = createRouter({
   defaultPendingMinMs: 300,
   defaultPendingComponent: LoadingScreen,
   defaultErrorComponent: ErrorScreen,
+  defaultNotFoundComponent: NotFoundScreen,
 });
 
 declare module "@tanstack/react-router" {

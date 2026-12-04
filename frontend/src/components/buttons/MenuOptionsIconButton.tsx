@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  Box,
   IconButton,
   ListItemIcon,
   ListItemText,
@@ -36,15 +35,13 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
   return (
     <>
       <Tooltip title="Options">
-        <Box component="span">
-          <IconButton
-            disabled={disabled || !filteredOptions.length}
-            {...props}
-            onClick={handleOnClick}
-          >
-            <MoreVertIcon />
-          </IconButton>
-        </Box>
+        <IconButton
+          disabled={disabled || !filteredOptions.length}
+          {...props}
+          onClick={handleOnClick}
+        >
+          <MoreVertIcon />
+        </IconButton>
       </Tooltip>
 
       <Menu anchorEl={anchorEl} open={!!anchorEl} onClose={handleOnClose}>

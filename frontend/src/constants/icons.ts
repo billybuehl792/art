@@ -7,9 +7,9 @@ import {
 } from "@mui/icons-material";
 
 export const ICONS = {
-  HOME: HomeIcon,
-  ART: BrushIcon,
-  DEV: CodeIcon,
-  CONTACT: ContactPageIcon,
-  SETTINGS: SettingsIcon,
+  Home: HomeIcon,
+  Art: BrushIcon,
+  Dev: CodeIcon,
+  Contact: ContactPageIcon,
+  Settings: SettingsIcon,
 };

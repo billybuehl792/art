@@ -1,13 +1,21 @@
-import adminApiClient from "@/api/adminApi";
+import adminApi from "@/api/adminApi";
 import type { LoginRequest, LoginResponse } from "@/types/auth";
 
 export const authEndpoints = {
   auth: {
-    me: { get: () => adminApiClient.get<LoginResponse>("/auth/me") },
+    me: {
+      get: () =>
+        adminApi.get<LoginResponse>("/auth/me").then((res) => res.data),
+    },
     login: {
       post: (body: LoginRequest) =>
-        adminApiClient.post<LoginResponse>("/auth/login", body),
+        adminApi
+          .post<LoginResponse>("/auth/login", body)
+          .then((res) => res.data),
     },
-    logout: { post: () => adminApiClient.post<LoginResponse>("/auth/logout") },
+    logout: {
+      post: () =>
+        adminApi.post<LoginResponse>("/auth/logout").then((res) => res.data),
+    },
   },
 };

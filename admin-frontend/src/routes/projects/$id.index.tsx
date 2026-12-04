@@ -1,35 +1,23 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
 import {
-  Breadcrumbs,
   Card,
   CardContent,
+  CardHeader,
   CardMedia,
   Container,
   Stack,
   Typography,
 } from "@mui/material";
-import { Delete as DeleteIcon, Edit as EditIcon } from "@mui/icons-material";
-import Link from "@/components/links/Link";
-import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
-import PageHeader from "@/components/layout/PageHeader";
 import useConfirm from "@/hooks/useConfirm";
+import ProjectAvatar from "@/components/icons/ProjectAvatar";
+import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import { projectQueries } from "@/queries/projects";
-import { idSchema } from "@/schemas/basic";
+import { ProjectIcons } from "@/constants/projects";
 import type { MenuOption } from "@/types/basic";
 
-export const Route = createFileRoute("/_app/projects/$id/")({
-  loader: async ({ params, context }) => {
-    const idParse = idSchema.safeParse(params.id);
-    if (!idParse.success) throw notFound();
-
-    const res = await context.queryClient.query(
-      projectQueries.projects.project(idParse.data).get(),
-    );
-
-    return res.data;
-  },
+export const Route = createFileRoute("/projects/$id/")({
   component: RouteComponent,
 });
 
@@ -37,11 +25,12 @@ function RouteComponent() {
   /** Values */
 
   const context = Route.useRouteContext();
+  const loaderData = useLoaderData({ from: "/projects/$id" });
   const navigate = Route.useNavigate();
-  const project = Route.useLoaderData();
   const confirm = useConfirm();
   const snackbar = useSnackbar();
 
+  const project = loaderData.project;
   const isAuthenticated = context.authenticated;
 
   /** Mutations */
@@ -85,7 +74,7 @@ function RouteComponent() {
       id: "edit",
       title: "Edit",
       disabled: !isAuthenticated,
-      Icon: EditIcon,
+      Icon: ProjectIcons.Edit,
       onClick: handleProjectEdit,
     },
     {
@@ -93,25 +82,21 @@ function RouteComponent() {
       title: "Delete",
       color: "error",
       disabled: !isAuthenticated,
-      Icon: DeleteIcon,
+      Icon: ProjectIcons.Delete,
       onClick: handleProjectDelete,
     },
   ];
 
   return (
     <Container>
-      <PageHeader
-        title={
-          <Breadcrumbs>
-            <Link to="/">Home</Link>
-            <Link to="/projects">Projects</Link>
-            <Typography>{project.title}</Typography>
-          </Breadcrumbs>
-        }
-        endContent={<MenuOptionsIconButton options={options} />}
-      />
       <Stack sx={{ my: 2 }}>
         <Card>
+          <CardHeader
+            avatar={<ProjectAvatar project={project} asIcon />}
+            title={project.title}
+            subheader={project.subtitle}
+            action={<MenuOptionsIconButton options={options} />}
+          />
           {!!project.mediaUrl && (
             <CardMedia
               component="img"
@@ -120,19 +105,13 @@ function RouteComponent() {
               sx={{ objectFit: "contain" }}
             />
           )}
-          <CardContent>
-            <Stack spacing={1}>
-              <Typography variant="h2">{project.title}</Typography>
-              {!!project.subtitle && (
-                <Typography variant="h4">{project.subtitle}</Typography>
-              )}
-              {!!project.description && (
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                  {project.description}
-                </Typography>
-              )}
-            </Stack>
-          </CardContent>
+          {!!project.description && (
+            <CardContent>
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                {project.description}
+              </Typography>
+            </CardContent>
+          )}
         </Card>
       </Stack>
     </Container>

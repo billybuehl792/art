@@ -1,38 +1,45 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Container } from "@mui/material";
+import { Container, Stack } from "@mui/material";
 import BackButton from "@/components/buttons/BackButton";
 import ProjectCard from "@/components/cards/ProjectCard";
 import PageHeader from "@/components/layout/PageHeader";
 import { projectQueries } from "@/queries/projects";
 import { idSchema } from "@/schemas/basic";
+import { isAxiosError } from "axios";
 
-export const Route = createFileRoute("/_app/projects/$id")({
+export const Route = createFileRoute("/projects/$id")({
   component: RouteComponent,
   loader: async ({ params, context }) => {
     const idParse = idSchema.safeParse(params.id);
     if (!idParse.success) throw notFound();
 
-    const res = await context.queryClient.query(
-      projectQueries.projects.project(idParse.data).get(),
-    );
-
-    return { project: res.data };
+    try {
+      return await context.queryClient.query(
+        projectQueries.projects.project(idParse.data).get(),
+      );
+    } catch (error) {
+      if (isAxiosError(error) && error.response?.status === 404)
+        throw notFound();
+      throw error;
+    }
   },
-  staticData: { breadcrumb: { label: "Project" } },
+  staticData: { breadcrumb: { label: "project" } },
 });
 
 function RouteComponent() {
   /** Values */
 
-  const { project } = Route.useLoaderData();
+  const project = Route.useLoaderData();
 
   return (
     <Container>
       <PageHeader
         title={project.title}
-        startContent={<BackButton label={false} />}
+        startContent={<BackButton label={false} size="small" />}
       />
-      <ProjectCard project={project} sx={{ my: 2 }} />
+      <Stack sx={{ my: 2 }}>
+        <ProjectCard project={project} />
+      </Stack>
     </Container>
   );
 }

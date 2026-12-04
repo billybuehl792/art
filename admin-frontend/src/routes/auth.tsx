@@ -1,9 +1,13 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  stripSearchParams,
+  useRouter,
+} from "@tanstack/react-router";
+import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useSnackbar } from "notistack";
 import {
-  Breadcrumbs,
   Button,
   Card,
   CardActions,
@@ -11,28 +15,30 @@ import {
   CardHeader,
   Container,
   Stack,
-  Typography,
 } from "@mui/material";
 import useConfirm from "@/hooks/useConfirm";
-import PageHeader from "@/components/layout/PageHeader";
-import Link from "@/components/links/Link";
 import LoginForm, { type LoginFormProps } from "@/components/forms/LoginForm";
 import { authQueries } from "@/queries/auth";
 import { AuthIcons } from "@/constants/auth";
 
-export const Route = createFileRoute("/_app/auth")({
+const validateSearch = z.object({ redirect: z.string().optional() });
+
+export const Route = createFileRoute("/auth")({
   component: RouteComponent,
+  validateSearch,
+  search: { middlewares: [stripSearchParams(validateSearch.parse({}))] },
+  loader: () => ({ crumb: { label: "Auth", Icon: AuthIcons.Auth } }),
 });
 
 function RouteComponent() {
   /** Values */
 
+  const { authenticated } = Route.useRouteContext();
+  const { redirect } = Route.useSearch();
   const router = useRouter();
-  const context = Route.useRouteContext();
+  const navigate = Route.useNavigate();
   const snackbar = useSnackbar();
   const confirm = useConfirm();
-
-  const isAuthenticated = context.authenticated;
 
   /** Mutations */
 
@@ -41,19 +47,17 @@ function RouteComponent() {
 
   /** Callbacks */
 
-  const handleLogin: LoginFormProps["onSubmit"] = async (data) => {
-    await loginMutation.mutateAsync(data, {
-      onSuccess: async ({ data }) => {
-        if (!data.authenticated) throw new Error("Login failed");
-        snackbar.enqueueSnackbar("Logged in!");
+  const handleLogin: LoginFormProps["onSubmit"] = async (body) => {
+    await loginMutation.mutateAsync(body, {
+      onSuccess: async (res) => {
+        if (!res.authenticated) throw new Error("Authentication failed");
+        snackbar.enqueueSnackbar("Authenticated!");
         await router.invalidate();
+        if (redirect) await navigate({ to: redirect });
       },
       onError: (error) => {
         if (isAxiosError(error) && error.response?.status === 401) return;
-        snackbar.enqueueSnackbar({
-          message: "Failed to login",
-          variant: "error",
-        });
+        snackbar.enqueueSnackbar({ message: error.message, variant: "error" });
       },
     });
   };
@@ -74,7 +78,7 @@ function RouteComponent() {
         },
         onError: () =>
           snackbar.enqueueSnackbar({
-            message: "Failed to logout",
+            message: "Logout failed",
             variant: "error",
           }),
       });
@@ -82,16 +86,8 @@ function RouteComponent() {
 
   return (
     <Container>
-      <PageHeader
-        title={
-          <Breadcrumbs>
-            <Link to="/" children="Home" />
-            <Typography children="Authentication" />
-          </Breadcrumbs>
-        }
-      />
       <Stack sx={{ my: 2 }}>
-        {isAuthenticated ? (
+        {authenticated ? (
           <Card>
             <CardHeader
               avatar={<AuthIcons.LoggedIn color="success" />}

@@ -4,7 +4,7 @@ import { Drawer, type DrawerProps, Stack } from "@mui/material";
 import NavList from "../lists/NavList";
 import SocialList from "../lists/SocialList";
 import Link from "../links/Link";
-import { APP_TITLE } from "../../constants";
+import { APP_TITLE } from "../../constants/app";
 import { truncateText } from "@/utils/sx";
 
 const classes = { header: "nav-panel-header", footer: "nav-panel-footer" };
@@ -23,12 +23,14 @@ const StyledDrawer = styled(Drawer)(({ theme }) => ({
 
   [`& .${classes.header}`]: {
     height: theme.layout.appBarHeight,
+    flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
     borderBottom: `1px solid ${theme.palette.divider}`,
   },
   [`& .${classes.footer}`]: {
     padding: theme.spacing(2),
+    flexShrink: 0,
     borderTop: `1px solid ${theme.palette.divider}`,
   },
 }));
