@@ -57,7 +57,10 @@ function RouteComponent() {
           to={match.pathname}
           params={match.params}
           activeOptions={{ exact: true, includeSearch: false }}
-          activeProps={{ color: "inherit" }}
+          activeProps={{
+            color: "inherit",
+            onClick: (event) => event.preventDefault(),
+          }}
         />
       );
     });
