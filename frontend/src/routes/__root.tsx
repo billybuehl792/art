@@ -20,7 +20,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RouteComponent() {
   /** Values */
 
-  const [navOpen, setNavOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(true);
 
   const isXs = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 

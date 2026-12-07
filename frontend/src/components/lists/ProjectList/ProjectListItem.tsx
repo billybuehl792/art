@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  Avatar,
   ListItem,
   ListItemAvatar,
   ListItemButton,
@@ -9,6 +8,7 @@ import {
   type ListItemProps,
 } from "@mui/material";
 import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
+import ProjectAvatar from "@/components/icons/ProjectAvatar";
 import { sxArray, truncateText } from "@/utils/sx";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
@@ -18,7 +18,6 @@ export interface ProjectListItemProps extends Omit<
   "id" | "onClick"
 > {
   project: Project;
-  sortIndex?: number;
   disabled?: boolean;
   options?: MenuOption[];
   onClick?: (project: Project) => void;
@@ -35,15 +34,9 @@ const ProjectListItem: React.FC<ProjectListItemProps> = ({
 
   const renderBody = () => (
     <>
-      {!!project.thumbnailUrl && (
-        <ListItemAvatar>
-          <Avatar
-            variant="rounded"
-            alt={project.title}
-            src={project.thumbnailUrl}
-          />
-        </ListItemAvatar>
-      )}
+      <ListItemAvatar>
+        <ProjectAvatar project={project} />
+      </ListItemAvatar>
       <ListItemText
         primary={project.title}
         secondary={project.subtitle}
