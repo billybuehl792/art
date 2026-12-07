@@ -16,11 +16,11 @@ interface PageHeaderProps extends Omit<StackProps, "title"> {
 }
 
 const StyledStack = styled(Stack)(({ theme }) => ({
+  ...theme.layout.pageHeader,
   position: "sticky",
-  top: theme.layout.appBarHeight,
+  top: theme.layout.appBar.height,
   display: "flex",
   alignItems: "center",
-  height: theme.layout.pageHeaderHeight,
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
   zIndex: theme.zIndex.appBar - 1,

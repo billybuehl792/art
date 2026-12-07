@@ -2,30 +2,35 @@ import React from "react";
 import { IconButton, Tooltip, type IconButtonProps } from "@mui/material";
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 
-interface ExpandIconButtonProps extends Omit<IconButtonProps, "onToggle"> {
+interface ExpandIconButtonProps extends Omit<IconButtonProps, "onChange"> {
   open: boolean;
-  onToggle: (open: boolean) => void;
+  orientation?: "vertical" | "left" | "right";
+  onChange: (open: boolean) => void;
 }
 
 const ExpandIconButton: React.FC<ExpandIconButtonProps> = ({
   open,
-  onToggle,
+  orientation = "vertical",
+  onChange,
   onClick,
   ...props
 }) => {
   /** Values */
 
   const title = open ? "Collapse" : "Expand";
+  const addRotation =
+    orientation === "left" ? -90 : orientation === "right" ? 90 : 0;
+  const rotation = (open ? 180 : 0) + addRotation;
 
   /** Callbacks */
 
   const handleOnClick: IconButtonProps["onClick"] = (event) => {
-    onToggle(!open);
+    onChange(!open);
     onClick?.(event);
   };
 
   return (
-    <Tooltip title={title} placement="top">
+    <Tooltip title={title} placement="right">
       <IconButton
         aria-label={title}
         size="small"
@@ -34,7 +39,7 @@ const ExpandIconButton: React.FC<ExpandIconButtonProps> = ({
       >
         <ExpandMoreIcon
           sx={({ transitions }) => ({
-            transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            transform: `rotate(${rotation}deg)`,
             transition: `transform ${transitions.duration.standard}ms ${transitions.easing.easeInOut}`,
           })}
         />

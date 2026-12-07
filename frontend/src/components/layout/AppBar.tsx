@@ -14,12 +14,12 @@ import Link from "../links/Link";
 import { APP_TITLE } from "@/constants/app";
 
 const StyledStack = styled(Stack)(({ theme }) => ({
+  ...theme.layout.appBar,
   position: "fixed",
   display: "flex",
   top: 0,
   left: 0,
   right: 0,
-  height: theme.layout.appBarHeight,
   alignItems: "center",
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,

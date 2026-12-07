@@ -26,7 +26,7 @@ const StyledProfileImage = styled(Box)(({ theme }) => ({
 const ProfileImage: React.FC<BoxProps> = (props) => {
   return (
     <StyledProfileImage {...props}>
-      <img src={profileImage} alt="Profile Picture" />
+      <Box component="img" src={profileImage} alt="Profile Picture" />
     </StyledProfileImage>
   );
 };

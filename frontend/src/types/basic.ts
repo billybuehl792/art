@@ -1,5 +1,6 @@
+import type { FC } from "react";
+import type { SvgIconProps } from "@mui/material";
 import type { z } from "zod";
-import type { SvgIconComponent } from "@mui/icons-material";
 import type {
   idSchema,
   listRequestParamsSchema,
@@ -23,13 +24,13 @@ export interface MenuOption {
   title: string;
   subtitle?: string;
   color?: MenuItemColor;
-  Icon: SvgIconComponent;
+  Icon: FC<SvgIconProps>;
   onClick: VoidFunction;
 }
 
 export interface Breadcrumb {
   label: string;
-  Icon?: SvgIconComponent;
+  Icon?: FC<SvgIconProps>;
 }
 
 export type Id = z.infer<typeof idSchema>;
