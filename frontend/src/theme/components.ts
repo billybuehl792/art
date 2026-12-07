@@ -110,12 +110,14 @@ const components: Components<
   MuiListItemButton: {
     styleOverrides: {
       root: ({ theme }) => ({
+        "& .MuiListItemIcon-root svg": {
+          transition: theme.transitions.create("transform"),
+        },
+        "&:hover .MuiListItemIcon-root svg": { transform: "scale(1.15)" },
         "&[data-active='true']": {
           backgroundColor: theme.palette.action.selected,
           color: theme.palette.primary.main,
-          "& .MuiListItemText-root": {
-            "& .MuiTypography-root": { fontWeight: 600 },
-          },
+          "& .MuiListItemText-root .MuiTypography-root": { fontWeight: 600 },
           "& .MuiListItemIcon-root": { color: theme.palette.primary.main },
         },
       }),
