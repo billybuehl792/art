@@ -1,20 +1,16 @@
 import React from "react";
 import {
-  Collapse,
   Divider,
   List,
   ListItemIcon,
   ListItemText,
   Stack,
-  Tooltip,
   type StackProps,
 } from "@mui/material";
 import ListItemButtonLink from "../links/ListItemButtonLink";
 import { ICONS } from "@/constants/icons";
 
 interface NavListProps extends StackProps {
-  condensed?: boolean;
-  condenseTimeout?: number;
   onNavigate?: VoidFunction;
 }
 
@@ -26,41 +22,25 @@ const items = [
   { label: "Settings", to: "/settings", Icon: ICONS.Settings, divider: true },
 ] as const;
 
-const NavList: React.FC<NavListProps> = ({
-  condensed,
-  condenseTimeout,
-  onNavigate,
-  ...props
-}) => {
+const NavList: React.FC<NavListProps> = ({ onNavigate, ...props }) => {
   return (
     <Stack divider={<Divider />} {...props}>
       <List disablePadding>
-        {items.map(({ label, to, Icon, divider }, index) => (
-          <Tooltip
+        {items.map(({ label, to, Icon, divider }) => (
+          <ListItemButtonLink
             key={label}
-            title={condensed ? label : null}
-            placement="right"
+            to={to}
+            activeProps={{ "data-active": true }}
+            onClick={onNavigate}
+            sx={(theme) => ({
+              ...(divider && {
+                borderTop: `1px solid ${theme.palette.divider}`,
+              }),
+            })}
           >
-            <ListItemButtonLink
-              to={to}
-              activeProps={{ "data-active": true }}
-              onClick={onNavigate}
-              sx={(theme) => ({
-                ...(divider && {
-                  borderTop: `1px solid ${theme.palette.divider}`,
-                }),
-              })}
-            >
-              <ListItemIcon children={<Icon />} />
-              <Collapse
-                orientation="horizontal"
-                in={!condensed}
-                {...(condenseTimeout && { timeout: index * condenseTimeout })}
-              >
-                <ListItemText primary={label.toLowerCase()} />
-              </Collapse>
-            </ListItemButtonLink>
-          </Tooltip>
+            <ListItemIcon children={<Icon />} />
+            <ListItemText primary={label.toLowerCase()} />
+          </ListItemButtonLink>
         ))}
       </List>
     </Stack>

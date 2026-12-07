@@ -121,6 +121,7 @@ const components: Components<
       }),
     },
   },
+  MuiListItemIcon: { styleOverrides: { root: { minWidth: 40 } } },
   MuiIconButton: {
     styleOverrides: { root: { "& .MuiSvgIcon-root": { fontSize: "inherit" } } },
     variants: [

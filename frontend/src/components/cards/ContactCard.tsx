@@ -82,7 +82,11 @@ const ContactCard: React.FC<CardProps> = (props) => {
                     <Typography variant="h3" sx={{ mr: 1 }}>
                       {label}
                     </Typography>
-                    <ExpandIconButton open={open} onChange={onOpenToggle} />
+                    <ExpandIconButton
+                      open={open}
+                      size="small"
+                      onChange={onOpenToggle}
+                    />
                   </Stack>
                   <Collapse in={open} mountOnEnter unmountOnExit>
                     <Stack sx={{ pl: 4, pt: 0.5 }}>{value}</Stack>

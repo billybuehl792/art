@@ -31,7 +31,7 @@ export const createAppTheme = createTheme({
   zIndex: { appBar: 1100, drawer: 1200 },
   layout: {
     appBar: { height: 60 },
-    navPanel: { width: { open: 200, closed: 60 } },
+    navPanel: { width: { open: 200, closed: 56 } },
     footer: { height: 32 },
     pageHeader: { height: 60 },
   },

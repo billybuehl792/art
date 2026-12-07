@@ -1,10 +1,10 @@
 import React from "react";
-import { Avatar, Stack, type StackProps } from "@mui/material";
+import { Stack, type StackProps } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import logoImage from "../../assets/logo.png";
 import Link from "../links/Link";
 import IconButtonLink from "../links/IconButtonLink";
 import ExpandIconButton from "../buttons/ExpandIconButton";
+import LogoAvatar from "../icons/LogoAvatar";
 import NavList from "../lists/NavList";
 import SocialList from "../lists/SocialList";
 import SocialListIconButton from "../buttons/SocialListIconButton";
@@ -57,6 +57,7 @@ const StyledStack = styled(Stack, {
     overflow: "hidden",
     [`& .${classes.header}`]: {
       ...theme.layout.appBar,
+      flexShrink: 0,
       alignItems: "center",
       justifyContent: "center",
       borderBottom: `1px solid ${theme.palette.divider}`,
@@ -68,8 +69,10 @@ const StyledStack = styled(Stack, {
     },
     [`& .${classes.footer}`]: {
       flexDirection: "row",
-      padding: theme.spacing(2, 1),
       flexShrink: 0,
+      height: theme.layout.footer.height * 2,
+      alignItems: "center",
+      justifyContent: "center",
       borderTop: `1px solid ${theme.palette.divider}`,
     },
   },
@@ -96,22 +99,12 @@ const NavPanel: React.FC<NavPanelProps> = ({ open, onOpen, ...props }) => {
               {APP_TITLE}
             </Link>
           ) : (
-            <IconButtonLink
-              to="/"
-              size="small"
-              children={
-                <Avatar
-                  src={logoImage}
-                  alt="Profile"
-                  sx={{ width: 32, height: 32 }}
-                />
-              }
-            />
+            <IconButtonLink to="/" size="small" children={<LogoAvatar />} />
           )}
         </Stack>
 
         <Stack className={classes.content}>
-          <NavList condensed={!open} condenseTimeout={100} />
+          <NavList />
         </Stack>
 
         <Stack className={classes.footer}>
