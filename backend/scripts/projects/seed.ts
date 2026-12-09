@@ -24,29 +24,28 @@ const createProjects = async (count: number) => {
 };
 
 const main = async () => {
-  if (env.NODE_ENV === "production")
-    throw new Error("Refusing to create production data.");
+  try {
+    if (env.NODE_ENV === "production")
+      throw new Error("Refusing to create production data.");
 
-  const count = process.argv[2] ? Number(process.argv[2]) : 100;
-  if (isNaN(count)) throw new Error("Invalid count");
+    const count = process.argv[2] ? Number(process.argv[2]) : 100;
+    if (isNaN(count)) throw new Error("Invalid count");
 
-  const projects = await createProjects(count);
+    const projects = await createProjects(count);
 
-  console.log(
-    statusOutput(
-      `Created ${colorOutput(projects.length, "warning")} projects`,
-      "success",
-    ),
-  );
+    console.log(
+      statusOutput(
+        `Created ${colorOutput(projects.length, "warning")} projects`,
+        "success",
+      ),
+    );
+  } catch (error) {
+    console.error(error);
+    console.error(statusOutput("Failed to seed project data", "error"));
+    process.exitCode = 1;
+  } finally {
+    await pool.end();
+  }
 };
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href)
-  main()
-    .catch((error) => {
-      console.error(error);
-      console.error(statusOutput("Failed to seed project data", "error"));
-      process.exitCode = 1;
-    })
-    .finally(async () => {
-      await pool.end();
-    });
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

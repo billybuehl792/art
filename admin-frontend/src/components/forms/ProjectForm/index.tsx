@@ -28,8 +28,9 @@ const projectFormSchema = z.object({
   subtitle: z.string(),
   description: z.string(),
   link: z.url().nullable(),
-  media: z.custom<File>((value) => value instanceof File).nullable(),
   priority: z.number().min(0).max(10),
+  media: z.custom<File>((value) => value instanceof File).nullable(),
+  thumbnail: z.custom<File>((value) => value instanceof File).nullable(),
 });
 
 const DEFAULT_VALUES: ProjectFormValues = {
@@ -38,8 +39,9 @@ const DEFAULT_VALUES: ProjectFormValues = {
   subtitle: "",
   description: "",
   link: null,
-  media: null,
   priority: 0,
+  media: null,
+  thumbnail: null,
 };
 
 export interface ProjectFormProps extends Omit<
@@ -212,6 +214,17 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
                 {(field) => (
                   <FileUploadField
                     label="Media"
+                    disabled={disabled}
+                    value={field.state.value}
+                    onChange={field.handleChange}
+                  />
+                )}
+              </form.Field>
+
+              <form.Field name="thumbnail">
+                {(field) => (
+                  <FileUploadField
+                    label="Thumbnail"
                     disabled={disabled}
                     value={field.state.value}
                     onChange={field.handleChange}

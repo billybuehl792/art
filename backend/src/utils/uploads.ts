@@ -13,9 +13,8 @@ export const initializeUploadDirs = async () => {
   );
 };
 
-export const getThumbnailFilename = (filename: string) => {
-  return `thumbnail-${filename}`;
-};
+export const getThumbnailFilename = (filename: string) =>
+  `thumbnail-${filename}`;
 
 export const generateThumbnail = async (
   file: Express.Multer.File,

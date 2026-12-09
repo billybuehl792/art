@@ -6,23 +6,13 @@ import {
 } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
-import {
-  Breadcrumbs,
-  Card,
-  CardContent,
-  Container,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Card, CardContent, Container } from "@mui/material";
 import ProjectForm, {
   type ProjectFormProps,
 } from "@/components/forms/ProjectForm";
-import PageHeader from "@/components/layout/PageHeader";
-import Link from "@/components/links/Link";
 import { projectQueries } from "@/queries/projects";
 import { uploadQueries } from "@/queries/uploads";
 import { projectCreateSchema } from "@/schemas/projects";
-import type { Project } from "@/types/projects";
 import { ProjectIcons } from "@/constants/projects";
 
 export const Route = createFileRoute("/projects/create")({
@@ -57,16 +47,8 @@ function RouteComponent() {
     else await navigate({ to: "/projects" });
   };
 
-  const handleNavigateProject = (project: Project) =>
-    navigate({
-      to: "/projects/$id",
-      params: { id: String(project.id) },
-      ignoreBlocker: true,
-    });
-
-  const handleFileUpload = async (file: File | null) => {
-    if (!file) return undefined;
-    return await uploadCreateMutation.mutateAsync(
+  const handleUploadFile = (file: File) =>
+    uploadCreateMutation.mutateAsync(
       { file },
       {
         onError: () =>
@@ -76,23 +58,33 @@ function RouteComponent() {
           }),
       },
     );
-  };
 
   const handleCreateProject: ProjectFormProps["onSubmit"] = async ({
     media,
+    thumbnail,
     ...body
   }) => {
-    const mediaBody = await handleFileUpload(media);
+    const mediaBody = media
+      ? await handleUploadFile(media)
+      : { mediaType: null, mediaUrl: null, thumbnailUrl: null };
+    if (thumbnail)
+      mediaBody.thumbnailUrl = (await handleUploadFile(thumbnail)).mediaUrl;
+
     await projectCreateMutation.mutateAsync(
       projectCreateSchema.parse({ ...body, ...mediaBody }),
       {
-        onSuccess: (project) => {
+        onSuccess: async (project) => {
           snackbar.enqueueSnackbar(`Created Project: "${project.title}"`);
-          handleNavigateProject(project);
+          await navigate({
+            to: "/projects/$id",
+            params: { id: String(project.id) },
+            ignoreBlocker: true,
+          });
+          await router.invalidate({ sync: true });
         },
         onError: () =>
           snackbar.enqueueSnackbar({
-            message: "Error creating project",
+            message: "Failed to create project",
             variant: "error",
           }),
       },
@@ -100,23 +92,12 @@ function RouteComponent() {
   };
 
   return (
-    <Container>
-      <PageHeader
-        title={
-          <Breadcrumbs>
-            <Link to="/">Home</Link>
-            <Link to="/projects">Projects</Link>
-            <Typography>Create</Typography>
-          </Breadcrumbs>
-        }
-      />
-      <Stack sx={{ py: 2 }}>
-        <Card>
-          <CardContent>
-            <ProjectForm onSubmit={handleCreateProject} onCancel={handleBack} />
-          </CardContent>
-        </Card>
-      </Stack>
+    <Container sx={{ py: 2 }}>
+      <Card>
+        <CardContent>
+          <ProjectForm onSubmit={handleCreateProject} onCancel={handleBack} />
+        </CardContent>
+      </Card>
     </Container>
   );
 }

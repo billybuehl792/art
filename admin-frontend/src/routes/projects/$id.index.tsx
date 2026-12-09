@@ -1,18 +1,9 @@
 import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useSnackbar } from "notistack";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardMedia,
-  Container,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Container } from "@mui/material";
 import useConfirm from "@/hooks/useConfirm";
-import ProjectAvatar from "@/components/icons/ProjectAvatar";
-import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
+import ProjectCard from "@/components/cards/ProjectCard";
 import { projectQueries } from "@/queries/projects";
 import { ProjectIcons } from "@/constants/projects";
 import type { MenuOption } from "@/types/basic";
@@ -46,7 +37,7 @@ function RouteComponent() {
 
   const handleProjectDelete = async () => {
     const confirmed = await confirm({
-      title: `Delete "${project.title}"?`,
+      title: `Delete Project: "${project.title}"?`,
       description:
         "This project and its associated data will be permanently deleted.",
       confirmButton: { children: "Delete", color: "error" },
@@ -61,7 +52,7 @@ function RouteComponent() {
         },
         onError: () =>
           snackbar.enqueueSnackbar({
-            message: `Error while deleting project: "${project.title}"`,
+            message: "Failed to delete project",
             variant: "error",
           }),
       });
@@ -88,32 +79,8 @@ function RouteComponent() {
   ];
 
   return (
-    <Container>
-      <Stack sx={{ my: 2 }}>
-        <Card>
-          <CardHeader
-            avatar={<ProjectAvatar project={project} asIcon />}
-            title={project.title}
-            subheader={project.subtitle}
-            action={<MenuOptionsIconButton options={options} />}
-          />
-          {!!project.mediaUrl && (
-            <CardMedia
-              component="img"
-              height="194"
-              image={project.mediaUrl}
-              sx={{ objectFit: "contain" }}
-            />
-          )}
-          {!!project.description && (
-            <CardContent>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                {project.description}
-              </Typography>
-            </CardContent>
-          )}
-        </Card>
-      </Stack>
+    <Container sx={{ py: 2 }}>
+      <ProjectCard project={project} options={options} />
     </Container>
   );
 }

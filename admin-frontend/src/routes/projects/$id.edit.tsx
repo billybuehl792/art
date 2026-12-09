@@ -13,23 +13,21 @@ import {
   CardHeader,
   Container,
   Divider,
-  Stack,
 } from "@mui/material";
 import { Delete as DeleteIcon } from "@mui/icons-material";
 import useConfirm from "@/hooks/useConfirm";
+import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import ProjectForm, {
   type ProjectFormProps,
 } from "@/components/forms/ProjectForm";
-import { idSchema } from "@/schemas/basic";
-import { projectUpdateSchema } from "@/schemas/projects";
+import ProjectAvatar from "@/components/icons/ProjectAvatar";
 import { isSameFile, urlToFile } from "@/utils/files";
 import { projectQueries } from "@/queries/projects";
 import { uploadQueries } from "@/queries/uploads";
+import { idSchema } from "@/schemas/basic";
+import { projectUpdateSchema } from "@/schemas/projects";
 import { ProjectIcons } from "@/constants/projects";
 import type { MenuOption } from "@/types/basic";
-import type { Project } from "@/types/projects";
-import ProjectAvatar from "@/components/icons/ProjectAvatar";
-import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 
 export const Route = createFileRoute("/projects/$id/edit")({
   component: RouteComponent,
@@ -52,11 +50,20 @@ export const Route = createFileRoute("/projects/$id/edit")({
     try {
       media = project.mediaUrl ? await urlToFile(project.mediaUrl) : null;
     } catch (error) {
-      console.error("Failed to fetch media or thumbnail:", error);
+      console.error("Failed to fetch media:", error);
+    }
+
+    let thumbnail: File | null = null;
+    try {
+      thumbnail = project.thumbnailUrl
+        ? await urlToFile(project.thumbnailUrl)
+        : null;
+    } catch (error) {
+      console.error("Failed to fetch thumbnail:", error);
     }
 
     return {
-      project: { ...project, media },
+      project: { ...project, media, thumbnail },
       crumb: { label: "Edit", Icon: ProjectIcons.Edit },
     };
   },
@@ -67,12 +74,10 @@ function RouteComponent() {
 
   const router = useRouter();
   const navigate = Route.useNavigate();
-  const loaderData = Route.useLoaderData();
+  const { project } = Route.useLoaderData();
   const canGoBack = useCanGoBack();
   const confirm = useConfirm();
   const snackbar = useSnackbar();
-
-  const { media, ...project } = loaderData.project;
 
   /** Mutations */
 
@@ -91,18 +96,8 @@ function RouteComponent() {
     else router.navigate({ to: "/projects" });
   };
 
-  const handleProjectNavigate = (project: Project) =>
-    navigate({
-      to: "/projects/$id",
-      params: { id: String(project.id) },
-      ignoreBlocker: true,
-    });
-
-  const handleFileUpload = async (file: File | null) => {
-    if (!file) return { mediaType: null, mediaUrl: null, thumbnailUrl: null };
-    if (media && isSameFile(media, file)) return undefined;
-
-    return await uploadCreateMutation.mutateAsync(
+  const handleUploadFile = (file: File) =>
+    uploadCreateMutation.mutateAsync(
       { file },
       {
         onError: () =>
@@ -112,24 +107,40 @@ function RouteComponent() {
           }),
       },
     );
-  };
 
   const handleProjectUpdate: ProjectFormProps["onSubmit"] = async ({
     media,
+    thumbnail,
     ...body
   }) => {
-    const mediaBody = await handleFileUpload(media);
+    const mediaBody = media
+      ? isSameFile(media, project.media)
+        ? { mediaType: undefined, mediaUrl: undefined, thumbnailUrl: undefined }
+        : await handleUploadFile(media)
+      : { mediaType: null, mediaUrl: null, thumbnailUrl: null };
+
+    if (thumbnail) {
+      if (isSameFile(thumbnail, project.thumbnail))
+        mediaBody.thumbnailUrl = project.thumbnailUrl;
+      else
+        mediaBody.thumbnailUrl = (await handleUploadFile(thumbnail)).mediaUrl;
+    }
 
     await projectUpdateMutation.mutateAsync(
       projectUpdateSchema.parse({ ...body, ...mediaBody }),
       {
-        onSuccess: (project) => {
-          snackbar.enqueueSnackbar(`Updated ${project.title} successfully`);
-          handleProjectNavigate(project);
+        onSuccess: async (project) => {
+          snackbar.enqueueSnackbar(`Updated Project: "${project.title}"`);
+          await navigate({
+            to: "/projects/$id",
+            params: { id: String(project.id) },
+            ignoreBlocker: true,
+          });
+          await router.invalidate({ sync: true });
         },
         onError: () =>
           snackbar.enqueueSnackbar({
-            message: `Failed to updated ${project.title}`,
+            message: "Failed to update project",
             variant: "error",
           }),
       },
@@ -138,7 +149,7 @@ function RouteComponent() {
 
   const handleProjectDelete = () =>
     confirm({
-      title: `Delete "${project.title}"?`,
+      title: `Delete Project: "${project.title}"?`,
       description:
         "This project and its associated data will be permanently deleted.",
       confirmButton: { children: "Delete", color: "error" },
@@ -146,13 +157,13 @@ function RouteComponent() {
     }).then((confirmed) => {
       if (confirmed)
         projectDeleteMutation.mutate(undefined, {
-          onSuccess: () => {
+          onSuccess: async () => {
             snackbar.enqueueSnackbar(`Deleted Project: "${project.title}"`);
-            navigate({ to: "/projects" });
+            await navigate({ to: "/projects" });
           },
           onError: () =>
             snackbar.enqueueSnackbar({
-              message: `Error while deleting project: "${project.title}"`,
+              message: "Failed to delete project",
               variant: "error",
             }),
         });
@@ -171,24 +182,22 @@ function RouteComponent() {
   ];
 
   return (
-    <Container>
-      <Stack sx={{ py: 2 }}>
-        <Card>
-          <CardHeader
-            title={project.title}
-            avatar={<ProjectAvatar project={project} asIcon />}
-            action={<MenuOptionsIconButton options={options} />}
+    <Container sx={{ py: 2 }}>
+      <Card>
+        <CardHeader
+          title={project.title}
+          avatar={<ProjectAvatar project={project} asIcon />}
+          action={<MenuOptionsIconButton options={options} />}
+        />
+        <Divider />
+        <CardContent>
+          <ProjectForm
+            defaultValues={project}
+            onSubmit={handleProjectUpdate}
+            onCancel={handleBack}
           />
-          <Divider />
-          <CardContent>
-            <ProjectForm
-              defaultValues={{ ...project, media }}
-              onSubmit={handleProjectUpdate}
-              onCancel={handleBack}
-            />
-          </CardContent>
-        </Card>
-      </Stack>
+        </CardContent>
+      </Card>
     </Container>
   );
 }

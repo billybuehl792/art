@@ -52,21 +52,18 @@ const StatusCard: React.FC<StatusCardProps> = ({
     <Card {...props}>
       <CardContent>
         <Stack
-          spacing={1}
-          sx={{
-            py: 6,
-            textAlign: "center",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
+          spacing={2}
+          sx={{ py: 4, alignItems: "center", justifyContent: "center" }}
         >
           {content.icon}
-          <Typography variant="h3">{content.title}</Typography>
-          {content.message && (
-            <Typography variant="subtitle2" color="text.secondary">
-              {content.message}
-            </Typography>
-          )}
+          <Stack spacing={0.5} sx={{ textAlign: "center" }}>
+            <Typography variant="h3">{content.title}</Typography>
+            {content.message && (
+              <Typography variant="caption" color="text.secondary">
+                {content.message}
+              </Typography>
+            )}
+          </Stack>
           {action}
         </Stack>
       </CardContent>

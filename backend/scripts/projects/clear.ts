@@ -19,33 +19,30 @@ const clearDirectory = async (dir: string) => {
 };
 
 const main = async () => {
-  if (env.NODE_ENV === "production")
-    throw new Error("Refusing to clear production data.");
+  try {
+    if (env.NODE_ENV === "production")
+      throw new Error("Refusing to clear production data.");
 
-  const dirs = [UPLOAD_DIRS.uploads, UPLOAD_DIRS.thumbnails];
-  const deleted = await Promise.all(dirs.map(clearDirectory));
+    const dirs = [UPLOAD_DIRS.uploads, UPLOAD_DIRS.thumbnails];
+    const deleted = await Promise.all(dirs.map(clearDirectory));
 
-  const tree = treeOutput(
-    deleted.map(
-      ([dir, count]) =>
-        `${colorOutput(dir, "info")}: ${colorOutput(count, "warning")}`,
-    ),
-  );
+    const tree = treeOutput(
+      deleted.map(
+        ([dir, count]) =>
+          `${colorOutput(dir, "info")}: ${colorOutput(count, "warning")}`,
+      ),
+    );
 
-  console.log(`${statusOutput("Cleared Directories", "success")}\n${tree}`);
-
-  await deleteAllProjects();
-
-  console.log(statusOutput("Project table truncated", "success"));
+    console.log(`${statusOutput("Cleared Directories", "success")}\n${tree}`);
+    await deleteAllProjects();
+    console.log(statusOutput("Project table truncated", "success"));
+  } catch (error) {
+    console.error(error);
+    console.error(statusOutput("Failed to clear seed data", "error"));
+    process.exitCode = 1;
+  } finally {
+    await pool.end();
+  }
 };
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href)
-  main()
-    .catch((error) => {
-      console.error(error);
-      console.error(statusOutput("Failed to clear seed data", "error"));
-      process.exitCode = 1;
-    })
-    .finally(async () => {
-      await pool.end();
-    });
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

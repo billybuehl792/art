@@ -21,7 +21,6 @@ interface ProjectListItemBaseProps extends Omit<
   "id" | "onClick"
 > {
   project: Project;
-  sortIndex?: number;
   disabled?: boolean;
   options?: MenuOption[];
   startContent?: ReactNode;

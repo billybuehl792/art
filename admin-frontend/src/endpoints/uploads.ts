@@ -1,4 +1,4 @@
-import publicApi from "@/api/publicApi";
+import adminApi from "@/api/adminApi";
 import type { UploadCreate, UploadResponse } from "@/types/uploads";
 
 export const uploadEndpoints = {
@@ -6,11 +6,11 @@ export const uploadEndpoints = {
     post: (body: UploadCreate) => {
       const formData = new FormData();
       formData.append("file", body.file);
-      return publicApi
+      return adminApi
         .post<UploadResponse>("/uploads", formData)
         .then((res) => res.data);
     },
     delete: (filename: string) =>
-      publicApi.delete<void>(`/uploads${filename}`).then((res) => res.data),
+      adminApi.delete<void>(`/uploads${filename}`).then((res) => res.data),
   },
 };

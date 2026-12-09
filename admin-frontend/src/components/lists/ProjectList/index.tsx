@@ -12,7 +12,15 @@ import {
 import useInfiniteScroll from "@/hooks/useInfiniteScroll";
 import StatusCard from "@/components/cards/StatusCard";
 import ProjectListItem, { type ProjectListItemProps } from "./ProjectListItem";
+import ButtonLink from "@/components/links/ButtonLink";
+import { ProjectIcons } from "@/constants/projects";
 import type { Project } from "@/types/projects";
+
+type OnSortFn = (body: {
+  targetId: number;
+  afterId: number;
+  sorted: Project[];
+}) => void;
 
 export interface ProjectListProps extends StackProps {
   projects: Project[];
@@ -22,11 +30,7 @@ export interface ProjectListProps extends StackProps {
   hasMore: boolean;
   onLoadMore: VoidFunction;
   onRefetch?: VoidFunction;
-  onSort?: (body: {
-    targetId: number;
-    afterId: number;
-    sorted: Project[];
-  }) => void;
+  onSort?: OnSortFn;
   slotProps?: {
     card?: (
       project: Project,
@@ -54,39 +58,6 @@ const ProjectList: React.FC<ProjectListProps> = ({
 
   /** Callbacks */
 
-  const renderProjects = (options?: { sortable?: boolean }) =>
-    projects.map((project, index) => (
-      <ProjectListItem
-        key={project.id}
-        project={project}
-        disabled={loading || disabled}
-        {...(!!options?.sortable && { sortIndex: index })}
-        {...slotProps?.card?.(project)}
-      />
-    ));
-
-  const renderEmpty = () => (
-    <StatusCard
-      status="empty"
-      title="No projects."
-      message="Nothing to show here."
-      sx={{ mt: 2 }}
-    />
-  );
-
-  const renderError = (error: Error) => (
-    <StatusCard
-      status="error"
-      message={error.message}
-      action={
-        <Button variant="contained" loading={loading} onClick={onRefetch}>
-          Try again
-        </Button>
-      }
-      sx={{ mt: 2 }}
-    />
-  );
-
   const handleOnDragEnd = (event: DragEndEvent) => {
     if (event.canceled || !isSortableOperation(event.operation) || !onSort)
       return;
@@ -106,8 +77,48 @@ const ProjectList: React.FC<ProjectListProps> = ({
     onSort({ targetId: Number(targetId), afterId, sorted });
   };
 
+  const renderProjects = (options?: { sortable?: boolean }) =>
+    projects.map((project, index) => (
+      <ProjectListItem
+        key={project.id}
+        project={project}
+        disabled={loading || disabled}
+        {...(!!options?.sortable && { sortIndex: index })}
+        {...slotProps?.card?.(project)}
+      />
+    ));
+
+  const renderEmpty = () => (
+    <StatusCard
+      status="empty"
+      title="No Projects"
+      message="Nothing to show here"
+      action={
+        <ButtonLink
+          to="/projects/create"
+          size="small"
+          variant="outlined"
+          startIcon={<ProjectIcons.Create />}
+          children="Create"
+        />
+      }
+    />
+  );
+
+  const renderError = (error: Error) => (
+    <StatusCard
+      status="error"
+      message={error.message}
+      action={
+        <Button variant="contained" loading={loading} onClick={onRefetch}>
+          Try again
+        </Button>
+      }
+    />
+  );
+
   return (
-    <Stack spacing={1} {...props}>
+    <Stack {...props}>
       {error ? (
         renderError(error)
       ) : isEmpty ? (
