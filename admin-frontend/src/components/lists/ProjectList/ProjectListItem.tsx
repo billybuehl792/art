@@ -44,12 +44,7 @@ const ProjectListItemBase: React.FC<ProjectListItemBaseProps> = ({
   const renderBody = () => (
     <>
       {startContent}
-      <ListItemAvatar>
-        <ProjectAvatar
-          project={project}
-          sx={{ bgcolor: "inherit", color: "inherit" }}
-        />
-      </ListItemAvatar>
+      <ListItemAvatar children={<ProjectAvatar project={project} />} />
       <ListItemText
         primary={project.title}
         secondary={project.subtitle}

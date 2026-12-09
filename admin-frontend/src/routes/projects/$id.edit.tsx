@@ -186,7 +186,7 @@ function RouteComponent() {
       <Card>
         <CardHeader
           title={project.title}
-          avatar={<ProjectAvatar project={project} asIcon />}
+          avatar={<ProjectAvatar project={project} />}
           action={<MenuOptionsIconButton options={options} />}
         />
         <Divider />

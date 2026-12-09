@@ -1,5 +1,4 @@
 import React from "react";
-import type { Project } from "@/types/projects";
 import {
   Card,
   CardContent,
@@ -11,6 +10,7 @@ import {
 import ProjectAvatar from "../icons/ProjectAvatar";
 import MenuOptionsIconButton from "../buttons/MenuOptionsIconButton";
 import type { MenuOption } from "@/types/basic";
+import type { Project } from "@/types/projects";
 
 interface ProjectCardProps extends CardProps {
   project: Project;
@@ -25,7 +25,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <Card {...props}>
       <CardHeader
-        avatar={<ProjectAvatar project={project} asIcon />}
+        avatar={<ProjectAvatar project={project} />}
         title={project.title}
         subheader={project.subtitle}
         {...(options?.length && {
