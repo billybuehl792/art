@@ -88,7 +88,7 @@ function RouteComponent() {
   ];
 
   return (
-    <Container disableGutters maxWidth="xl">
+    <Container disableGutters maxWidth="lg">
       <ProjectGrid
         projects={projects}
         hasMore={projectListQuery.hasNextPage}

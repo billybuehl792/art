@@ -25,8 +25,6 @@ const StyledImageListItem = styled(ImageListItem)(({ theme }) => {
   const ease = theme.transitions.easing.easeInOut;
 
   return {
-    aspectRatio: "1 / 1",
-
     "& .MuiButtonBase-root": {
       position: "relative",
       width: "100%",

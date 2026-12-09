@@ -42,25 +42,16 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({
   const scrollRef = useInfiniteScroll({ disabled: loading, onLoadMore });
 
   const isXs = useMediaQuery((theme) => theme.breakpoints.down("sm"));
-  const isSm = useMediaQuery((theme) => theme.breakpoints.down("md"));
+  const isSm = useMediaQuery((theme) => theme.breakpoints.between("sm", "md"));
+  const isMd = useMediaQuery((theme) => theme.breakpoints.between("md", "lg"));
 
-  const cols = isXs ? 1 : isSm ? 2 : 3;
+  const cols = isXs ? 1 : 3;
+  const rowHeight = isXs ? 250 : isSm ? 160 : isMd ? 200 : 250;
 
   const isEmpty = !loading && !error && projects.length < 1;
   const showSkeletons = !!loading && (hasMore || !projects.length);
 
   /** Callbacks */
-
-  const renderProjects = (options?: { sortable?: boolean }) =>
-    projects.map((project, index) => (
-      <ProjectGridItem
-        key={project.id}
-        project={project}
-        disabled={loading || disabled}
-        {...(!!options?.sortable && { sortIndex: index })}
-        {...slotProps?.card?.(project)}
-      />
-    ));
 
   const renderEmpty = () => (
     <StatusCard
@@ -91,14 +82,26 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({
       ) : isEmpty ? (
         renderEmpty()
       ) : (
-        <ImageList cols={cols} gap={1} sx={{ overflow: "visible" }}>
-          {renderProjects()}
+        <ImageList
+          variant="quilted"
+          cols={cols}
+          rowHeight={rowHeight}
+          gap={1}
+          sx={{ overflow: "visible" }}
+        >
+          {projects.map((project) => (
+            <ProjectGridItem
+              cols={Math.min(Math.max(1, project.priority), cols)}
+              rows={project.priority > 2 ? 2 : 1}
+              key={project.id}
+              project={project}
+              disabled={loading || disabled}
+              {...slotProps?.card?.(project)}
+            />
+          ))}
           {showSkeletons &&
-            Array.from({ length: 20 }).map((_, index) => (
-              <ImageListItem
-                key={`skeleton-${index}`}
-                sx={{ aspectRatio: "1 / 1" }}
-              >
+            Array.from({ length: 20 }).map((_, i) => (
+              <ImageListItem key={`skeleton-${i}`}>
                 <Skeleton
                   variant="rectangular"
                   animation="wave"

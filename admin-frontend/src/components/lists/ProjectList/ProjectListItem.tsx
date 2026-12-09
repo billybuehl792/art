@@ -15,6 +15,7 @@ import MenuOptionsIconButton from "@/components/buttons/MenuOptionsIconButton";
 import { sxArray, truncateText } from "@/utils/sx";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
+import ProjectPriorityChip from "@/components/chips/ProjectPriorityChip";
 
 interface ProjectListItemBaseProps extends Omit<
   ListItemProps,
@@ -46,7 +47,12 @@ const ProjectListItemBase: React.FC<ProjectListItemBaseProps> = ({
       {startContent}
       <ListItemAvatar children={<ProjectAvatar project={project} />} />
       <ListItemText
-        primary={project.title}
+        primary={
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <Stack component="span">{project.title}</Stack>
+            <ProjectPriorityChip project={project} />
+          </Stack>
+        }
         secondary={project.subtitle}
         sx={truncateText}
       />

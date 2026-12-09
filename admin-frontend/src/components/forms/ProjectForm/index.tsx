@@ -235,23 +235,29 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
               <Divider />
 
               <form.Field name="priority">
-                {(field) => (
-                  <TextField
-                    label="Priority"
-                    size="small"
-                    type="number"
-                    value={field.state.value}
-                    disabled={disabled}
-                    error={
-                      field.state.meta.isTouched && !field.state.meta.isValid
-                    }
-                    helperText={field.state.meta.errors[0]?.message}
-                    onChange={(e) => field.handleChange(Number(e.target.value))}
-                    onBlur={field.handleBlur}
-                    slotProps={{
-                      htmlInput: { min: 1, max: 10, step: 1 },
-                    }}
-                  />
+                {({ name, state, handleBlur, handleChange }) => (
+                  <FormControl component="fieldset">
+                    <FormLabel
+                      component="legend"
+                      id={`${name}-label`}
+                      children="Priority"
+                    />
+                    <RadioGroup
+                      row
+                      value={state.value}
+                      aria-labelledby={`${name}-label`}
+                      onChange={(_, value) => handleChange(+value)}
+                      onBlur={handleBlur}
+                      children={Array.from({ length: 4 }).map((_, index) => (
+                        <FormControlLabel
+                          key={index}
+                          value={index}
+                          control={<Radio />}
+                          label={index}
+                        />
+                      ))}
+                    />
+                  </FormControl>
                 )}
               </form.Field>
             </Stack>
