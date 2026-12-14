@@ -1,11 +1,10 @@
 import React from "react";
 import { styled } from "@mui/material/styles";
-import { Drawer, type DrawerProps, Stack, Typography } from "@mui/material";
+import { CardHeader, Drawer, type DrawerProps, Stack } from "@mui/material";
 import NavList from "../lists/NavList";
 import SocialList from "../lists/SocialList";
-import CloseIconButton from "../buttons/CloseIconButton";
 import { APP_TITLE } from "../../constants/app";
-import { truncateText } from "../../utils/sx";
+import CloseIconButton from "../buttons/CloseIconButton";
 
 const classes = { header: "drawer-header", footer: "drawer-footer" };
 
@@ -36,13 +35,10 @@ const NavDrawer: React.FC<DrawerProps> = ({ onClose, ...props }) => {
 
   return (
     <StyledDrawer anchor="bottom" onClose={onClose} {...props}>
-      <Stack className={classes.header} direction="row">
-        <Typography variant="h2" sx={truncateText}>
-          {APP_TITLE}
-        </Typography>
-        <CloseIconButton onClick={handleOnClose} />
-      </Stack>
-
+      <CardHeader
+        title={APP_TITLE}
+        action={<CloseIconButton onClick={handleOnClose} />}
+      />
       <Stack sx={{ flexGrow: 1, overflow: "auto" }}>
         <NavList onNavigate={handleOnClose} sx={{ flexGrow: 1 }} />
         <Stack className={classes.footer}>

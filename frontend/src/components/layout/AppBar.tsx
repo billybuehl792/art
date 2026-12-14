@@ -57,9 +57,12 @@ const AppBar: React.FC<StackProps> = (props) => {
             sx={{ alignItems: "center", justifyContent: "space-between" }}
           >
             <Breadcrumbs>
-              <Link to="/" sx={({ typography }) => typography.h2}>
-                {APP_TITLE}
-              </Link>
+              <Link
+                to="/"
+                variant="h1"
+                children={APP_TITLE}
+                sx={{ lineHeight: 1 }}
+              />
               {renderBreadcrumbs()}
             </Breadcrumbs>
             <MenuIconButton open={menuOpen} onClick={handleToggleMenuOpen} />

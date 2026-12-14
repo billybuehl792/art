@@ -95,7 +95,7 @@ const NavPanel: React.FC<NavPanelProps> = ({ open, onOpen, ...props }) => {
       <Stack className={classes.container}>
         <Stack className={classes.header}>
           {open ? (
-            <Link variant="h1" to="/" sx={truncateText}>
+            <Link variant="h1" to="/" sx={truncateText()}>
               {APP_TITLE}
             </Link>
           ) : (

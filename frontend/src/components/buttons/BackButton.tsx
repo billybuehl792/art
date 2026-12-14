@@ -7,7 +7,7 @@ import {
   Tooltip,
   type ButtonProps,
 } from "@mui/material";
-import { ChevronLeft as ChevronLeftIcon } from "@mui/icons-material";
+import { ArrowBack as ArrowBackIcon } from "@mui/icons-material";
 
 interface BackButtonProps extends Omit<ButtonProps, "children" | "onClick"> {
   label?: string | false;
@@ -37,10 +37,10 @@ const BackButton: React.FC<BackButtonProps> = ({
     <Tooltip title={title}>
       <Box
         {...(isIconButton
-          ? { component: IconButton, children: <ChevronLeftIcon /> }
+          ? { component: IconButton, children: <ArrowBackIcon /> }
           : {
               component: Button,
-              startIcon: <ChevronLeftIcon />,
+              startIcon: <ArrowBackIcon />,
               children: title,
             })}
         aria-label={title}

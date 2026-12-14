@@ -39,9 +39,9 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       {startContent}
       {typeof title === "string" || typeof title === "number" ? (
         <Typography
-          variant="h2"
+          variant="h1"
           {...slotProps?.title}
-          sx={sxArray({ flexGrow: 1 }, truncateText, slotProps?.title?.sx)}
+          sx={sxArray({ flexGrow: 1 }, truncateText(), slotProps?.title?.sx)}
         >
           {title}
         </Typography>

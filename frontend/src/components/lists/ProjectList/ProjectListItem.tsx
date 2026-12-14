@@ -40,7 +40,7 @@ const ProjectListItem: React.FC<ProjectListItemProps> = ({
       <ListItemText
         primary={project.title}
         secondary={project.subtitle}
-        sx={truncateText}
+        sx={truncateText()}
       />
     </>
   );

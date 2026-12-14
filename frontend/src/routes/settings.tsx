@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Card, CardContent, Container } from "@mui/material";
+import { Card, CardContent, CardHeader, Container } from "@mui/material";
 import SettingsForm from "@/components/forms/SettingsForm";
 
 export const Route = createFileRoute("/settings")({
@@ -9,8 +9,9 @@ export const Route = createFileRoute("/settings")({
 
 function RouteComponent() {
   return (
-    <Container variant="centered">
-      <Card sx={{ my: 2 }}>
+    <Container variant="centered" sx={{ py: 2 }}>
+      <Card>
+        <CardHeader title="app settings" />
         <CardContent>
           <SettingsForm sx={{ px: 3, py: 1 }} />
         </CardContent>

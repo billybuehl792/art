@@ -1,21 +1,23 @@
-import React, { forwardRef, useState, type ReactElement } from "react";
+import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Box,
+  CardHeader,
   Dialog,
   DialogContent,
   Skeleton,
-  Slide,
   Stack,
+  styled,
+  type BoxProps,
   type DialogProps,
 } from "@mui/material";
-import DialogHeader from "../layout/DialogHeader";
 import StatusCard from "../cards/StatusCard";
+import CloseIconButton from "../buttons/CloseIconButton";
 import MenuOptionsIconButton from "../buttons/MenuOptionsIconButton";
 import { projectQueries } from "@/queries/projects";
+import { sxArray } from "@/utils/sx";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
-import type { TransitionProps } from "@mui/material/transitions";
 
 interface ProjectDialogProps extends Omit<DialogProps, "onClose"> {
   project: Project | Project["id"] | null;
@@ -23,10 +25,33 @@ interface ProjectDialogProps extends Omit<DialogProps, "onClose"> {
   onClose: VoidFunction | (() => Promise<void>);
 }
 
-const Transition = forwardRef<
-  unknown,
-  TransitionProps & { children: ReactElement }
->((props, ref) => <Slide direction="up" ref={ref} {...props} />);
+const classes = {
+  header: "project-dialog-header",
+  content: "project-dialog-content",
+};
+
+const StyledDialog = styled(Dialog)(({ theme }) => {
+  const headerHeight = 80;
+  return {
+    [`& .${classes.header}`]: {
+      position: "fixed",
+      height: headerHeight,
+      top: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: theme.palette.background.paper,
+    },
+    [`& .${classes.content}`]: {
+      position: "absolute",
+      top: `${headerHeight}px`,
+      bottom: 0,
+      left: 0,
+      right: 0,
+      alignContent: "center",
+      overflow: "auto",
+    },
+  };
+});
 
 const ProjectDialog: React.FC<ProjectDialogProps> = ({
   open: openProp,
@@ -74,80 +99,89 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
   };
 
   return (
-    <Dialog
+    <StyledDialog
       open={open}
-      maxWidth="lg"
-      fullWidth
+      fullScreen
       closeAfterTransition
-      slots={{ transition: Transition }}
       onClose={handleOnClose}
       onTransitionExited={handleOnClosed}
+      slotProps={{
+        paper: { sx: { backgroundColor: "transparent" } },
+        transition: { mountOnEnter: true, unmountOnExit: true },
+      }}
+
       {...props}
     >
-      <DialogHeader
-        title={project?.title}
-        subtitle={project?.subtitle}
-        loading={projectQuery.isLoading}
-        onClose={handleOnClose}
-        {...(!!options.length && {
-          endContent: <MenuOptionsIconButton options={options} />,
-        })}
-      />
-      <DialogContent
-        sx={{
-          flex: 1,
-          minHeight: 0,
-          padding: 0,
-          overflowY: "auto",
-        }}
-      >
-        <Stack
-          sx={{
-            justifyContent: "center",
-            alignItems: "center",
-            minHeight: 400,
-          }}
-        >
-          {projectQuery.isLoading ? (
-            <Skeleton
-              variant="rectangular"
-              sx={{ width: "100%", height: "100%" }}
-            />
-          ) : projectQuery.isError || !project?.mediaUrl ? (
-            <StatusCard
-              status="empty"
-              {...(projectQuery.error && {
-                status: "error",
-                message: projectQuery.error.message,
-              })}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "100%",
-                height: "100%",
-                border: 0,
-              }}
-            />
+      <CardHeader
+        className={classes.header}
+        title={
+          projectQuery.isLoading ? (
+            <Skeleton width={160} sx={{ maxWidth: "100%" }} />
           ) : (
-            <Box
-              component="img"
-              src={project.mediaUrl}
-              loading="lazy"
-              sx={{
-                display: "block",
-                maxWidth: "100%",
-                maxHeight: "100%",
-                width: "auto",
-                height: "auto",
-                objectFit: "contain",
-                minHeight: 200,
-              }}
-            />
-          )}
-        </Stack>
+            project?.title
+          )
+        }
+        subheader={project?.subtitle}
+        action={
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            {!!options.length && <MenuOptionsIconButton options={options} />}
+            <CloseIconButton onClick={handleOnClose} />
+          </Stack>
+        }
+      />
+      <DialogContent className={classes.content} onClick={handleOnClose}>
+        {projectQuery.isLoading ? (
+          <StatusCard status="loading" />
+        ) : projectQuery.isError ? (
+          <StatusCard status="error" message={projectQuery.error.message} />
+        ) : project?.mediaUrl ? (
+          <ProjectDialogImage project={project} />
+        ) : (
+          <StatusCard status="empty" />
+        )}
       </DialogContent>
-    </Dialog>
+    </StyledDialog>
+  );
+};
+
+const ProjectDialogImage: React.FC<BoxProps & { project: Project }> = ({
+  project,
+  ...props
+}) => {
+  /** Values */
+
+  const [zoom, setZoom] = useState(1);
+
+  const width = `${100 * zoom}%`;
+  const cursor = zoom <= 1 ? "zoom-in" : "zoom-out";
+
+  /** Callbacks */
+
+  const handleImageClick: BoxProps["onClick"] = (event) => {
+    event.stopPropagation();
+    setZoom((prev) => (prev > 1 || event.altKey ? 1 : Math.min(prev + 1, 3)));
+  };
+
+  return (
+    <Box
+      component="img"
+      src={project?.mediaUrl ?? ""}
+      alt={project?.title ?? "Project"}
+      onClick={handleImageClick}
+      {...props}
+      sx={sxArray(
+        (theme) => ({
+          width,
+          objectFit: "contain",
+          cursor,
+          transition: theme.transitions.create(["width"], {
+            duration: theme.transitions.duration.short,
+            easing: theme.transitions.easing.easeInOut,
+          }),
+        }),
+        props?.sx,
+      )}
+    />
   );
 };
 

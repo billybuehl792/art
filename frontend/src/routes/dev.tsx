@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { Container } from "@mui/material";
+import { Container, Typography } from "@mui/material";
 import { Info as InfoIcon } from "@mui/icons-material";
 import ProjectList from "@/components/lists/ProjectList";
 import { projectQueries } from "@/queries/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
+import { visuallyHidden } from "@mui/utils";
 
 const category: Project["category"] = "dev";
 
@@ -50,7 +51,8 @@ function RouteComponent() {
   ];
 
   return (
-    <Container>
+    <Container sx={{ py: 2 }}>
+      <Typography variant="h1" children="Dev Projects" sx={visuallyHidden} />
       <ProjectList
         projects={projects}
         hasMore={projectListQuery.hasNextPage}
@@ -58,7 +60,6 @@ function RouteComponent() {
         error={projectListQuery.error}
         onLoadMore={projectListQuery.fetchNextPage}
         onRefetch={projectListQuery.refetch}
-        sx={{ my: 2 }}
         slotProps={{
           card: (project) => ({
             options: getProjectOptions(project),

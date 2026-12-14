@@ -1,7 +1,8 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { z } from "zod";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { Container } from "@mui/material";
+import { Container, Typography } from "@mui/material";
+import { visuallyHidden } from "@mui/utils";
 import {
   Download as DownloadIcon,
   Info as InfoIcon,
@@ -89,6 +90,7 @@ function RouteComponent() {
 
   return (
     <Container disableGutters maxWidth="lg">
+      <Typography variant="h1" children="Art Projects" sx={visuallyHidden} />
       <ProjectGrid
         projects={projects}
         hasMore={projectListQuery.hasNextPage}

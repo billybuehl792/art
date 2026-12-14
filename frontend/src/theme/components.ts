@@ -2,6 +2,7 @@ import "@mui/material/Container";
 import "@mui/material/IconButton";
 import type { Components, CssVarsTheme, Theme } from "@mui/material";
 import { hexToRgba, toRgbaString } from "@/utils/color";
+import { truncateText } from "@/utils/sx";
 
 declare module "@mui/material/Container" {
   interface ContainerOwnProps {
@@ -56,15 +57,23 @@ const components: Components<
     },
   },
   MuiCard: { defaultProps: { variant: "outlined" } },
+  MuiCardHeader: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        borderBottom: `1px solid ${theme.palette.divider}`,
+      }),
+      content: { overflow: "hidden" },
+      title: { ...truncateText() },
+      subheader: { fontSize: "0.8rem", ...truncateText() },
+      action: { alignSelf: "center" },
+    },
+  },
   MuiCardContent: {
     styleOverrides: {
       root: ({ theme }) => ({
         "&:last-child": { paddingBottom: theme.spacing(2) },
       }),
     },
-  },
-  MuiCardHeader: {
-    styleOverrides: { title: ({ theme }) => ({ ...theme.typography.h3 }) },
   },
   MuiContainer: {
     styleOverrides: {

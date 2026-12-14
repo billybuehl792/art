@@ -2,15 +2,17 @@ import type { TypographyVariantsOptions } from "@mui/material";
 
 const typography: TypographyVariantsOptions = {
   fontFamily: "Raleway, sans-serif",
-  subtitle1: { fontWeight: 600, fontSize: "1.5rem", lineHeight: 1.4 },
-  subtitle2: { fontWeight: 500, fontSize: "0.8rem" },
-  caption: { fontWeight: 400, fontSize: "0.75rem" },
-  h1: { fontWeight: 700, fontSize: "1.5rem" },
-  h2: { fontWeight: 600, fontSize: "1.25rem" },
-  h3: { fontWeight: 600, fontSize: "1rem" },
-  h4: { fontWeight: 600, fontSize: "0.85rem" },
-  h5: { fontWeight: 500, fontSize: "0.75rem" },
-  h6: { fontWeight: 500, fontSize: "0.7rem" },
+  h1: { fontSize: "1.3rem", fontWeight: 700, lineHeight: 1.4 },
+  h2: { fontSize: "0.75rem", fontWeight: 400, lineHeight: 1.2 },
+  h3: { fontSize: "0.9rem", fontWeight: 600 },
+  h4: { fontSize: "0.85rem", fontWeight: 600 },
+  h5: { fontSize: "1.2rem", fontWeight: 600, lineHeight: 1.3 },
+  h6: { fontSize: "0.7rem", fontWeight: 500 },
+  body1: { fontSize: "1rem", fontWeight: 400 },
+  body2: { fontSize: "0.85rem", fontWeight: 300 },
+  subtitle1: { fontSize: "1rem", fontWeight: 600, lineHeight: 1 },
+  subtitle2: { fontSize: "0.8rem", fontWeight: 500 },
+  caption: { fontSize: "0.75rem", fontWeight: 400 },
 };
 
 export default typography;

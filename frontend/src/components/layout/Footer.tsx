@@ -38,7 +38,7 @@ const Footer: React.FC<BoxProps> = (props) => {
   return (
     <StyledBox component="footer" {...props}>
       <Box className={classes.container}>
-        <Typography variant="h4" sx={truncateText}>
+        <Typography variant="caption" sx={truncateText()}>
           {label}
         </Typography>
       </Box>

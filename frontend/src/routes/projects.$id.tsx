@@ -35,7 +35,7 @@ function RouteComponent() {
     <Container>
       <PageHeader
         title={project.title}
-        startContent={<BackButton label={false} size="small" />}
+        startContent={<BackButton label={false} />}
       />
       <Stack sx={{ my: 2 }}>
         <ProjectCard project={project} />

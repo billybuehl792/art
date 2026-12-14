@@ -28,10 +28,10 @@ function RouteComponent() {
         <Divider />
         <Stack spacing={1}>
           <Stack sx={{ textAlign: "center" }}>
-            <Typography variant="h1" sx={truncateText}>
+            <Typography variant="h1" sx={truncateText()}>
               {AUTHOR_DETAILS.name}
             </Typography>
-            <Typography variant="caption" sx={truncateText}>
+            <Typography variant="h2" sx={truncateText()}>
               {AUTHOR_DETAILS.title}
             </Typography>
           </Stack>
