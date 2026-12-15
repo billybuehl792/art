@@ -1,21 +1,17 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
+  alpha,
   Box,
-  CardHeader,
   Dialog,
   DialogContent,
   Skeleton,
-  Stack,
   styled,
-  type BoxProps,
   type DialogProps,
 } from "@mui/material";
+import DialogHeader from "../layout/DialogHeader";
 import StatusCard from "../cards/StatusCard";
-import CloseIconButton from "../buttons/CloseIconButton";
-import MenuOptionsIconButton from "../buttons/MenuOptionsIconButton";
 import { projectQueries } from "@/queries/projects";
-import { sxArray } from "@/utils/sx";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
 
@@ -31,23 +27,19 @@ const classes = {
 };
 
 const StyledDialog = styled(Dialog)(({ theme }) => {
-  const headerHeight = 80;
   return {
     [`& .${classes.header}`]: {
-      position: "fixed",
-      height: headerHeight,
+      position: "absolute",
       top: 0,
       left: 0,
       right: 0,
-      backgroundColor: theme.palette.background.paper,
     },
     [`& .${classes.content}`]: {
       position: "absolute",
-      top: `${headerHeight}px`,
+      top: `${theme.layout.dialog.header.height}px`,
       bottom: 0,
       left: 0,
       right: 0,
-      alignContent: "center",
       overflow: "auto",
     },
   };
@@ -57,6 +49,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
   open: openProp,
   project: projectProp,
   options: optionsProp,
+  maxWidth = "lg",
   onClose,
   onTransitionExited,
   ...props
@@ -79,6 +72,11 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
   /** Data */
 
   const project = (isId ? projectQuery.data : projectProp) ?? null;
+  const title = projectQuery.isLoading ? (
+    <Skeleton width={160} sx={{ maxWidth: "100%" }} />
+  ) : (
+    project?.title
+  );
   const options =
     (!!project &&
       !!optionsProp &&
@@ -103,85 +101,63 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
       open={open}
       fullScreen
       closeAfterTransition
+      maxWidth={maxWidth}
       onClose={handleOnClose}
       onTransitionExited={handleOnClosed}
       slotProps={{
-        paper: { sx: { backgroundColor: "transparent" } },
+        backdrop: {
+          sx: {
+            backgroundColor: ({ palette }) =>
+              alpha(palette.background.paper, 0.75),
+          },
+        },
+        paper: { sx: { bgcolor: "transparent", boxShadow: "none" } },
         transition: { mountOnEnter: true, unmountOnExit: true },
       }}
 
       {...props}
     >
-      <CardHeader
+      <DialogHeader
         className={classes.header}
-        title={
-          projectQuery.isLoading ? (
-            <Skeleton width={160} sx={{ maxWidth: "100%" }} />
-          ) : (
-            project?.title
-          )
-        }
+        title={title}
         subheader={project?.subtitle}
-        action={
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            {!!options.length && <MenuOptionsIconButton options={options} />}
-            <CloseIconButton onClick={handleOnClose} />
-          </Stack>
-        }
+        maxWidth={maxWidth}
+        options={options}
+        onClose={handleOnClose}
       />
-      <DialogContent className={classes.content} onClick={handleOnClose}>
+      <DialogContent
+        className={classes.content}
+        onClick={handleOnClose}
+        sx={{
+          alignContent: "center",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          overflow: "auto",
+        }}
+      >
         {projectQuery.isLoading ? (
           <StatusCard status="loading" />
         ) : projectQuery.isError ? (
           <StatusCard status="error" message={projectQuery.error.message} />
         ) : project?.mediaUrl ? (
-          <ProjectDialogImage project={project} />
+          <Box
+            component="img"
+            src={project.mediaUrl}
+            alt={project.title}
+            sx={(theme) => ({
+              width: "100%",
+              boxShadow: theme.shadows[1],
+              ...(!!maxWidth && {
+                maxWidth: theme.breakpoints.values[maxWidth],
+              }),
+            })}
+          />
         ) : (
           <StatusCard status="empty" />
         )}
       </DialogContent>
     </StyledDialog>
-  );
-};
-
-const ProjectDialogImage: React.FC<BoxProps & { project: Project }> = ({
-  project,
-  ...props
-}) => {
-  /** Values */
-
-  const [zoom, setZoom] = useState(1);
-
-  const width = `${100 * zoom}%`;
-  const cursor = zoom <= 1 ? "zoom-in" : "zoom-out";
-
-  /** Callbacks */
-
-  const handleImageClick: BoxProps["onClick"] = (event) => {
-    event.stopPropagation();
-    setZoom((prev) => (prev > 1 || event.altKey ? 1 : Math.min(prev + 1, 3)));
-  };
-
-  return (
-    <Box
-      component="img"
-      src={project?.mediaUrl ?? ""}
-      alt={project?.title ?? "Project"}
-      onClick={handleImageClick}
-      {...props}
-      sx={sxArray(
-        (theme) => ({
-          width,
-          objectFit: "contain",
-          cursor,
-          transition: theme.transitions.create(["width"], {
-            duration: theme.transitions.duration.short,
-            easing: theme.transitions.easing.easeInOut,
-          }),
-        }),
-        props?.sx,
-      )}
-    />
   );
 };
 

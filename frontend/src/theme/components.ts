@@ -1,6 +1,6 @@
 import "@mui/material/Container";
 import "@mui/material/IconButton";
-import type { Components, CssVarsTheme, Theme } from "@mui/material";
+import { type Components, type CssVarsTheme, type Theme } from "@mui/material";
 import { hexToRgba, toRgbaString } from "@/utils/color";
 import { truncateText } from "@/utils/sx";
 

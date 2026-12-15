@@ -64,11 +64,10 @@ function RouteComponent() {
       replace: true,
     });
 
-  const handleProjectNavigate = (project: Project) =>
-    navigate({
-      to: "/projects/$id",
-      params: { id: String(project.id) },
-    });
+  const handleProjectNavigate = async (project: Project) => {
+    await navigate({ to: ".", search: {}, replace: true });
+    await navigate({ to: "/projects/$id", params: { id: String(project.id) } });
+  };
 
   const getProjectOptions = (project: Project): MenuOption[] => [
     {

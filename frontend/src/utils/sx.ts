@@ -15,8 +15,9 @@ export const truncateText = (lines = 1) =>
       } as const);
 
 export const sxArray = (
-  ...sx: Array<SxProps<Theme> | undefined>
+  ...sx: Array<SxProps<Theme> | undefined | false | null>
 ): SxProps<Theme> => {
+  if (!sx) return [];
   return sx.flatMap((value) => {
     if (!value) return [];
     return Array.isArray(value) ? value : [value];
