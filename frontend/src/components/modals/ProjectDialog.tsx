@@ -41,6 +41,7 @@ const StyledDialog = styled(Dialog)(({ theme }) => {
       left: 0,
       right: 0,
       overflow: "auto",
+      "& .MuiCard-root": { backgroundColor: "transparent", border: "none" },
     },
   };
 });

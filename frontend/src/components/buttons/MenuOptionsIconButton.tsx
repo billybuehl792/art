@@ -8,10 +8,8 @@ import {
   Tooltip,
   type IconButtonProps,
 } from "@mui/material";
-import {
-  MoreVert as MoreVertIcon,
-  type SvgIconComponent,
-} from "@mui/icons-material";
+import { type SvgIconComponent } from "@mui/icons-material";
+import { OptionsIcons } from "@/constants/icons";
 import type { MenuOption } from "@/types/basic";
 
 export interface MenuOptionsIconButtonProps extends IconButtonProps {
@@ -23,7 +21,7 @@ export interface MenuOptionsIconButtonProps extends IconButtonProps {
 const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
   title = "Options",
   options,
-  Icon = MoreVertIcon,
+  Icon = OptionsIcons.Main,
   disabled,
   ...props
 }) => {

@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Container, Divider, Stack, Tooltip, Typography } from "@mui/material";
 import ProfileImage from "../components/images/ProfileImage";
 import IconButtonLink from "@/components/links/IconButtonLink";
-import { ICONS } from "@/constants/icons";
 import { AUTHOR_DETAILS } from "@/constants/app";
+import { AppIcons } from "@/constants/icons";
 import { truncateText } from "@/utils/sx";
 
 export const Route = createFileRoute("/")({
@@ -14,9 +14,9 @@ function RouteComponent() {
   /** Values */
 
   const links = [
-    { label: "Art", to: "/art", Icon: ICONS.Art },
-    { label: "Dev", to: "/dev", Icon: ICONS.Dev },
-    { label: "Contact", to: "/contact", Icon: ICONS.Contact },
+    { label: "Art", to: "/art", Icon: AppIcons.Art },
+    { label: "Dev", to: "/dev", Icon: AppIcons.Dev },
+    { label: "Contact", to: "/contact", Icon: AppIcons.Contact },
   ] as const;
 
   return (

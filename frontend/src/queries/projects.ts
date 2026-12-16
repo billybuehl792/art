@@ -1,8 +1,9 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { projectEndpoints } from "@/endpoints/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
-import { PROJECTS_KEY } from "@/constants/projects";
 import type { Project, ProjectListRequest } from "@/types/projects";
+
+const PROJECTS_KEY = ["projects"] as const;
 
 export const projectQueries = {
   projects: {

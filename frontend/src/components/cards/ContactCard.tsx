@@ -11,11 +11,11 @@ import {
   type CardProps,
   type LinkProps,
 } from "@mui/material";
-import { OpenInNew as OpenInNewIcon } from "@mui/icons-material";
 import SocialList from "../lists/SocialList";
+import ExpandIconButton from "../buttons/ExpandIconButton";
+import { ControlIcons } from "@/constants/icons";
 import { AUTHOR_DETAILS } from "@/constants/app";
 import { sxArray, truncateText } from "@/utils/sx";
-import ExpandIconButton from "../buttons/ExpandIconButton";
 
 const ContactCard: React.FC<CardProps> = (props) => {
   /** Values */
@@ -115,7 +115,7 @@ const ContactCardLink: React.FC<LinkProps> = ({ children, ...props }) => {
       )}
     >
       {children}
-      <OpenInNewIcon fontSize="inherit" />
+      <ControlIcons.Link fontSize="inherit" />
     </Link>
   );
 };

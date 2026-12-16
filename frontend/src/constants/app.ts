@@ -1,11 +1,4 @@
-import ArtStationIcon from "@/components/icons/ArtStationIcon";
-import {
-  Article,
-  GitHub as GitHubIcon,
-  Instagram as InstagramIcon,
-  LinkedIn as LinkedInIcon,
-  Mail,
-} from "@mui/icons-material";
+import { SocialIcons } from "./icons";
 
 export const APP_TITLE = "bbuehl.com" as const;
 
@@ -14,29 +7,29 @@ const SOCIAL = {
     {
       label: "GitHub",
       href: "https://github.com/billybuehl792",
-      Icon: GitHubIcon,
+      Icon: SocialIcons.GitHub,
     },
     {
       label: "Instagram",
       href: "https://www.instagram.com/kevinjosephcole_art/",
-      Icon: InstagramIcon,
+      Icon: SocialIcons.Instagram,
     },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/billybuehl/",
-      Icon: LinkedInIcon,
+      Icon: SocialIcons.LinkedIn,
     },
     {
       label: "ArtStation",
       href: "https://www.artstation.com/bbuehl792",
-      Icon: ArtStationIcon,
+      Icon: SocialIcons.ArtStation,
     },
   ],
 } as const;
 
 const RESUME = {
   label: "Resume",
-  Icon: Article,
+  Icon: SocialIcons.Document,
   items: [
     { label: "Dev Resume", href: "/resume/billy-buehl-dev-resume.pdf" },
     {
@@ -49,7 +42,7 @@ const RESUME = {
 const EMAIL = {
   label: "Email",
   value: "billybuehl792@gmail.com",
-  Icon: Mail,
+  Icon: SocialIcons.Email,
 } as const;
 
 export const AUTHOR_DETAILS = {

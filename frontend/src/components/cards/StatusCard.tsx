@@ -8,10 +8,7 @@ import {
   Typography,
   type CardProps,
 } from "@mui/material";
-import {
-  InboxOutlined as InboxOutlinedIcon,
-  Error as ErrorIcon,
-} from "@mui/icons-material";
+import { StateIcons } from "@/constants/icons";
 
 type Status = "loading" | "empty" | "error";
 
@@ -34,17 +31,17 @@ const StatusCard: React.FC<StatusCardProps> = ({
   const content = {
     loading: {
       icon: <CircularProgress />,
-      title: title ?? "Loading...",
+      title: title ?? "loading...",
       message,
     },
     empty: {
-      icon: <InboxOutlinedIcon fontSize="large" />,
-      title: title ?? "Nothing here",
+      icon: <StateIcons.Empty fontSize="large" />,
+      title: title ?? "nothing to show here",
       message,
     },
     error: {
-      icon: <ErrorIcon fontSize="large" />,
-      title: title ?? "Something went wrong",
+      icon: <StateIcons.Error fontSize="large" />,
+      title: title ?? "something went wrong",
       message,
     },
   }[status];

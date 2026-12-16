@@ -1,15 +1,64 @@
 import {
-  Home as HomeIcon,
-  Brush as BrushIcon,
-  Code as CodeIcon,
-  ContactPage as ContactPageIcon,
-  Settings as SettingsIcon,
+  ArrowBack,
+  Article,
+  Brush,
+  Close,
+  Code,
+  ContactPage,
+  Download,
+  Error,
+  ExpandMore,
+  GitHub,
+  Home,
+  InboxOutlined,
+  Info,
+  Instagram,
+  LinkedIn,
+  Mail,
+  Menu,
+  MenuOpen,
+  MoreVert,
+  OpenInNew,
+  Settings,
+  Share,
 } from "@mui/icons-material";
+import ArtStationIcon from "@/components/icons/ArtStationIcon";
 
-export const ICONS = {
-  Home: HomeIcon,
-  Art: BrushIcon,
-  Dev: CodeIcon,
-  Contact: ContactPageIcon,
-  Settings: SettingsIcon,
-};
+export const AppIcons = {
+  Home,
+  Art: Brush,
+  Dev: Code,
+  Contact: ContactPage,
+  Settings: Settings,
+} as const;
+
+export const StateIcons = {
+  Empty: InboxOutlined,
+  Error,
+} as const;
+
+export const ControlIcons = {
+  Close,
+  Back: ArrowBack,
+  Expand: ExpandMore,
+  Menu,
+  MenuOpen,
+  Link: OpenInNew,
+} as const;
+
+export const OptionsIcons = {
+  Main: MoreVert,
+  View: Info,
+  Download,
+  Link: OpenInNew,
+} as const;
+
+export const SocialIcons = {
+  Main: Share,
+  Instagram,
+  GitHub,
+  LinkedIn,
+  Email: Mail,
+  Document: Article,
+  ArtStation: ArtStationIcon,
+} as const;

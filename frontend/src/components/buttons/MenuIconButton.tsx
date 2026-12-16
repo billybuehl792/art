@@ -1,9 +1,6 @@
 import React from "react";
 import { IconButton, Tooltip, type IconButtonProps } from "@mui/material";
-import {
-  Menu as MenuIcon,
-  MenuOpen as MenuOpenIcon,
-} from "@mui/icons-material";
+import { ControlIcons } from "@/constants/icons";
 
 interface MenuButtonProps extends IconButtonProps {
   open?: boolean;
@@ -18,7 +15,7 @@ const MenuIconButton: React.FC<MenuButtonProps> = ({
   return (
     <Tooltip title={title}>
       <IconButton aria-label={title} color="primary" {...props}>
-        {open ? <MenuOpenIcon /> : <MenuIcon />}
+        {open ? <ControlIcons.MenuOpen /> : <ControlIcons.Menu />}
       </IconButton>
     </Tooltip>
   );

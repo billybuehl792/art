@@ -1,8 +1,8 @@
 import React from "react";
 import { Avatar, type AvatarProps } from "@mui/material";
 import { sxArray } from "@/utils/sx";
+import { AppIcons } from "@/constants/icons";
 import type { Project } from "@/types/projects";
-import { ICONS } from "@/constants/icons";
 
 interface ProjectAvatarProps extends AvatarProps {
   project: Project;
@@ -17,7 +17,7 @@ const ProjectAvatar: React.FC<ProjectAvatarProps> = ({
   /** Values */
 
   const src = asIcon ? "" : (project?.thumbnailUrl ?? "");
-  const Icon = project.category === "art" ? ICONS.Art : ICONS.Dev;
+  const Icon = project.category === "art" ? AppIcons.Art : AppIcons.Dev;
 
   return (
     <Avatar

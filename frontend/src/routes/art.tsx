@@ -3,16 +3,14 @@ import { z } from "zod";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Container, Typography } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
-import {
-  Download as DownloadIcon,
-  Info as InfoIcon,
-} from "@mui/icons-material";
 import ProjectDialog from "@/components/modals/ProjectDialog";
 import ProjectGrid from "@/components/lists/ProjectGrid";
 import { idSchema } from "@/schemas/basic";
 import { projectQueries } from "@/queries/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
 import { downloadFile } from "@/utils/files";
+import { getExternalLinkType } from "@/utils/links";
+import { OptionsIcons } from "@/constants/icons";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
 
@@ -73,14 +71,24 @@ function RouteComponent() {
     {
       id: "view",
       title: "View",
-      Icon: InfoIcon,
+      Icon: OptionsIcons.View,
       onClick: () => handleProjectNavigate(project),
+    },
+    {
+      id: "source",
+      render: !!project.link,
+      title: getExternalLinkType(project.link) ?? "View Source",
+      Icon: OptionsIcons.Link,
+      onClick: () => {
+        if (project.link)
+          window.open(project.link, "_blank", "noopener,noreferrer");
+      },
     },
     {
       id: "download",
       render: !!project.mediaUrl,
       title: "Download",
-      Icon: DownloadIcon,
+      Icon: OptionsIcons.Download,
       onClick: () => {
         if (project.mediaUrl) downloadFile(project.mediaUrl, project.title);
       },

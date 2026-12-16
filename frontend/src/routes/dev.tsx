@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Container, Typography } from "@mui/material";
-import { Info as InfoIcon } from "@mui/icons-material";
+import { visuallyHidden } from "@mui/utils";
 import ProjectList from "@/components/lists/ProjectList";
 import { projectQueries } from "@/queries/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
+import { OptionsIcons } from "@/constants/icons";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
-import { visuallyHidden } from "@mui/utils";
+import { getExternalLinkType } from "@/utils/links";
 
 const category: Project["category"] = "dev";
 
@@ -45,8 +46,18 @@ function RouteComponent() {
     {
       id: "view",
       title: "View",
-      Icon: InfoIcon,
+      Icon: OptionsIcons.View,
       onClick: () => handleProjectNavigate(project),
+    },
+    {
+      id: "source",
+      render: !!project.link,
+      title: getExternalLinkType(project.link) ?? "View Source",
+      Icon: OptionsIcons.Link,
+      onClick: () => {
+        if (project.link)
+          window.open(project.link, "_blank", "noopener,noreferrer");
+      },
     },
   ];
 

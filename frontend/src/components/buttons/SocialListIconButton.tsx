@@ -2,8 +2,8 @@ import React from "react";
 import MenuOptionsIconButton, {
   type MenuOptionsIconButtonProps,
 } from "./MenuOptionsIconButton";
-import { Share as ShareIcon } from "@mui/icons-material";
 import { AUTHOR_DETAILS } from "@/constants/app";
+import { SocialIcons } from "@/constants/icons";
 import type { MenuOption } from "@/types/basic";
 
 const options: MenuOption[] = Object.values(AUTHOR_DETAILS.social.items).map(
@@ -22,7 +22,7 @@ const SocialListIconButton: React.FC<Partial<MenuOptionsIconButtonProps>> = (
     <MenuOptionsIconButton
       title="Social"
       options={options}
-      Icon={ShareIcon}
+      Icon={SocialIcons.Main}
       {...props}
     />
   );

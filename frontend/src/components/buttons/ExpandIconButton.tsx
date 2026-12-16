@@ -1,6 +1,6 @@
 import React from "react";
-import { IconButton, type IconButtonProps } from "@mui/material";
-import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
+import { IconButton, Tooltip, type IconButtonProps } from "@mui/material";
+import { ControlIcons } from "@/constants/icons";
 
 interface ExpandIconButtonProps extends Omit<IconButtonProps, "onChange"> {
   open: boolean;
@@ -30,14 +30,16 @@ const ExpandIconButton: React.FC<ExpandIconButtonProps> = ({
   };
 
   return (
-    <IconButton aria-label={title} {...props} onClick={handleOnClick}>
-      <ExpandMoreIcon
-        sx={({ transitions }) => ({
-          transform: `rotate(${rotation}deg)`,
-          transition: `transform ${transitions.duration.standard}ms ${transitions.easing.easeInOut}`,
-        })}
-      />
-    </IconButton>
+    <Tooltip title={open ? "Collapse" : "Expand"} placement="right">
+      <IconButton aria-label={title} {...props} onClick={handleOnClick}>
+        <ControlIcons.Expand
+          sx={({ transitions }) => ({
+            transform: `rotate(${rotation}deg)`,
+            transition: `transform ${transitions.duration.standard}ms ${transitions.easing.easeInOut}`,
+          })}
+        />
+      </IconButton>
+    </Tooltip>
   );
 };
 
