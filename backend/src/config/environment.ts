@@ -2,7 +2,9 @@ import { z } from "zod";
 
 const result = z
   .object({
-    NODE_ENV: z.enum(["development", "production", "test"]),
+    NODE_ENV: z
+      .enum(["development", "production", "test"])
+      .default("development"),
 
     BE_HOST: z.string().min(1),
     BE_PORT: z.coerce.number().int().positive(),
