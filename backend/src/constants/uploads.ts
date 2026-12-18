@@ -2,8 +2,8 @@ import path from "path";
 import { env } from "../config/environment";
 
 export const UPLOAD_DIRS = {
-  uploads: env.UPLOAD_DIR,
-  thumbnails: path.join(env.UPLOAD_DIR, "thumbnails"),
+  uploads: path.resolve(process.env.UPLOAD_DIR ?? "./uploads"),
+  thumbnails: path.resolve(path.join(env.UPLOAD_DIR, "thumbnails")),
 };
 
 export const UPLOAD_URLS = {

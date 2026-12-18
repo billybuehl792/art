@@ -13,7 +13,8 @@
     "start": "node dist/server.js",
     "test": "vitest",
     "projects:seed": "tsx --env-file=../.env scripts/projects/seed.ts",
-    "projects:clear": "tsx --env-file=../.env scripts/projects/clear.ts"
+    "projects:clear": "tsx --env-file=../.env scripts/projects/clear.ts",
+    "uploads:clearOrphans": "tsx --env-file=../.env scripts/uploads/clearOrphans.ts"
   },
   "dependencies": {
     "axios": "^1.20.0",
