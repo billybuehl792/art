@@ -32,7 +32,7 @@ const ContactCard: React.FC<CardProps> = (props) => {
       value: (
         <ContactCardLink
           children={AUTHOR_DETAILS.email.value}
-          href={`mailto:${AUTHOR_DETAILS.email}`}
+          href={`mailto:${AUTHOR_DETAILS.email.value}`}
         />
       ),
     },
