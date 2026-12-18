@@ -79,6 +79,10 @@ const StyledImageListItem = styled(ImageListItem)(({ theme }) => {
         },
       },
     },
+
+    "@media (hover: none)": {
+      "& .MuiImageListItemBar-root": { display: "none" },
+    },
   };
 });
 

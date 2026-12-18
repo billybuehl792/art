@@ -9,7 +9,7 @@ import CloseIconButton from "../buttons/CloseIconButton";
 const classes = { header: "drawer-header", footer: "drawer-footer" };
 
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
-  "& .MuiDrawer-paper": { height: "calc(100vh - 60px)" },
+  "& .MuiDrawer-paper": { height: "calc(100dvh - 60px)" },
   [`& .${classes.header}`]: {
     alignItems: "center",
     justifyContent: "space-between",

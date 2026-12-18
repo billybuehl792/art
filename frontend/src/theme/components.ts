@@ -86,9 +86,9 @@ const components: Components<
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              minHeight: `calc(100vh - ${layout.footer.height}px - ${layout.appBar.height}px)`,
+              height: `calc(100dvh - ${layout.footer.height}px - ${layout.appBar.height}px)`,
               [breakpoints.up("sm")]: {
-                minHeight: `calc(100vh - ${layout.footer.height}px)`,
+                height: `calc(100dvh - ${layout.footer.height}px)`,
               },
             }),
           },
