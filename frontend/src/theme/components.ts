@@ -166,7 +166,11 @@ const components: Components<
     styleOverrides: {
       titleWrap: ({ theme }) => ({ color: theme.palette.text.primary }),
       title: ({ theme }) => ({ color: theme.palette.text.primary }),
-      subtitle: ({ theme }) => ({ color: theme.palette.text.secondary }),
+      subtitle: ({ theme }) => ({
+        color: theme.palette.text.secondary,
+        fontSize: "0.8rem",
+        lineHeight: 1.2,
+      }),
     },
   },
   MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },

@@ -4,11 +4,12 @@ import {
   Box,
   Dialog,
   type DialogProps,
-  dialogClasses,
   DialogContent,
-  dialogContentClasses,
   Skeleton,
   styled,
+  boxClasses,
+  dialogClasses,
+  dialogContentClasses,
 } from "@mui/material";
 import DialogHeader, { dialogHeaderClasses } from "../layout/DialogHeader";
 import StatusCard from "../cards/StatusCard";
@@ -23,34 +24,43 @@ interface ProjectDialogProps extends Omit<DialogProps, "onClose"> {
 }
 
 const StyledDialog = styled(Dialog)(({ theme, maxWidth }) => ({
-  [`& .${dialogClasses.paper}`]: {
-    backgroundColor: "transparent",
-    boxShadow: "none",
-  },
-  [`& .${dialogClasses.backdrop}`]: {
+  [`> .${dialogClasses.backdrop}`]: {
     backgroundColor: theme.alpha(theme.palette.background.paper, 0.75),
   },
-  [`& .${dialogHeaderClasses.root}`]: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-  },
-  [`& .${dialogContentClasses.root}`]: {
-    display: "flex",
-    position: "absolute",
-    top: `${theme.layout.dialog.header.height}px`,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: "center",
-    alignContent: "center",
-    justifyContent: "center",
-    overflow: "auto",
-    img: {
-      width: "100%",
-      boxShadow: theme.shadows[1],
-      maxWidth: maxWidth ? theme.breakpoints.values[maxWidth] : undefined,
+  [`> .${dialogClasses.container}`]: {
+    [`> .${dialogClasses.paper}`]: {
+      backgroundColor: "transparent",
+      boxShadow: "none",
+      [`> .${dialogHeaderClasses.root}`]: {
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+      },
+      [`> .${dialogContentClasses.root}`]: {
+        display: "flex",
+        position: "absolute",
+        top: `${theme.layout.dialog.header.height}px`,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        overflow: "auto",
+        [`> .${boxClasses.root}`]: {
+          width: "100%",
+          maxWidth: maxWidth ? maxWidth : undefined,
+          height: "100%",
+          minHeight: 400,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          [theme.breakpoints.down("sm")]: { minHeight: 200 },
+          img: {
+            maxWidth: "100%",
+            maxHeight: "100%",
+            boxShadow: theme.shadows[1],
+          },
+        },
+      },
     },
   },
 }));
@@ -125,15 +135,17 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
         onClose={handleOnClose}
       />
       <DialogContent onClick={handleOnClose}>
-        {projectQuery.isLoading ? (
-          <StatusCard status="loading" />
-        ) : projectQuery.isError ? (
-          <StatusCard status="error" message={projectQuery.error.message} />
-        ) : project?.mediaUrl ? (
-          <Box component="img" src={project.mediaUrl} alt={project.title} />
-        ) : (
-          <StatusCard status="empty" />
-        )}
+        <Box>
+          {projectQuery.isLoading ? (
+            <StatusCard status="loading" />
+          ) : projectQuery.isError ? (
+            <StatusCard status="error" message={projectQuery.error.message} />
+          ) : project?.mediaUrl ? (
+            <img src={project.mediaUrl} alt={project.title} />
+          ) : (
+            <StatusCard status="empty" />
+          )}
+        </Box>
       </DialogContent>
     </StyledDialog>
   );

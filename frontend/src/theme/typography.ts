@@ -12,7 +12,7 @@ const typography: TypographyVariantsOptions = {
   body2: { fontSize: "0.85rem", fontWeight: 300 },
   subtitle1: { fontSize: "1rem", fontWeight: 600, lineHeight: 1 },
   subtitle2: { fontSize: "0.8rem", fontWeight: 500 },
-  caption: { fontSize: "0.75rem", fontWeight: 400 },
+  caption: { fontSize: "0.75rem", fontWeight: 400, lineHeight: 1.2 },
 };
 
 export default typography;

@@ -11,7 +11,7 @@ import CloseIconButton from "../buttons/CloseIconButton";
 import { APP_TITLE } from "../../constants/app";
 
 const StyledDrawer = styled(Drawer)(() => ({
-  [`& .${paperClasses.root}`]: { height: "calc(100dvh - 40px)" },
+  [`> .${paperClasses.root}`]: { height: "calc(100dvh - 40px)" },
 }));
 
 const NavDrawer: React.FC<DrawerProps> = ({ onClose, ...props }) => {

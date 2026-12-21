@@ -33,8 +33,11 @@ const StyledBox = styled(Box)(({ theme }) => ({
   height: theme.layout.dialog.header.height,
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
-  [`& .${containerClasses.root}`]: { display: "flex", alignItems: "center" },
-  [`& .${dialogHeaderClasses.actions}`]: { alignItems: "center" },
+  [`> .${containerClasses.root}`]: {
+    display: "flex",
+    alignItems: "center",
+    [`> .${dialogHeaderClasses.actions}`]: { alignItems: "center" },
+  },
 }));
 
 const DialogHeader: React.FC<DialogHeaderProps> = ({
