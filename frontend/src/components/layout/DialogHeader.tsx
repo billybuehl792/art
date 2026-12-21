@@ -2,6 +2,7 @@ import React, { type ReactNode } from "react";
 import {
   Box,
   Container,
+  containerClasses,
   Stack,
   styled,
   Typography,
@@ -10,6 +11,7 @@ import {
 } from "@mui/material";
 import MenuOptionsIconButton from "../buttons/MenuOptionsIconButton";
 import CloseIconButton from "../buttons/CloseIconButton";
+import { truncateText } from "@/utils/sx";
 import type { MenuOption } from "@/types/basic";
 
 interface DialogHeaderProps extends Omit<BoxProps, "title"> {
@@ -20,17 +22,19 @@ interface DialogHeaderProps extends Omit<BoxProps, "title"> {
   onClose?: VoidFunction | (() => Promise<void>);
 }
 
+export const dialogHeaderClasses = {
+  root: "dialog-header-root",
+  actions: "dialog-header-actions",
+};
+
 const StyledBox = styled(Box)(({ theme }) => ({
   display: "flex",
   justifyItems: "center",
   height: theme.layout.dialog.header.height,
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
-  "& .MuiContainer-root": {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
+  [`& .${containerClasses.root}`]: { display: "flex", alignItems: "center" },
+  [`& .${dialogHeaderClasses.actions}`]: { alignItems: "center" },
 }));
 
 const DialogHeader: React.FC<DialogHeaderProps> = ({
@@ -42,23 +46,27 @@ const DialogHeader: React.FC<DialogHeaderProps> = ({
   ...props
 }) => {
   return (
-    <StyledBox {...props}>
+    <StyledBox className={dialogHeaderClasses.root} {...props}>
       <Container maxWidth={maxWidth}>
-        <Stack>
+        <Stack sx={{ flexGrow: 1, overflow: "hidden" }}>
           {!!title &&
             (typeof title === "string" || typeof title === "number" ? (
-              <Typography variant="h1">{title}</Typography>
+              <Typography variant="h1" sx={truncateText()}>
+                {title}
+              </Typography>
             ) : (
               title
             ))}
           {!!subheader &&
             (typeof subheader === "string" || typeof subheader === "number" ? (
-              <Typography variant="h2">{subheader}</Typography>
+              <Typography variant="h2" sx={truncateText()}>
+                {subheader}
+              </Typography>
             ) : (
               subheader
             ))}
         </Stack>
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+        <Stack className={dialogHeaderClasses.actions} direction="row">
           {!!options?.length && <MenuOptionsIconButton options={options} />}
           <CloseIconButton onClick={onClose} />
         </Stack>

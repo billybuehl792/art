@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useMatches } from "@tanstack/react-router";
-import { styled } from "@mui/material/styles";
 import {
+  styled,
   Breadcrumbs,
   Container,
   Stack,
@@ -50,7 +50,7 @@ const AppBar: React.FC<StackProps> = (props) => {
 
   return (
     <>
-      <StyledStack direction="row" {...props}>
+      <StyledStack component="header" direction="row" {...props}>
         <Container>
           <Stack
             direction="row"

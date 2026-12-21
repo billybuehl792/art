@@ -3,11 +3,10 @@ import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { useMediaQuery } from "@mui/material";
-import Layout from "@/components/layout/Layout";
 import AppBar from "@/components/layout/AppBar";
 import Footer from "@/components/layout/Footer";
-import Main from "@/components/layout/Main";
 import NavPanel from "@/components/layout/NavPanel";
+import MainPanel from "@/components/layout/MainPanel";
 
 interface RouterContext {
   queryClient: QueryClient;
@@ -21,25 +20,24 @@ function RouteComponent() {
   /** Values */
 
   const [navOpen, setNavOpen] = useState(true);
-
-  const isXs = useMediaQuery((theme) => theme.breakpoints.down("sm"));
+  const isLg = useMediaQuery((theme) => theme.breakpoints.up("sm"));
 
   /** Callbacks */
 
   const handleNavOpenToggle = () => setNavOpen((prev) => !prev);
 
   return (
-    <Layout navOpen={navOpen}>
-      {isXs ? (
-        <AppBar />
-      ) : (
+    <>
+      {isLg ? (
         <NavPanel open={navOpen} onOpen={handleNavOpenToggle} />
+      ) : (
+        <AppBar />
       )}
-      <Main>
+      <MainPanel component="main" navOpen={navOpen}>
         <Outlet />
-      </Main>
-      <Footer />
+      </MainPanel>
+      <Footer navOpen={navOpen} />
       <TanStackRouterDevtools position="bottom-right" />
-    </Layout>
+    </>
   );
 }

@@ -1,6 +1,12 @@
 import "@mui/material/Container";
 import "@mui/material/IconButton";
-import { type Components, type CssVarsTheme, type Theme } from "@mui/material";
+import {
+  type Components,
+  type CssVarsTheme,
+  type Theme,
+  typographyClasses,
+  listItemButtonClasses,
+} from "@mui/material";
 import { hexToRgba, toRgbaString } from "@/utils/color";
 import { truncateText } from "@/utils/sx";
 
@@ -52,7 +58,7 @@ const components: Components<
         flexWrap: "nowrap",
         whiteSpace: "nowrap",
         overflow: "hidden",
-        "& .MuiBreadcrumbs-ol": { flexWrap: "nowrap" },
+        ol: { flexWrap: "nowrap" },
       },
     },
   },
@@ -82,13 +88,13 @@ const components: Components<
           {
             props: { variant: "centered" },
             style: ({ theme: { breakpoints, layout } }) => ({
-              position: "relative",
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              height: `calc(100dvh - ${layout.footer.height}px - ${layout.appBar.height}px)`,
-              [breakpoints.up("sm")]: {
-                height: `calc(100dvh - ${layout.footer.height}px)`,
+              alignItems: "safe center",
+              justifyContent: "safe center",
+              width: "100%",
+              minHeight: `calc(100dvh - ${layout.footer.height}px)`,
+              [breakpoints.down("sm")]: {
+                minHeight: `calc(100dvh - ${layout.appBar.height + layout.footer.height}px)`,
               },
             }),
           },
@@ -107,27 +113,27 @@ const components: Components<
     defaultProps: { underline: "none" },
     styleOverrides: {
       root: ({ theme }) => ({
-        ":hover": {
-          color: toRgbaString(hexToRgba(theme.palette.text.primary, 0.4)),
-        },
-        ":active": {
-          color: toRgbaString(hexToRgba(theme.palette.text.primary, 0.25)),
+        "@media (hover: hover)": {
+          ":hover": {
+            color: toRgbaString(hexToRgba(theme.palette.text.primary, 0.4)),
+          },
+          ":active": {
+            color: toRgbaString(hexToRgba(theme.palette.text.primary, 0.25)),
+          },
         },
       }),
     },
   },
   MuiListItemButton: {
     styleOverrides: {
-      root: ({ theme }) => ({
-        "& .MuiListItemIcon-root svg": {
-          transition: theme.transitions.create("transform"),
-        },
-        "&:hover .MuiListItemIcon-root svg": { transform: "scale(1.15)" },
-        "&[data-active='true']": {
-          backgroundColor: theme.palette.action.selected,
-          color: theme.palette.primary.main,
-          "& .MuiListItemText-root .MuiTypography-root": { fontWeight: 600 },
-          "& .MuiListItemIcon-root": { color: theme.palette.primary.main },
+      root: ({ theme: { transitions, typography, palette } }) => ({
+        svg: { transition: transitions.create("transform") },
+        // 'selected' override doesn't work for some reason
+        [`&.${listItemButtonClasses.selected}`]: {
+          svg: { color: palette.text.primary, transform: "scale(1.15)" },
+          [`& .${typographyClasses.root}`]: {
+            fontWeight: typography.fontWeightBold,
+          },
         },
       }),
     },

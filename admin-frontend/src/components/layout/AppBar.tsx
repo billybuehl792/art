@@ -1,6 +1,6 @@
 import React, { type ReactNode } from "react";
-import { styled } from "@mui/material/styles";
 import {
+  styled,
   Container,
   Stack,
   type ContainerProps,

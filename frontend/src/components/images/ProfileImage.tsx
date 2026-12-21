@@ -14,8 +14,7 @@ const StyledProfileImage = styled(Box)(({ theme }) => ({
   borderRadius: "50%",
   border: `1px solid ${theme.palette.divider}`,
   overflow: "hidden",
-
-  "& img": {
+  img: {
     width: "100%",
     height: "100%",
     objectFit: "cover",
@@ -23,11 +22,12 @@ const StyledProfileImage = styled(Box)(({ theme }) => ({
   },
 }));
 
-const ProfileImage: React.FC<BoxProps> = (props) => {
+const ProfileImage: React.FC<Omit<BoxProps, "children">> = (props) => {
   return (
-    <StyledProfileImage {...props}>
-      <Box component="img" src={profileImage} alt="Profile Picture" />
-    </StyledProfileImage>
+    <StyledProfileImage
+      children={<img src={profileImage} alt="Profile Picture" />}
+      {...props}
+    />
   );
 };
 

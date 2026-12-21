@@ -1,15 +1,16 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  alpha,
   Box,
   Dialog,
+  type DialogProps,
+  dialogClasses,
   DialogContent,
+  dialogContentClasses,
   Skeleton,
   styled,
-  type DialogProps,
 } from "@mui/material";
-import DialogHeader from "../layout/DialogHeader";
+import DialogHeader, { dialogHeaderClasses } from "../layout/DialogHeader";
 import StatusCard from "../cards/StatusCard";
 import { projectQueries } from "@/queries/projects";
 import type { Project } from "@/types/projects";
@@ -21,30 +22,38 @@ interface ProjectDialogProps extends Omit<DialogProps, "onClose"> {
   onClose: VoidFunction | (() => Promise<void>);
 }
 
-const classes = {
-  header: "project-dialog-header",
-  content: "project-dialog-content",
-};
-
-const StyledDialog = styled(Dialog)(({ theme }) => {
-  return {
-    [`& .${classes.header}`]: {
-      position: "absolute",
-      top: 0,
-      left: 0,
-      right: 0,
+const StyledDialog = styled(Dialog)(({ theme, maxWidth }) => ({
+  [`& .${dialogClasses.paper}`]: {
+    backgroundColor: "transparent",
+    boxShadow: "none",
+  },
+  [`& .${dialogClasses.backdrop}`]: {
+    backgroundColor: theme.alpha(theme.palette.background.paper, 0.75),
+  },
+  [`& .${dialogHeaderClasses.root}`]: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+  },
+  [`& .${dialogContentClasses.root}`]: {
+    display: "flex",
+    position: "absolute",
+    top: `${theme.layout.dialog.header.height}px`,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    alignContent: "center",
+    justifyContent: "center",
+    overflow: "auto",
+    img: {
+      width: "100%",
+      boxShadow: theme.shadows[1],
+      maxWidth: maxWidth ? theme.breakpoints.values[maxWidth] : undefined,
     },
-    [`& .${classes.content}`]: {
-      position: "absolute",
-      top: `${theme.layout.dialog.header.height}px`,
-      bottom: 0,
-      left: 0,
-      right: 0,
-      overflow: "auto",
-      "& .MuiCard-root": { backgroundColor: "transparent", border: "none" },
-    },
-  };
-});
+  },
+}));
 
 const ProjectDialog: React.FC<ProjectDialogProps> = ({
   open: openProp,
@@ -105,55 +114,23 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
       maxWidth={maxWidth}
       onClose={handleOnClose}
       onTransitionExited={handleOnClosed}
-      slotProps={{
-        backdrop: {
-          sx: {
-            backgroundColor: ({ palette }) =>
-              alpha(palette.background.paper, 0.75),
-          },
-        },
-        paper: { sx: { bgcolor: "transparent", boxShadow: "none" } },
-        transition: { mountOnEnter: true, unmountOnExit: true },
-      }}
-
+      slotProps={{ transition: { mountOnEnter: true, unmountOnExit: true } }}
       {...props}
     >
       <DialogHeader
-        className={classes.header}
         title={title}
         subheader={project?.subtitle}
         maxWidth={maxWidth}
         options={options}
         onClose={handleOnClose}
       />
-      <DialogContent
-        className={classes.content}
-        onClick={handleOnClose}
-        sx={{
-          alignContent: "center",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          overflow: "auto",
-        }}
-      >
+      <DialogContent onClick={handleOnClose}>
         {projectQuery.isLoading ? (
           <StatusCard status="loading" />
         ) : projectQuery.isError ? (
           <StatusCard status="error" message={projectQuery.error.message} />
         ) : project?.mediaUrl ? (
-          <Box
-            component="img"
-            src={project.mediaUrl}
-            alt={project.title}
-            sx={(theme) => ({
-              width: "100%",
-              boxShadow: theme.shadows[1],
-              ...(!!maxWidth && {
-                maxWidth: theme.breakpoints.values[maxWidth],
-              }),
-            })}
-          />
+          <Box component="img" src={project.mediaUrl} alt={project.title} />
         ) : (
           <StatusCard status="empty" />
         )}

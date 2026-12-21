@@ -1,11 +1,13 @@
 import React from "react";
-import { styled } from "@mui/material/styles";
 import {
+  styled,
   Box,
   ButtonBase,
   ImageListItem,
-  ImageListItemBar,
   type ImageListItemProps,
+  ImageListItemBar,
+  buttonBaseClasses,
+  imageListItemBarClasses,
 } from "@mui/material";
 import { ImageOutlined as ImageOutlinedIcon } from "@mui/icons-material";
 import type { Project } from "@/types/projects";
@@ -20,76 +22,91 @@ export interface ProjectGridItemProps extends Omit<
 }
 
 const StyledImageListItem = styled(ImageListItem)(({ theme }) => {
+  const bar = `& .${imageListItemBarClasses.root}`;
+  const button = `& .${buttonBaseClasses.root}`;
+  const title = `& .${imageListItemBarClasses.title}`;
+  const subtitle = `& .${imageListItemBarClasses.subtitle}`;
+  const titleWrap = `& .${imageListItemBarClasses.titleWrap}`;
+
   const durationShort = `${theme.transitions.duration.shorter}ms`;
   const durationStandard = `${theme.transitions.duration.standard}ms`;
-  const ease = theme.transitions.easing.easeInOut;
+  const ease = theme.transitions.easing.easeOut;
 
   return {
-    "& .MuiButtonBase-root": {
+    [button]: {
       position: "relative",
       width: "100%",
       height: "100%",
+      overflow: "hidden",
     },
-    "& img": { width: "100%", height: "100%", objectFit: "cover" },
-    "& .MuiImageListItem-placeholder": {
-      width: "100%",
-      height: "100%",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      backgroundColor: theme.palette.action.hover,
-      color: theme.palette.text.disabled,
-    },
-    "& .MuiImageListItemBar-root": {
-      top: 0,
-      textAlign: "center",
-      color: "black",
-      background: theme.alpha(theme.palette.background.paper, 0),
-      transition: `background ${durationStandard} ${ease}`,
-      "& .MuiImageListItemBar-titleWrap": {
-        display: "flex",
-        width: "100%",
-        height: "100%",
-        alignItems: "center",
-        justifyContent: "center",
-        flexDirection: "column",
-        opacity: 0,
-        transition: `opacity ${durationStandard} ${ease}`,
-        "& .MuiImageListItemBar-title": {
-          width: "100%",
-          fontWeight: 600,
-          transform: "translateY(20px)",
-          transition: `transform ${durationStandard} ${ease} ${durationShort}`,
-        },
-        "& .MuiImageListItemBar-subtitle": {
-          width: "100%",
-          transform: "translateY(30px)",
-          transition: `transform ${durationStandard} ${ease} ${durationStandard}`,
-        },
-      },
-    },
-    "&:hover": {
-      "& .MuiImageListItemBar-root": {
-        background: theme.alpha(theme.palette.background.paper, 0.8),
-        transition: `background ${durationStandard} ${ease}`,
-        "& .MuiImageListItemBar-titleWrap": {
-          opacity: 1,
-          "& .MuiImageListItemBar-title": { transform: "translateY(0px)" },
-          "& .MuiImageListItemBar-subtitle": { transform: "translateY(0px)" },
-        },
-      },
-    },
+    [bar]: { display: "none" },
+    img: { width: "100%", height: "100%", objectFit: "cover" },
 
-    "@media (hover: none)": {
-      "& .MuiImageListItemBar-root": { display: "none" },
+    "@media (hover: hover)": {
+      img: {
+        transform: "none",
+        transition: `transform ${durationShort} ${ease}`,
+        zIndex: -1,
+      },
+      [bar]: {
+        display: "block",
+        top: 0,
+        textAlign: "center",
+        background: theme.alpha(theme.palette.background.paper, 0),
+        transition: `background ${durationStandard} ${ease}`,
+        [titleWrap]: {
+          display: "flex",
+          width: "100%",
+          height: "100%",
+          alignItems: "center",
+          justifyContent: "center",
+          flexDirection: "column",
+          opacity: 0,
+          transition: `opacity ${durationStandard} ${ease}`,
+          [title]: {
+            fontWeight: theme.typography.fontWeightBold,
+            width: "100%",
+            transform: "translateY(20px) scale(0.9)",
+            transition: `transform ${durationStandard} ${ease} ${durationShort}`,
+          },
+          [subtitle]: {
+            width: "100%",
+            transform: "translateY(20px) scale(0.9)",
+            transition: `transform ${durationStandard} ${ease}`,
+          },
+        },
+      },
+      "&:hover": {
+        img: { transform: "scale(1.15)" },
+        [bar]: {
+          background: theme.alpha(theme.palette.background.paper, 0.8),
+          transition: `background ${durationStandard} ${ease}`,
+          [titleWrap]: {
+            opacity: 1,
+            [title]: {
+              transform: "none",
+              transition: `transform ${durationStandard} ${ease}`,
+            },
+            [subtitle]: {
+              transform: "none",
+              transition: `transform ${durationStandard} ${ease} ${durationShort}`,
+            },
+          },
+        },
+      },
     },
   };
 });
 
-const srcset = (image: string, size = 300) => ({
-  src: `${image}?w=${size}&h=${size}&fit=crop&auto=format`,
-  srcSet: `${image}?w=${size * 2}&h=${size * 2}&fit=crop&auto=format 2x`,
-});
+const Placeholder = styled(Box)(({ theme }) => ({
+  width: "100%",
+  height: "100%",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: theme.palette.action.hover,
+  color: theme.palette.text.disabled,
+}));
 
 const ProjectGridItem: React.FC<ProjectGridItemProps> = ({
   project,
@@ -103,15 +120,11 @@ const ProjectGridItem: React.FC<ProjectGridItemProps> = ({
     <>
       <ImageListItemBar title={project.title} subtitle={project.subtitle} />
       {project.thumbnailUrl ? (
-        <img
-          alt={project.title}
-          {...srcset(project.thumbnailUrl)}
-          loading="lazy"
-        />
+        <img src={project.thumbnailUrl} alt={project.title} loading="lazy" />
       ) : (
-        <Box className="MuiImageListItem-placeholder">
+        <Placeholder>
           <ImageOutlinedIcon fontSize="large" />
-        </Box>
+        </Placeholder>
       )}
     </>
   );

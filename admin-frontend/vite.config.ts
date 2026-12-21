@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: true, // Source map generation must be turned on for Sentry
       chunkSizeWarningLimit: 1000,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           manualChunks(id) {
             if (id.includes("node_modules") && !id.includes("sentry"))

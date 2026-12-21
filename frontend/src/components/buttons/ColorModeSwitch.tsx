@@ -1,5 +1,4 @@
-import { styled } from "@mui/material/styles";
-import Switch from "@mui/material/Switch";
+import { styled, Switch, switchClasses } from "@mui/material";
 
 const DARK_ICON_PATH =
   "M4.2 2.5l-.7 1.8-1.8.7 1.8.7.7 1.8.6-1.8L6.7 5l-1.9-.7-.6-1.8zm15 8.3a6.7 6.7 0 11-6.6-6.6 5.8 5.8 0 006.6 6.6z";
@@ -15,20 +14,22 @@ const ColorModeSwitch = styled(Switch)(({ theme }) => ({
   width: 62,
   height: 34,
   padding: theme.spacing(1),
-  "& .MuiSwitch-switchBase": {
+  [`& .${switchClasses.switchBase}`]: {
     margin: 1,
     padding: 0,
     transform: "translateX(6px)",
-    "&.Mui-checked": {
+    [`&.${switchClasses.checked}`]: {
       color: theme.palette.common.white,
       transform: "translateX(22px)",
-      "& + .MuiSwitch-track": { backgroundColor: theme.palette.grey[300] },
-      "& .MuiSwitch-thumb:before": {
+      [`& + .${switchClasses.track}`]: {
+        backgroundColor: theme.palette.grey[300],
+      },
+      [`& .${switchClasses.thumb}:before`]: {
         backgroundImage: getIconUrl(DARK_ICON_PATH, theme.palette.common.black),
       },
     },
   },
-  "& .MuiSwitch-track": {
+  [`& .${switchClasses.track}`]: {
     opacity: 1,
     backgroundColor: theme.palette.grey[400],
     borderRadius: 20 / 2,
@@ -36,7 +37,7 @@ const ColorModeSwitch = styled(Switch)(({ theme }) => ({
       backgroundColor: theme.palette.primary.main,
     }),
   },
-  "& .MuiSwitch-thumb": {
+  [`& .${switchClasses.thumb}`]: {
     width: theme.spacing(4),
     height: theme.spacing(4),
     backgroundColor: theme.palette.common.black,

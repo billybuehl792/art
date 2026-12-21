@@ -1,6 +1,5 @@
 import React from "react";
-import { Stack, type StackProps } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, Stack, type StackProps } from "@mui/material";
 import Link from "../links/Link";
 import IconButtonLink from "../links/IconButtonLink";
 import ExpandIconButton from "../buttons/ExpandIconButton";

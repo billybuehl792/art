@@ -35,7 +35,7 @@ const NavList: React.FC<NavListProps> = ({ onNavigate, ...props }) => {
           <ListItemButtonLink
             key={label}
             to={to}
-            activeProps={{ "data-active": true }}
+            activeProps={{ "data-active": true, selected: true }}
             onClick={onNavigate}
             sx={(theme) => ({
               ...(divider && {
