@@ -6,7 +6,6 @@ import {
   type Theme,
   typographyClasses,
   listItemButtonClasses,
-  iconButtonClasses,
 } from "@mui/material";
 import { hexToRgba, toRgbaString } from "@/utils/color";
 import { truncateText } from "@/utils/sx";
@@ -19,10 +18,10 @@ declare module "@mui/material/Container" {
 
 declare module "@mui/material/IconButton" {
   interface IconButtonOwnProps {
-    variant?: "filled";
+    variant?: "outlined";
   }
   interface IconButtonPropsVariantOverrides {
-    filled: true;
+    outlined: true;
   }
 }
 
@@ -144,24 +143,12 @@ const components: Components<
   },
   MuiListItemIcon: { styleOverrides: { root: { minWidth: 40 } } },
   MuiIconButton: {
-    styleOverrides: { root: { "& .MuiSvgIcon-root": { fontSize: "inherit" } } },
+    styleOverrides: { root: { svg: { fontSize: "inherit" } } },
     variants: [
       {
-        props: { variant: "filled" },
+        props: { variant: "outlined" },
         style: ({ theme }) => ({
-          backgroundColor: theme.palette.background.paper,
-          color: theme.palette.text.primary,
           border: `1px solid ${theme.palette.divider}`,
-          "@media (hover: hover)": {
-            "&:hover": { backgroundColor: theme.palette.grey[300] },
-            ...theme.applyStyles("dark", {
-              "&:hover": { backgroundColor: theme.palette.grey[800] },
-            }),
-          },
-          [`&.${iconButtonClasses.disabled}`]: {
-            backgroundColor: theme.palette.action.disabledBackground,
-            color: theme.palette.action.disabled,
-          },
         }),
       },
     ],

@@ -1,5 +1,5 @@
 import React from "react";
-import { styled, Stack, type StackProps } from "@mui/material";
+import { styled, Stack, type StackProps, Paper } from "@mui/material";
 import Link from "../links/Link";
 import IconButtonLink from "../links/IconButtonLink";
 import ExpandIconButton from "../buttons/ExpandIconButton";
@@ -46,6 +46,7 @@ const StyledStack = styled(Stack, {
     position: "absolute",
     right: -22,
     top: theme.layout.appBar.height - 24,
+    borderRadius: 9999,
     zIndex: theme.zIndex.appBar,
   },
 
@@ -81,13 +82,18 @@ const NavPanel: React.FC<NavPanelProps> = ({ open, onOpen, ...props }) => {
   return (
     <StyledStack open={open} {...props}>
       {!!onOpen && (
-        <ExpandIconButton
+        <Paper
           className={classes.expand}
-          open={!!open}
-          variant="filled"
-          orientation="left"
-          size="medium"
-          onChange={onOpen}
+          elevation={0}
+          children={
+            <ExpandIconButton
+              open={!!open}
+              variant="outlined"
+              orientation="left"
+              size="medium"
+              onChange={onOpen}
+            />
+          }
         />
       )}
 

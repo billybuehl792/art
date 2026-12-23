@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   styled,
   useForkRef,
+  circularProgressClasses,
   inputAdornmentClasses,
   inputBaseClasses,
   CircularProgress,
-  circularProgressClasses,
   IconButton,
   InputAdornment,
   TextField,
@@ -22,6 +22,7 @@ export interface SearchFieldProps extends Omit<
   value?: string;
   loading?: boolean;
   debounce?: number;
+  maxLength?: number;
   onChange?: (value: string) => void;
 }
 
@@ -33,7 +34,7 @@ const StyledTextField = styled(TextField)(({ theme, value }) => {
       width: value ? width.open : width.closed,
       paddingLeft: 0,
       paddingRight: 0,
-      borderRadius: 100,
+      borderRadius: 9999,
       cursor: "pointer",
       overflow: "hidden",
       transition: theme.transitions.create("width", {
@@ -67,9 +68,10 @@ const StyledTextField = styled(TextField)(({ theme, value }) => {
 const SearchField: React.FC<SearchFieldProps> = ({
   value: valueProp = "",
   inputRef,
-  debounce,
-  disabled,
   loading,
+  disabled,
+  debounce,
+  maxLength = 25,
   onChange,
   onKeyDown,
   ...props
@@ -125,7 +127,11 @@ const SearchField: React.FC<SearchFieldProps> = ({
       {...props}
       slotProps={{
         ...props?.slotProps,
-        htmlInput: { "aria-label": "Search", ...props?.slotProps?.htmlInput },
+        htmlInput: {
+          "aria-label": "Search",
+          maxLength,
+          ...props?.slotProps?.htmlInput,
+        },
         input: {
           ...props?.slotProps?.input,
           startAdornment: (

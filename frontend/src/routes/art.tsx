@@ -1,27 +1,26 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { z } from "zod";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { Container, Typography } from "@mui/material";
+import { Container, Paper, Typography } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
 import SearchField, {
   type SearchFieldProps,
 } from "@/components/fields/SearchField";
 import ProjectDialog from "@/components/modals/ProjectDialog";
 import ProjectGrid from "@/components/lists/ProjectGrid";
-import { idSchema } from "@/schemas/basic";
 import { projectQueries } from "@/queries/projects";
+import { idSchema, searchParamSchema } from "@/schemas/basic";
 import { projectListRequestSchema } from "@/schemas/projects";
 import { downloadFile } from "@/utils/files";
 import { getExternalLinkType } from "@/utils/links";
 import { OptionsIcons } from "@/constants/icons";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
-import PageActions from "@/components/layout/PageActions";
 
 const category: Project["category"] = "art";
 const validateSearch = z.object({
   project: idSchema.optional(),
-  search: projectListRequestSchema.shape.params.shape.search,
+  search: searchParamSchema,
 });
 
 export const Route = createFileRoute("/art")({
@@ -110,9 +109,28 @@ function RouteComponent() {
   return (
     <Container disableGutters maxWidth="lg">
       <Typography variant="h1" children="Art Projects" sx={visuallyHidden} />
-      <PageActions sx={{ borderRadius: 100 }}>
-        <SearchField value={search.search} onChange={handleOnSearch} />
-      </PageActions>
+      <Paper
+        elevation={0}
+        children={
+          <SearchField
+            value={search.search}
+            loading={!!search.search && projectListQuery.isLoading}
+            onChange={handleOnSearch}
+          />
+        }
+        sx={(theme) => ({
+          position: "fixed",
+          top: theme.spacing(1.5),
+          right: theme.spacing(1.5),
+          zIndex: theme.zIndex.appBar,
+          borderRadius: 9999,
+          overflow: "hidden",
+          [theme.breakpoints.down("sm")]: {
+            top: theme.layout.appBar.height + 12,
+          },
+        })}
+      />
+
       <ProjectGrid
         projects={projects}
         hasMore={projectListQuery.hasNextPage}

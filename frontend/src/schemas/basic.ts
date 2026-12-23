@@ -2,25 +2,33 @@ import { z } from "zod";
 
 export const idSchema = z.coerce.number().int().positive();
 
+export const pageParamSchema = z.coerce
+  .number()
+  .int()
+  .min(1)
+  .optional()
+  .transform((v) => (v === 1 ? undefined : v));
+
+export const limitParamSchema = z.coerce
+  .number()
+  .int()
+  .min(1)
+  .max(100)
+  .optional()
+  .transform((v) => (v === 1 ? undefined : v));
+
+export const searchParamSchema = z
+  .string()
+  .trim()
+  .max(25, "Search query is too long")
+  .regex(/^[\p{L}\p{N}\p{M}\s\p{P}\p{S}]*$/u, "Invalid search query")
+  .optional()
+  .transform((v) => v || undefined);
+
 export const listRequestParamsSchema = z.object({
-  page: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .optional()
-    .transform((v) => (v === 1 ? undefined : v)),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(100)
-    .optional()
-    .transform((v) => (v === 1 ? undefined : v)),
-  search: z
-    .string()
-    .trim()
-    .optional()
-    .transform((v) => v || undefined),
+  page: pageParamSchema,
+  limit: limitParamSchema,
+  search: searchParamSchema,
 });
 
 export function listResponseSchema<T extends z.ZodType>(itemSchema: T) {
