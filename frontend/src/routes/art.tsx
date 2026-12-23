@@ -3,6 +3,9 @@ import { z } from "zod";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Container, Typography } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
+import SearchField, {
+  type SearchFieldProps,
+} from "@/components/fields/SearchField";
 import ProjectDialog from "@/components/modals/ProjectDialog";
 import ProjectGrid from "@/components/lists/ProjectGrid";
 import { idSchema } from "@/schemas/basic";
@@ -13,9 +16,13 @@ import { getExternalLinkType } from "@/utils/links";
 import { OptionsIcons } from "@/constants/icons";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
+import PageActions from "@/components/layout/PageActions";
 
 const category: Project["category"] = "art";
-const validateSearch = z.object({ project: idSchema.optional() });
+const validateSearch = z.object({
+  project: idSchema.optional(),
+  search: projectListRequestSchema.shape.params.shape.search,
+});
 
 export const Route = createFileRoute("/art")({
   component: RouteComponent,
@@ -35,7 +42,9 @@ function RouteComponent() {
 
   const projectListQuery = useInfiniteQuery(
     projectQueries.projects.get(
-      projectListRequestSchema.parse({ params: { category } }),
+      projectListRequestSchema.parse({
+        params: { search: search.search, category },
+      }),
     ),
   );
 
@@ -47,6 +56,9 @@ function RouteComponent() {
     : null;
 
   /** Callbacks */
+
+  const handleOnSearch: SearchFieldProps["onChange"] = (search) =>
+    navigate({ search: (prev) => ({ ...prev, search }), replace: true });
 
   const handleProjectOnClick = (project: Project) =>
     navigate({
@@ -98,6 +110,9 @@ function RouteComponent() {
   return (
     <Container disableGutters maxWidth="lg">
       <Typography variant="h1" children="Art Projects" sx={visuallyHidden} />
+      <PageActions sx={{ borderRadius: 100 }}>
+        <SearchField value={search.search} onChange={handleOnSearch} />
+      </PageActions>
       <ProjectGrid
         projects={projects}
         hasMore={projectListQuery.hasNextPage}

@@ -19,6 +19,7 @@ import {
   MenuOpen,
   MoreVert,
   OpenInNew,
+  Search,
   Settings,
   Share,
 } from "@mui/icons-material";
@@ -44,6 +45,7 @@ export const ControlIcons = {
   Menu,
   MenuOpen,
   Link: OpenInNew,
+  Search,
 } as const;
 
 export const OptionsIcons = {

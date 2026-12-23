@@ -23,10 +23,6 @@ export const projectSchema = z.object({
 
 export const projectListRequestSchema = z.object({
   params: listRequestParamsSchema.extend({
-    search: z
-      .string()
-      .optional()
-      .transform((v) => v || undefined),
     category: projectCategoryEnum
       .nullable()
       .optional()

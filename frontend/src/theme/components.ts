@@ -6,6 +6,7 @@ import {
   type Theme,
   typographyClasses,
   listItemButtonClasses,
+  iconButtonClasses,
 } from "@mui/material";
 import { hexToRgba, toRgbaString } from "@/utils/color";
 import { truncateText } from "@/utils/sx";
@@ -34,12 +35,15 @@ const components: Components<
         scrollbarWidth: "thin",
         scrollbarColor: `${theme.palette.primary.main} transparent`,
       },
-      "*::-webkit-scrollbar": { width: "8px", height: "8px" },
+      "*::-webkit-scrollbar": {
+        width: theme.spacing(1),
+        height: theme.spacing(1),
+      },
       "*::-webkit-scrollbar-track": { background: "transparent" },
       "*::-webkit-scrollbar-thumb": {
         backgroundColor: theme.palette.divider,
-        borderRadius: "8px",
-        border: "2px solid transparent",
+        border: `${theme.spacing(0.25)}px solid transparent`,
+        borderRadius: theme.spacing(1),
         backgroundClip: "content-box",
       },
       "*::-webkit-scrollbar-thumb:hover": {
@@ -148,12 +152,13 @@ const components: Components<
           backgroundColor: theme.palette.background.paper,
           color: theme.palette.text.primary,
           border: `1px solid ${theme.palette.divider}`,
-          "&:hover": { backgroundColor: theme.palette.grey[300] },
-          ...theme.applyStyles("dark", {
-            "&:hover": { backgroundColor: theme.palette.grey[800] },
-          }),
-
-          "&.Mui-disabled": {
+          "@media (hover: hover)": {
+            "&:hover": { backgroundColor: theme.palette.grey[300] },
+            ...theme.applyStyles("dark", {
+              "&:hover": { backgroundColor: theme.palette.grey[800] },
+            }),
+          },
+          [`&.${iconButtonClasses.disabled}`]: {
             backgroundColor: theme.palette.action.disabledBackground,
             color: theme.palette.action.disabled,
           },
@@ -171,6 +176,17 @@ const components: Components<
         fontSize: "0.8rem",
         lineHeight: 1.2,
       }),
+    },
+  },
+  MuiInputBase: {
+    styleOverrides: {
+      input: {
+        "::-webkit-search-decoration": { display: "none" },
+        "::-webkit-search-cancel-button": {
+          display: "none",
+          WebkitAppearance: "none",
+        },
+      },
     },
   },
   MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
