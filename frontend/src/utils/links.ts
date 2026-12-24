@@ -1,27 +1,82 @@
-const externalLinkTypes = {
-  GitHub: ["github.com"],
-  Instagram: ["instagram.com"],
-  YouTube: ["youtube.com", "youtu.be"],
-} as const;
+interface ExternalUrlConfig {
+  id: "youtube" | "instagram" | "github";
+  label: string;
+  hostnames: Record<string, string>;
+}
 
-type ExternalLinkType = keyof typeof externalLinkTypes;
+const githubUrlConfig: ExternalUrlConfig = {
+  id: "github",
+  label: "GitHub",
+  hostnames: { default: "github.com" },
+};
+const instagramUrlConfig: ExternalUrlConfig = {
+  id: "instagram",
+  label: "Instagram",
+  hostnames: { default: "instagram.com" },
+};
+const youtubeUrlConfig: ExternalUrlConfig = {
+  id: "youtube",
+  label: "YouTube",
+  hostnames: {
+    default: "youtube.com",
+    short: "youtu.be",
+    mobile: "m.youtube.com",
+  },
+};
 
-export const getExternalLinkType = (
-  href: string | null | undefined,
-): ExternalLinkType | undefined => {
-  if (!href?.trim()) return undefined;
+const externalUrlConfigs: ExternalUrlConfig[] = [
+  youtubeUrlConfig,
+  githubUrlConfig,
+  instagramUrlConfig,
+];
 
+const getRawHostname = (url: string) => {
   try {
-    const hostname = new URL(href.trim()).hostname
+    const hostname = new URL(url.trim()).hostname
       .toLowerCase()
       .replace(/^www\./, "");
 
-    return Object.entries(externalLinkTypes).find(([, domains]) =>
-      domains.some(
-        (domain) => hostname === domain || hostname.endsWith(`.${domain}`),
-      ),
-    )?.[0] as ExternalLinkType | undefined;
+    return hostname;
   } catch {
-    return undefined;
+    return null;
   }
+};
+
+export const getExternalUrl = (url: string | null | undefined) => {
+  if (!url?.trim()) return null;
+
+  const hostname = getRawHostname(url);
+  if (!hostname) return null;
+
+  const config = externalUrlConfigs.find((entry) => {
+    if (
+      Object.entries(entry.hostnames).some(
+        ([, domain]) => hostname === domain || hostname.endsWith(`.${domain}`),
+      )
+    )
+      return entry;
+  });
+
+  if (!config) return null;
+
+  return { ...config, hostname };
+};
+
+export const getYouTubeVideoId = (url: string) => {
+  const externalUrl = getExternalUrl(url);
+  if (externalUrl?.id !== "youtube") return null;
+
+  const parsedUrl = new URL(url.trim());
+
+  if (externalUrl.hostname === youtubeUrlConfig.hostnames.short)
+    return parsedUrl.pathname.split("/")[1] || null;
+
+  if (externalUrl.hostname === youtubeUrlConfig.hostnames.default) {
+    if (parsedUrl.pathname === "/watch") return parsedUrl.searchParams.get("v");
+    return (
+      parsedUrl.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1] ?? null
+    );
+  }
+
+  return null;
 };

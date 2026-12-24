@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import DialogHeader, { dialogHeaderClasses } from "../layout/DialogHeader";
 import StatusCard from "../cards/StatusCard";
+import YouTubePlayer from "../viewers/YouTubePlayer";
 import { projectQueries } from "@/queries/projects";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
@@ -91,7 +92,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
 
   /** Data */
 
-  const project = (isId ? projectQuery.data : projectProp) ?? null;
+  const project = (isId ? projectQuery.data : projectProp) ?? undefined;
   const title = projectQuery.isLoading ? (
     <Skeleton width={160} sx={{ maxWidth: "100%" }} />
   ) : (
@@ -115,6 +116,15 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
     setClosing(false);
     onTransitionExited?.();
   };
+
+  const renderContent = (project?: Project) =>
+    project?.mediaUrl ? (
+      <Box component="img" src={project.mediaUrl} alt={project.title} />
+    ) : project?.link ? (
+      <YouTubePlayer url={project.link} />
+    ) : (
+      <StatusCard status="empty" />
+    );
 
   return (
     <StyledDialog
@@ -140,10 +150,8 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({
             <StatusCard status="loading" />
           ) : projectQuery.isError ? (
             <StatusCard status="error" message={projectQuery.error.message} />
-          ) : project?.mediaUrl ? (
-            <img src={project.mediaUrl} alt={project.title} />
           ) : (
-            <StatusCard status="empty" />
+            renderContent(project)
           )}
         </Box>
       </DialogContent>

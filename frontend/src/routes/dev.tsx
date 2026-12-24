@@ -5,10 +5,10 @@ import { visuallyHidden } from "@mui/utils";
 import ProjectList from "@/components/lists/ProjectList";
 import { projectQueries } from "@/queries/projects";
 import { projectListRequestSchema } from "@/schemas/projects";
+import { getExternalUrl } from "@/utils/links";
 import { OptionsIcons } from "@/constants/icons";
 import type { Project } from "@/types/projects";
 import type { MenuOption } from "@/types/basic";
-import { getExternalLinkType } from "@/utils/links";
 
 const category: Project["category"] = "dev";
 
@@ -52,7 +52,7 @@ function RouteComponent() {
     {
       id: "source",
       render: !!project.link,
-      title: getExternalLinkType(project.link) ?? "View Source",
+      title: getExternalUrl(project.link)?.label ?? "View Source",
       Icon: OptionsIcons.Link,
       onClick: () => {
         if (project.link)

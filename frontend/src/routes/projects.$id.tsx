@@ -6,9 +6,9 @@ import ProjectCard from "@/components/cards/ProjectCard";
 import PageHeader from "@/components/layout/PageHeader";
 import { projectQueries } from "@/queries/projects";
 import { idSchema } from "@/schemas/basic";
-import { OptionsIcons } from "@/constants/icons";
 import { downloadFile } from "@/utils/files";
-import { getExternalLinkType } from "@/utils/links";
+import { getExternalUrl } from "@/utils/links";
+import { OptionsIcons } from "@/constants/icons";
 import type { MenuOption } from "@/types/basic";
 
 export const Route = createFileRoute("/projects/$id")({
@@ -39,7 +39,7 @@ function RouteComponent() {
     {
       id: "source",
       render: !!project.link,
-      title: getExternalLinkType(project.link) ?? "View Source",
+      title: getExternalUrl(project.link)?.label ?? "View Source",
       Icon: OptionsIcons.Link,
       onClick: () => {
         if (project.link)
