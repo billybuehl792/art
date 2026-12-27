@@ -16,6 +16,8 @@ adminApp.use(
 adminApp.use(express.json());
 adminApp.use(sessionMiddleware);
 
+adminApp.get("/admin/api/health", (_, res) => res.json({ status: "ok" }));
+
 adminApp.use("/admin/api/auth", authRouter);
 
 adminApp.use(requireAuth);
