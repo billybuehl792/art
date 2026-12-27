@@ -1,9 +1,13 @@
 import type { InfiniteData } from "@tanstack/react-query";
 
-export function reorderInfiniteData<T, TPage extends { results: T[] }>(
-  data: InfiniteData<TPage>,
+export const reorderInfiniteData = <
+  T,
+  TPage extends { results: T[] },
+  TPageParam,
+>(
+  data: InfiniteData<TPage, TPageParam>,
   items: T[],
-): InfiniteData<TPage> {
+): InfiniteData<TPage, TPageParam> => {
   let offset = 0;
 
   return {
@@ -14,4 +18,4 @@ export function reorderInfiniteData<T, TPage extends { results: T[] }>(
       return { ...page, results };
     }),
   };
-}
+};
