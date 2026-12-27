@@ -52,7 +52,7 @@ function RouteComponent() {
   const projects = projectListQuery.data?.pages.flatMap((p) => p.results) ?? [];
   const selectedProject = selectedProjectId
     ? (projects.find((p) => p.id === selectedProjectId) ?? selectedProjectId)
-    : null;
+    : undefined;
 
   /** Callbacks */
 

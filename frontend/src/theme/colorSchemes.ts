@@ -3,7 +3,7 @@ import type { ColorSystemOptions } from "@mui/material";
 const DEFAULT_WHITE = "#f0f0f0";
 const DEFAULT_BLACK = "#141414";
 
-const colorSchemes: Record<never, ColorSystemOptions> = {
+const colorSchemes: Record<"light" | "dark", ColorSystemOptions> = {
   light: {
     palette: {
       common: { white: DEFAULT_WHITE, black: DEFAULT_BLACK },

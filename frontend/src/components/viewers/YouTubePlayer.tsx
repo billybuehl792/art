@@ -1,53 +1,37 @@
-import { Box, type BoxProps } from "@mui/material";
-import { getYouTubeVideoId } from "@/utils/links";
-import { sxArray } from "@/utils/sx";
+import { styled, Box, type BoxProps } from "@mui/material";
 
 interface YouTubePlayerProps extends BoxProps {
-  url: string;
+  videoId: string;
   title?: string;
 }
 
+const StyledBox = styled(Box)(({ theme }) => ({
+  width: "min(100%, 720px)",
+  aspectRatio: "16 / 9",
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.palette.background.paper,
+  overflow: "hidden",
+  iframe: { width: "100%", height: "100%", border: 0 },
+}));
+
+const getEmbedSrc = (videoId: string) =>
+  `https://www.youtube-nocookie.com/embed/${videoId}`;
+
 const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
-  url,
-  title = "YouTube video",
+  videoId,
+  title = "YouTube Video",
   ...props
 }) => {
-  /** Values */
-
-  const videoId = getYouTubeVideoId(url);
-  const src = videoId
-    ? `https://www.youtube-nocookie.com/embed/${videoId}`
-    : null;
-
-  if (!src) return null;
   return (
-    <Box
-      {...props}
-      sx={sxArray(
-        {
-          width: "100%",
-          aspectRatio: "16 / 9",
-          overflow: "hidden",
-          borderRadius: 2,
-          bgcolor: "black",
-        },
-        props?.sx,
-      )}
-    >
+    <StyledBox {...props}>
       <Box
         component="iframe"
-        src={src}
+        src={getEmbedSrc(videoId)}
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
-        sx={{
-          display: "block",
-          width: "100%",
-          height: "100%",
-          border: 0,
-        }}
       />
-    </Box>
+    </StyledBox>
   );
 };
 
