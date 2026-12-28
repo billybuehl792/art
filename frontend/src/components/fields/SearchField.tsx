@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   styled,
   useForkRef,
   circularProgressClasses,
   inputAdornmentClasses,
   inputBaseClasses,
+  outlinedInputClasses,
   CircularProgress,
   IconButton,
   InputAdornment,
@@ -20,18 +21,27 @@ export interface SearchFieldProps extends Omit<
   "value" | "onChange"
 > {
   value?: string;
+  collapsible?: boolean;
   loading?: boolean;
   debounce?: number;
   maxLength?: number;
   onChange?: (value: string) => void;
 }
 
-const StyledTextField = styled(TextField)(({ theme, value }) => {
-  const width = { open: theme.spacing(24), closed: theme.spacing(5) };
+const CollapsibleTextField = styled(TextField)(({ theme, value }) => {
+  const width = { open: theme.spacing(24), closed: theme.spacing(5.25) };
+  const border = `1px solid ${theme.palette.divider}`;
+  const borderError = `1px solid ${theme.palette.error.main}`;
+  const borderFocused = `2px solid ${
+    theme.palette.mode === "light"
+      ? theme.palette.common.black
+      : theme.palette.common.white
+  }`;
 
   return {
     [`> .${inputBaseClasses.root}`]: {
       width: value ? width.open : width.closed,
+      height: width.closed,
       paddingLeft: 0,
       paddingRight: 0,
       borderRadius: 9999,
@@ -41,9 +51,18 @@ const StyledTextField = styled(TextField)(({ theme, value }) => {
         duration: theme.transitions.duration.shorter,
         easing: theme.transitions.easing.easeOut,
       }),
+      ":after": {
+        content: '""',
+        position: "absolute",
+        width: "100%",
+        height: "100%",
+        borderRadius: "inherit",
+        backgroundColor: theme.palette.background.paper,
+        zIndex: -1,
+      },
       [`> .${inputBaseClasses.input}`]: { "::placeholder": { opacity: 0 } },
       [`> .${inputAdornmentClasses.positionStart}`]: {
-        margin: theme.spacing(0, 1.25),
+        margin: theme.spacing(0, 1.5),
       },
       [`> .${inputAdornmentClasses.positionEnd}`]: {
         margin: theme.spacing(0, 1.25),
@@ -51,13 +70,23 @@ const StyledTextField = styled(TextField)(({ theme, value }) => {
           marginRight: theme.spacing(0.5),
         },
       },
+      [`> .${outlinedInputClasses.notchedOutline}`]: { border },
+      ":hover:not(.Mui-focused):not(.Mui-error):not(.Mui-disabled)": {
+        backgroundColor: theme.palette.action.hover,
+        [`> .${outlinedInputClasses.notchedOutline}`]: { border },
+      },
     },
 
     [`> .${inputBaseClasses.focused}`]: {
       width: width.open,
+      [`> .${outlinedInputClasses.notchedOutline}`]: { border: borderFocused },
       [`> .${inputBaseClasses.input}`]: { "::placeholder": { opacity: 0.5 } },
     },
+    [`> .${inputBaseClasses.error}`]: {
+      [`> .${outlinedInputClasses.notchedOutline}`]: { border: borderError },
+    },
     [`> .${inputBaseClasses.disabled}`]: {
+      cursor: "default",
       [`> .${inputAdornmentClasses.positionStart}`]: {
         color: theme.palette.text.disabled,
       },
@@ -66,8 +95,9 @@ const StyledTextField = styled(TextField)(({ theme, value }) => {
 });
 
 const SearchField: React.FC<SearchFieldProps> = ({
-  value: valueProp = "",
   inputRef,
+  value: valueProp = "",
+  collapsible,
   loading,
   disabled,
   debounce,
@@ -83,6 +113,11 @@ const SearchField: React.FC<SearchFieldProps> = ({
 
   const [value, setValue] = useState(valueProp);
   const debouncedValue = useDebouncedValue(value, debounce);
+
+  const FieldComponent = useMemo(
+    () => (collapsible ? CollapsibleTextField : TextField),
+    [collapsible],
+  );
 
   /** Callbacks */
 
@@ -114,7 +149,7 @@ const SearchField: React.FC<SearchFieldProps> = ({
   }, [debouncedValue, valueProp, onChange]);
 
   return (
-    <StyledTextField
+    <FieldComponent
       value={value}
       inputRef={mergedInputRef}
       type="search"

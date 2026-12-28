@@ -41,6 +41,7 @@ const MenuOptionsIconButton: React.FC<MenuOptionsIconButtonProps> = ({
     <>
       <Tooltip title={title}>
         <IconButton
+          color="primary"
           disabled={disabled || !filteredOptions.length}
           {...props}
           onClick={handleOnClick}

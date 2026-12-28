@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { idSchema, listRequestParamsSchema, listResponseSchema } from "./basic";
 
-export const projectCategoryEnum = z.enum(["art", "dev"]);
+export const projectCategorySchema = z.enum(["art", "dev"]);
 
 export const projectSchema = z.object({
   id: idSchema,
   title: z.string(),
   subtitle: z.string(),
   description: z.string(),
-  category: projectCategoryEnum,
+  category: projectCategorySchema,
   link: z.url().nullable(),
   mediaType: z.string().nullable(),
   mediaUrl: z.string().nullable(),
@@ -23,7 +23,7 @@ export const projectCreateSchema = z.object({
   title: z.string().trim().min(1),
   subtitle: z.string().optional().default(""),
   description: z.string().optional().default(""),
-  category: projectCategoryEnum.default("art"),
+  category: projectCategorySchema.default("art"),
   link: z.url().nullable().optional(),
   mediaType: z.string().nullable().optional(),
   mediaUrl: z.string().nullable().optional(),
@@ -37,7 +37,7 @@ export const projectUpdateSchema = z
     title: z.string().trim().min(1).optional(),
     subtitle: z.string().optional(),
     description: z.string().optional(),
-    category: projectCategoryEnum.optional(),
+    category: projectCategorySchema.optional(),
     link: z.string().nullable().optional(),
     mediaType: z.string().nullable().optional(),
     mediaUrl: z.string().nullable().optional(),
@@ -60,7 +60,7 @@ export const projectListRequestSchema = z.object({
       .string()
       .optional()
       .transform((v) => v || undefined),
-    category: projectCategoryEnum
+    category: projectCategorySchema
       .nullable()
       .optional()
       .transform((v) => v || undefined),
@@ -73,7 +73,7 @@ export const projectListReorderSchema = z
   .object({
     targetId: idSchema,
     afterId: idSchema.nullable(),
-    category: projectCategoryEnum,
+    category: projectCategorySchema,
   })
   .refine(({ targetId, afterId }) => targetId !== afterId, {
     message: "A project cannot be positioned after itself",

@@ -21,9 +21,7 @@ export interface ProjectGridProps extends Omit<StackProps, "children"> {
   hasMore: boolean;
   onLoadMore: VoidFunction;
   onRefetch?: VoidFunction;
-  slotProps?: {
-    card?: (project: Project) => Partial<Omit<ProjectGridItemProps, "project">>;
-  };
+  onProjectClick?: ProjectGridItemProps["onClick"];
 }
 
 const ProjectGrid: React.FC<ProjectGridProps> = ({
@@ -34,7 +32,7 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({
   hasMore,
   onLoadMore,
   onRefetch,
-  slotProps,
+  onProjectClick,
   ...props
 }) => {
   /** Values */
@@ -96,7 +94,7 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({
               key={project.id}
               project={project}
               disabled={loading || disabled}
-              {...slotProps?.card?.(project)}
+              onClick={onProjectClick}
             />
           ))}
           {showSkeletons &&

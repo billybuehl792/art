@@ -1,11 +1,13 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { z } from "zod";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { Container, Paper, Typography } from "@mui/material";
+import { Container, Typography } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
+import { z } from "zod";
+import PageActions from "@/components/layout/PageActions";
 import SearchField, {
   type SearchFieldProps,
 } from "@/components/fields/SearchField";
+import ScrollTopIconButton from "@/components/buttons/ScrollTopIconButton";
 import ProjectDialog from "@/components/modals/ProjectDialog";
 import ProjectGrid from "@/components/lists/ProjectGrid";
 import { projectQueries } from "@/queries/projects";
@@ -33,25 +35,22 @@ export const Route = createFileRoute("/art")({
 function RouteComponent() {
   /** Values */
 
-  const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const selectedProjectId = search.project;
+  const { project, search } = Route.useSearch();
 
   /** Queries */
 
   const projectListQuery = useInfiniteQuery(
     projectQueries.projects.get(
-      projectListRequestSchema.parse({
-        params: { search: search.search, category },
-      }),
+      projectListRequestSchema.parse({ params: { search, category } }),
     ),
   );
 
   /** Data */
 
   const projects = projectListQuery.data?.pages.flatMap((p) => p.results) ?? [];
-  const selectedProject = selectedProjectId
-    ? (projects.find((p) => p.id === selectedProjectId) ?? selectedProjectId)
+  const selectedProject = project
+    ? (projects.find((p) => p.id === project) ?? project)
     : undefined;
 
   /** Callbacks */
@@ -109,27 +108,15 @@ function RouteComponent() {
   return (
     <Container disableGutters maxWidth="lg">
       <Typography variant="h1" children="Art Projects" sx={visuallyHidden} />
-      <Paper
-        elevation={0}
-        children={
-          <SearchField
-            value={search.search}
-            loading={!!search.search && projectListQuery.isLoading}
-            onChange={handleOnSearch}
-          />
-        }
-        sx={(theme) => ({
-          position: "fixed",
-          top: theme.spacing(1.5),
-          right: theme.spacing(1.5),
-          zIndex: theme.zIndex.appBar,
-          borderRadius: 9999,
-          overflow: "hidden",
-          [theme.breakpoints.down("sm")]: {
-            top: theme.layout.appBar.height + 12,
-          },
-        })}
-      />
+      <PageActions maxWidth="xl">
+        <SearchField
+          value={search}
+          collapsible
+          loading={!!search && projectListQuery.isLoading}
+          onChange={handleOnSearch}
+        />
+        <ScrollTopIconButton />
+      </PageActions>
 
       <ProjectGrid
         projects={projects}
@@ -138,9 +125,7 @@ function RouteComponent() {
         error={projectListQuery.error}
         onLoadMore={projectListQuery.fetchNextPage}
         onRefetch={projectListQuery.refetch}
-        slotProps={{
-          card: (project) => ({ onClick: () => handleProjectOnClick(project) }),
-        }}
+        onProjectClick={handleProjectOnClick}
       />
       <ProjectDialog
         open={!!selectedProject}

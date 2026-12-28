@@ -18,12 +18,12 @@ import {
 import useConfirm from "@/hooks/useConfirm";
 import FileUploadField from "@/components/fields/FileUploadField";
 import ExternalLinkField from "@/components/fields/ExternalLinkField";
-import { projectCategoryEnum } from "@/schemas/projects";
+import { projectCategorySchema } from "@/schemas/projects";
 
 type ProjectFormValues = z.infer<typeof projectFormSchema>;
 
 const projectFormSchema = z.object({
-  category: projectCategoryEnum,
+  category: projectCategorySchema,
   title: z.string().trim().min(1),
   subtitle: z.string(),
   description: z.string(),
@@ -129,10 +129,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
                       row
                       aria-labelledby={`${field.name}-label`}
                       onChange={(_, value) =>
-                        field.handleChange(projectCategoryEnum.parse(value))
+                        field.handleChange(projectCategorySchema.parse(value))
                       }
                     >
-                      {projectCategoryEnum.options.map((category) => (
+                      {projectCategorySchema.options.map((category) => (
                         <FormControlLabel
                           key={category}
                           value={category}

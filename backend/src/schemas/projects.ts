@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { idSchema, listRequestParamsSchema, listResponseSchema } from "./basic";
 
-export const projectCategoryEnum = z.enum(["art", "dev"]);
+export const projectCategorySchema = z.enum(["art", "dev", "words"]);
 
 export const projectSchema = z.object({
   id: idSchema,
   title: z.string(),
   subtitle: z.string(),
   description: z.string(),
-  category: projectCategoryEnum,
+  category: projectCategorySchema,
   link: z.url().nullable(),
   mediaType: z.string().nullable(),
   mediaUrl: z.string().nullable(),
@@ -23,7 +23,7 @@ export const projectCreateSchema = z.object({
   title: z.string().trim().min(1),
   subtitle: z.string().optional(),
   description: z.string().optional(),
-  category: projectCategoryEnum.default("art"),
+  category: projectCategorySchema.default("art"),
   link: z.url().nullable().optional(),
   mediaType: z.string().nullable().optional(),
   mediaUrl: z.string().nullable().optional(),
@@ -37,7 +37,7 @@ export const projectUpdateSchema = z
     title: z.string().trim().min(1).optional(),
     subtitle: z.string().optional(),
     description: z.string().optional(),
-    category: projectCategoryEnum.optional().default("art"),
+    category: projectCategorySchema.optional().default("art"),
     link: z.url().nullable().optional(),
     mediaType: z.string().nullable().optional(),
     mediaUrl: z.string().nullable().optional(),
@@ -53,7 +53,7 @@ export const projectUpdateSchema = z
 
 export const projectListRequestParamsSchema = listRequestParamsSchema.extend({
   search: z.string().trim().optional(),
-  category: projectCategoryEnum.nullable().optional(),
+  category: projectCategorySchema.nullable().optional(),
 });
 
 export const projectListResponseSchema = listResponseSchema(projectSchema);
@@ -61,7 +61,7 @@ export const projectListResponseSchema = listResponseSchema(projectSchema);
 export const projectListReorderSchema = z.object({
   targetId: idSchema,
   afterId: idSchema.nullable(),
-  category: projectCategoryEnum,
+  category: projectCategorySchema,
 });
 
 /** Database */

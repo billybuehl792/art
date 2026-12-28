@@ -1,5 +1,5 @@
 import React from "react";
-import { styled, Stack, type StackProps, Paper } from "@mui/material";
+import { styled, Stack, type StackProps } from "@mui/material";
 import Link from "../links/Link";
 import IconButtonLink from "../links/IconButtonLink";
 import ExpandIconButton from "../buttons/ExpandIconButton";
@@ -42,32 +42,41 @@ const StyledStack = styled(Stack, {
     duration: theme.transitions.duration.standard,
   }),
 
-  [`& .${classes.expand}`]: {
+  [`> .${classes.expand}`]: {
     position: "absolute",
     right: -22,
     top: theme.layout.appBar.height - 24,
     borderRadius: 9999,
     zIndex: theme.zIndex.appBar,
+    ":after": {
+      content: '""',
+      position: "absolute",
+      width: "100%",
+      height: "100%",
+      borderRadius: "inherit",
+      backgroundColor: theme.palette.background.paper,
+      zIndex: -1,
+    },
   },
 
-  [`& .${classes.container}`]: {
+  [`> .${classes.container}`]: {
     position: "relative",
     width: "100%",
     height: "100%",
     overflow: "hidden",
-    [`& .${classes.header}`]: {
+    [`> .${classes.header}`]: {
       ...theme.layout.appBar,
       flexShrink: 0,
       alignItems: "center",
       justifyContent: "center",
       borderBottom: `1px solid ${theme.palette.divider}`,
     },
-    [`& .${classes.content}`]: {
+    [`> .${classes.content}`]: {
       flexGrow: 1,
       overflowX: "hidden",
       overflowY: "auto",
     },
-    [`& .${classes.footer}`]: {
+    [`> .${classes.footer}`]: {
       flexDirection: "row",
       flexShrink: 0,
       height: theme.layout.footer.height * 2,
@@ -82,18 +91,13 @@ const NavPanel: React.FC<NavPanelProps> = ({ open, onOpen, ...props }) => {
   return (
     <StyledStack open={open} {...props}>
       {!!onOpen && (
-        <Paper
+        <ExpandIconButton
           className={classes.expand}
-          elevation={0}
-          children={
-            <ExpandIconButton
-              open={!!open}
-              variant="outlined"
-              orientation="left"
-              size="medium"
-              onChange={onOpen}
-            />
-          }
+          open={!!open}
+          variant="outlined"
+          orientation="left"
+          size="medium"
+          onChange={onOpen}
         />
       )}
 
