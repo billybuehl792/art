@@ -18,5 +18,6 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/scripts/healthcheck.mjs ./scripts/healthcheck.mjs
 
 CMD ["node", "dist/server.js"]
