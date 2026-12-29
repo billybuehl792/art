@@ -30,8 +30,8 @@ const ExpandIconButton: React.FC<ExpandIconButtonProps> = ({
   };
 
   return (
-    <Tooltip title={open ? "Collapse" : "Expand"} placement="right">
-      <IconButton aria-label={title} {...props} onClick={handleOnClick}>
+    <Tooltip title={title} placement="right">
+      <IconButton aria-label={title} onClick={handleOnClick} {...props}>
         <ControlIcons.Expand
           sx={({ transitions }) => ({
             transform: `rotate(${rotation}deg)`,

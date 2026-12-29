@@ -47,13 +47,12 @@ const ScrollTopIconButton: React.FC<ScrollTopIconButtonProps> = ({
           {...props}
           sx={sxArray(
             (theme) => ({
-              ":after": {
+              "&:before": {
                 content: '""',
                 position: "absolute",
-                width: "100%",
-                height: "100%",
+                inset: 0,
                 borderRadius: "inherit",
-                backgroundColor: theme.palette.background.paper,
+                bgcolor: theme.palette.background.paper,
                 zIndex: -1,
               },
             }),

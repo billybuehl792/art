@@ -47,16 +47,8 @@ const StyledStack = styled(Stack, {
     right: -22,
     top: theme.layout.appBar.height - 24,
     borderRadius: 9999,
-    zIndex: theme.zIndex.appBar,
-    ":after": {
-      content: '""',
-      position: "absolute",
-      width: "100%",
-      height: "100%",
-      borderRadius: "inherit",
-      backgroundColor: theme.palette.background.paper,
-      zIndex: -1,
-    },
+    zIndex: 1,
+    backgroundColor: theme.palette.background.paper,
   },
 
   [`> .${classes.container}`]: {
@@ -65,7 +57,7 @@ const StyledStack = styled(Stack, {
     height: "100%",
     overflow: "hidden",
     [`> .${classes.header}`]: {
-      ...theme.layout.appBar,
+      height: theme.layout.appBar.height,
       flexShrink: 0,
       alignItems: "center",
       justifyContent: "center",
@@ -91,14 +83,15 @@ const NavPanel: React.FC<NavPanelProps> = ({ open, onOpen, ...props }) => {
   return (
     <StyledStack open={open} {...props}>
       {!!onOpen && (
-        <ExpandIconButton
-          className={classes.expand}
-          open={!!open}
-          variant="outlined"
-          orientation="left"
-          size="medium"
-          onChange={onOpen}
-        />
+        <Stack className={classes.expand}>
+          <ExpandIconButton
+            open={!!open}
+            variant="outlined"
+            orientation="left"
+            size="medium"
+            onChange={onOpen}
+          />
+        </Stack>
       )}
 
       <Stack className={classes.container}>

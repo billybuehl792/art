@@ -40,6 +40,7 @@ const CollapsibleTextField = styled(TextField)(({ theme, value }) => {
 
   return {
     [`> .${inputBaseClasses.root}`]: {
+      position: "relative",
       width: value ? width.open : width.closed,
       height: width.closed,
       paddingLeft: 0,
@@ -54,8 +55,7 @@ const CollapsibleTextField = styled(TextField)(({ theme, value }) => {
       ":after": {
         content: '""',
         position: "absolute",
-        width: "100%",
-        height: "100%",
+        inset: 0,
         borderRadius: "inherit",
         backgroundColor: theme.palette.background.paper,
         zIndex: -1,

@@ -8,10 +8,10 @@ const typography: TypographyVariantsOptions = {
   h4: { fontSize: "0.85rem", fontWeight: 600 },
   h5: { fontSize: "1.2rem", fontWeight: 600, lineHeight: 1.3 },
   h6: { fontSize: "0.7rem", fontWeight: 500 },
-  body1: { fontSize: "1rem", fontWeight: 400 },
-  body2: { fontSize: "0.85rem", fontWeight: 300 },
-  subtitle1: { fontSize: "1rem", fontWeight: 600, lineHeight: 1 },
-  subtitle2: { fontSize: "0.8rem", fontWeight: 500 },
+  body1: { fontSize: "1rem", fontWeight: 400, lineHeight: 1.4 },
+  body2: { fontSize: "0.85rem", fontWeight: 300, lineHeight: 1.45 },
+  subtitle1: { fontSize: "1rem", fontWeight: 600, lineHeight: 1.5 },
+  subtitle2: { fontSize: "0.75rem", fontWeight: 400, lineHeight: 1.4 },
   caption: { fontSize: "0.75rem", fontWeight: 400, lineHeight: 1.2 },
 };
 

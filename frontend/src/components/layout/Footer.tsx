@@ -24,9 +24,7 @@ const StyledBox = styled(Box, {
   borderTop: `1px solid ${theme.palette.divider}`,
   transition: theme.transitions.create("left"),
   zIndex: theme.zIndex.appBar,
-  [theme.breakpoints.down("sm")]: {
-    left: 0,
-  },
+  [theme.breakpoints.down("sm")]: { left: 0 },
 }));
 
 const Footer: React.FC<FooterProps> = (props) => {

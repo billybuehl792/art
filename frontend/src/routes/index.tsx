@@ -42,7 +42,7 @@ function RouteComponent() {
           >
             {links.map(({ label, to, Icon }) => (
               <Tooltip key={label} title={label}>
-                <IconButtonLink to={to} children={<Icon />} size="small" />
+                <IconButtonLink to={to} children={<Icon />} />
               </Tooltip>
             ))}
           </Stack>

@@ -43,7 +43,7 @@ const DialogHeader = styled(Stack)(({ theme }) => ({
   top: 0,
   left: 0,
   right: 0,
-  height: theme.layout.appBar.height,
+  height: theme.layout.dialog.header.height,
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
   zIndex: 1,
@@ -58,11 +58,11 @@ const DialogHeader = styled(Stack)(({ theme }) => ({
 }));
 
 const DialogContent = styled(Stack)(({ theme }) => ({
-  position: "relative",
-  display: "block",
-  width: "100%",
-  height: "100%",
-  marginTop: theme.layout.appBar.height,
+  position: "absolute",
+  top: theme.layout.dialog.header.height,
+  bottom: 0,
+  left: 0,
+  right: 0,
   padding: theme.spacing(2),
   overflow: "auto",
 }));

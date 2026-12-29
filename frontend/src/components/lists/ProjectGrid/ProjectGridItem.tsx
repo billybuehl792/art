@@ -1,15 +1,15 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   styled,
+  buttonBaseClasses,
   Box,
   ButtonBase,
   ImageListItem,
+  Typography,
   type ImageListItemProps,
-  ImageListItemBar,
-  buttonBaseClasses,
-  imageListItemBarClasses,
 } from "@mui/material";
 import { ImageOutlined as ImageOutlinedIcon } from "@mui/icons-material";
+import { truncateText } from "@/utils/sx";
 import type { Project } from "@/types/projects";
 
 export interface ProjectGridItemProps extends Omit<
@@ -21,82 +21,108 @@ export interface ProjectGridItemProps extends Omit<
   onClick?: (project: Project) => void;
 }
 
-const StyledImageListItem = styled(ImageListItem)(({ theme }) => {
-  const bar = `& .${imageListItemBarClasses.root}`;
-  const button = `& .${buttonBaseClasses.root}`;
-  const title = `& .${imageListItemBarClasses.title}`;
-  const subtitle = `& .${imageListItemBarClasses.subtitle}`;
-  const titleWrap = `& .${imageListItemBarClasses.titleWrap}`;
+const classes = {
+  content: "project-grid-item-content",
+  backdrop: "project-grid-item-backdrop",
+  textContent: "project-grid-item-text-content",
+  title: "project-grid-item-title",
+  subtitle: "project-grid-item-subtitle",
+};
 
-  const durationShort = `${theme.transitions.duration.shorter}ms`;
-  const durationStandard = `${theme.transitions.duration.standard}ms`;
-  const ease = theme.transitions.easing.easeOut;
-
-  return {
-    [button]: {
+const StyledImageListItem = styled(ImageListItem)(({ theme }) => ({
+  [`& .${buttonBaseClasses.root}`]: {
+    position: "relative",
+    width: "100%",
+    height: "100%",
+    overflow: "hidden",
+  },
+  [`& .${classes.content}`]: {
+    position: "relative",
+    width: "100%",
+    height: "100%",
+    [`> .${classes.backdrop}`]: {
+      position: "absolute",
+      inset: 0,
+      backgroundColor: theme.palette.background.paper,
+      opacity: 0,
+      transition: theme.transitions.create("opacity", {
+        duration: theme.transitions.duration.standard,
+        easing: theme.transitions.easing.easeOut,
+      }),
+    },
+    img: {
       position: "relative",
       width: "100%",
       height: "100%",
-      overflow: "hidden",
+      objectFit: "cover",
+      filter: "none",
+      transform: "none",
+      transition: theme.transitions.create(["transform", "filter"], {
+        duration: theme.transitions.duration.standard,
+        easing: theme.transitions.easing.easeOut,
+      }),
     },
-    [bar]: { display: "none" },
-    img: { width: "100%", height: "100%", objectFit: "cover" },
+    [`> .${classes.textContent}`]: {
+      position: "absolute",
+      display: "flex",
+      top: 0,
+      inset: 0,
+      justifyContent: "center",
+      flexDirection: "column",
+      padding: theme.spacing(2),
+      opacity: 0,
+      transition: theme.transitions.create("opacity", {
+        duration: theme.transitions.duration.short,
+        easing: theme.transitions.easing.easeOut,
+      }),
+      [`> .${classes.title}`]: {
+        ...truncateText(),
+        transform: "translateY(20px) scale(0.9)",
+        transition: theme.transitions.create("transform", {
+          duration: theme.transitions.duration.standard,
+          easing: theme.transitions.easing.easeOut,
+          delay: theme.transitions.duration.shortest,
+        }),
+      },
+      [`> .${classes.subtitle}`]: {
+        ...truncateText(),
+        transform: "translateY(20px) scale(0.9)",
+        transition: theme.transitions.create("transform", {
+          duration: theme.transitions.duration.standard,
+          easing: theme.transitions.easing.easeOut,
+          delay: 0,
+        }),
+      },
+    },
+  },
 
-    "@media (hover: hover)": {
-      img: {
-        transform: "none",
-        transition: `transform ${durationShort} ${ease}`,
-        zIndex: -1,
-      },
-      [bar]: {
-        display: "block",
-        top: 0,
-        textAlign: "center",
-        background: theme.alpha(theme.palette.background.paper, 0),
-        transition: `background ${durationStandard} ${ease}`,
-        [titleWrap]: {
-          display: "flex",
-          width: "100%",
-          height: "100%",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "column",
-          opacity: 0,
-          transition: `opacity ${durationStandard} ${ease}`,
-          [title]: {
-            fontWeight: theme.typography.fontWeightBold,
-            width: "100%",
-            transform: "translateY(20px) scale(0.9)",
-            transition: `transform ${durationStandard} ${ease} ${durationShort}`,
+  "@media (hover: hover)": {
+    "&:hover": {
+      [`& .${classes.content}`]: {
+        img: { filter: "blur(1px)", transform: "scale(1.15)" },
+        [`> .${classes.backdrop}`]: { opacity: 0.8 },
+        [`> .${classes.textContent}`]: {
+          opacity: 1,
+          [`> .${classes.title}`]: {
+            transform: "none",
+            transitionDelay: "0ms",
           },
-          [subtitle]: {
-            width: "100%",
-            transform: "translateY(20px) scale(0.9)",
-            transition: `transform ${durationStandard} ${ease}`,
-          },
-        },
-      },
-      "&:hover": {
-        img: { transform: "scale(1.15)" },
-        [bar]: {
-          background: theme.alpha(theme.palette.background.paper, 0.8),
-          transition: `background ${durationStandard} ${ease}`,
-          [titleWrap]: {
-            opacity: 1,
-            [title]: {
-              transform: "none",
-              transition: `transform ${durationStandard} ${ease}`,
-            },
-            [subtitle]: {
-              transform: "none",
-              transition: `transform ${durationStandard} ${ease} ${durationShort}`,
-            },
+          [`> .${classes.subtitle}`]: {
+            transform: "none",
+            transitionDelay: `${theme.transitions.duration.short}ms`,
           },
         },
       },
     },
-  };
-});
+  },
+
+  "@media (hover: none)": {
+    [`& .${classes.content}`]: {
+      [`> .${classes.backdrop}`]: { display: "none" },
+      [`> .${classes.textContent}`]: { display: "none" },
+    },
+  },
+}));
 
 const Placeholder = styled(Box)(({ theme }) => ({
   width: "100%",
@@ -114,29 +140,49 @@ const ProjectGridItem: React.FC<ProjectGridItemProps> = ({
   onClick,
   ...props
 }) => {
-  /** Callbacks */
+  /** Values */
 
-  const renderContent = () => (
-    <>
-      <ImageListItemBar title={project.title} subtitle={project.subtitle} />
-      {project.thumbnailUrl ? (
-        <img src={project.thumbnailUrl} alt={project.title} loading="lazy" />
-      ) : (
-        <Placeholder>
-          <ImageOutlinedIcon fontSize="large" />
-        </Placeholder>
-      )}
-    </>
+  const Content = useMemo(
+    () => (
+      <Box className={classes.content}>
+        {project.thumbnailUrl ? (
+          <Box
+            component="img"
+            src={project.thumbnailUrl}
+            alt={project.title}
+            loading="lazy"
+          />
+        ) : (
+          <Placeholder>
+            <ImageOutlinedIcon fontSize="large" />
+          </Placeholder>
+        )}
+        <Box className={classes.backdrop} />
+        <Box className={classes.textContent}>
+          <Typography
+            className={classes.title}
+            variant="subtitle1"
+            children={project.title}
+          />
+          <Typography
+            className={classes.subtitle}
+            variant="subtitle2"
+            children={project.subtitle}
+          />
+        </Box>
+      </Box>
+    ),
+    [project],
   );
 
   return (
     <StyledImageListItem {...props}>
       {onClick ? (
         <ButtonBase disabled={disabled} onClick={() => onClick(project)}>
-          {renderContent()}
+          {Content}
         </ButtonBase>
       ) : (
-        renderContent()
+        Content
       )}
     </StyledImageListItem>
   );
